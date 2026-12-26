@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>④ 스테이지 보스전 BGM</title>
+<style>
+  body { background: #2B2D42; font-family: sans-serif; color: #EDF2F4; text-align: center; padding-top: 80px; }
+  button { background: #EF233C; color: #FFF; border: none; padding: 14px 26px; font-size: 16px; border-radius: 25px; font-weight: bold; cursor: pointer; margin: 8px; }
+  button.stop { background: #8D99AE; }
+</style>
+</head>
+<body>
+
+  <h2>⚡ ④ 스테이지 보스전 BGM (156 BPM)</h2>
+  <p>긴장감 속 희망찬 클라이맥스 결전 루프</p>
+  <button onclick="bossBGM.start()">▶️ 보스전 재생</button>
+  <button class="stop" onclick="bossBGM.stop()">⏹️ 정지</button>
+
+<script>
+const N = {
+  C2:65.41, Eb2:77.78, Ab2:103.83,
+  Ab3:207.65, Bb3:233.08, C4:261.63, Eb4:311.13, F4:349.23, G4:392.00, Ab4:415.30, Bb4:466.16,
+  C5:523.25, Eb5:622.25, F5:698.46, G5:783.99, Ab5:830.61, Bb5:932.33, C6:1046.50, D6:1174.66
+};
+
+class BossBGM {
+  constructor() {
+    this.ctx = null; this.timer = null; this.step = 0;
+    this.mel = ['G5',0,0,'Eb5','F5',0,'G5',0,'C6',0,0,0,'Bb5',0,'Ab5',0,'G5',0,0,'F5','Eb5',0,'F5',0,'G5',0,0,0,0,0,0,0,'Bb5',0,0,'G5','Ab5',0,'Bb5',0,'C6',0,'Bb5',0,'Ab5',0,'G5',0,'Eb5',0,'F5','G5','Ab5',0,'Bb5',0,'C6',0,'D6',0,'C6',0,0,0];
+    this.chords = [['C4','Eb4','G4','C5'], ['Ab3','C4','Eb4','Ab4'], ['Eb4','G4','Bb4','Eb5'], ['Ab3','C4','Bb4','C5']];
+    this.roots = ['C2', 'Ab2', 'Eb2', 'C2'];
+    this.arp = new Array(0, 1, 2, 3, 2, 1, 0, 1, 0, 1, 2, 3, 2, 1, 2, 3);
+  }
+
+  tone(freq, type, t, dur, vol) {
+    if (!freq) return;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+
+  drum(t, isSnare) {
+    if (!isSnare) {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(155, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.08);
+      g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + 0.11);
+    } else {
+      const len = Math.floor(this.ctx.sampleRate * 0.11), buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const s = this.ctx.createBufferSource(), g = this.ctx.createGain();
+      s.buffer = buf; g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      s.connect(g); g.connect(this.ctx.destination); s.start(t);
+    }
+  }
+
+  start() {
+    this.stop();
+    if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.step = 0;
+    const tick = () => {
+      const t = this.ctx.currentTime, s = this.step, bar = Math.floor(s / 16), sub = s % 16;
+      this.tone(N[this.mel[s]], 'sawtooth', t, 0.35, 0.11);
+      this.tone(N[this.chords[bar][this.arp[sub]]], 'triangle', t, 0.14, 0.06);
+      const r = N[this.roots[bar]];
+      this.tone(sub % 2 ? r * 2 : r, 'sawtooth', t, 0.12, 0.13);
+      if (sub === 0 || sub === 6 || sub === 8 || sub === 14) this.drum(t, false);
+      if (sub === 4 || sub === 12) this.drum(t, true);
+      this.step = (s + 1) % 64;
+    };
+    tick();
+    this.timer = setInterval(tick, ((60 / 156) / 4) * 1000);
+  }
+
+  stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+}
+const bossBGM = new BossBGM();
+</script>
+</body>
+</html>

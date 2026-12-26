@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Adventure Bunny's Color - 토낑이 집 BGM</title>
+  <style>
+    body {
+      background-color: #FFF5F7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: sans-serif;
+      color: #5C4B51;
+    }
+    button {
+      background-color: #FF9AA2;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 154, 162, 0.4);
+      margin: 10px;
+      transition: transform 0.1s;
+    }
+    button:active { transform: scale(0.95); }
+    button.stop { background-color: #B5EAD7; color: #4A5568; }
+  </style>
+</head>
+<body>
+
+  <h2>🐰 Adventure Bunny's Color</h2>
+  <p>① 토낑이 집 (실내 로비) BGM - 95 BPM</p>
+  <div>
+    <button onclick="tokkingHomeBGM.start()">▶️ BGM 재생하기</button>
+    <button class="stop" onclick="tokkingHomeBGM.stop()">⏹️ 정지</button>
+  </div>
+
+  <script>
+    class TokkingHomeBGM {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        this.bpm = 95;
+        // 8분음표 기준 1스텝 길이 (초)
+        this.stepDuration = (60 / this.bpm) / 2; 
+
+        // 음계 주파수 매핑 (F Major / D Minor 포근한 동화풍 스케일)
+        this.notes = {
+          'F3': 174.61, 'G3': 196.00, 'A3': 220.00, 'Bb3': 233.08, 'C4': 261.63,
+          'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'A4': 440.00,
+          'Bb4': 466.16, 'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46,
+          'G5': 783.99, 'A5': 880.00
+        };
+
+        // 16마디(총 64스텝, 4/4박자) 루프 멜로디 (오르골 파트)
+        this.melody = [
+          // 1~2마디 (Fmaj7): 포근한 시작
+          'A5', null, 'G5', 'F5',  'C5', null, null, null,
+          'D5', null, 'F5', 'G5',  'A5', null, null, null,
+          // 3~4마디 (Bbmaj7 -> C7): 아늑한 다락방 느낌
+          'Bb5', null, 'A5', 'G5', 'F5', null, 'D5', null,
+          'G5', null, 'F5', 'E5',  'C5', null, null, null,
+          // 5~6마디 (Dm7 -> Am7): 햇살이 비치는 느낌
+          'F5', null, 'E5', 'D5',  'A4', null, 'C5', null,
+          'E5', null, 'D5', 'C5',  'G4', null, null, null,
+          // 7~8마디 (Gm7 -> Csus4 -> F): 평화로운 마무리와 루프 연결
+          'Bb4', null, 'D5', 'F5', 'E5', null, 'D5', 'C5',
+          'F5', null, null, null,  null, null, null, null
+        ];
+
+        // 마림바 & 피치카토 반주 아르페지오 (64스텝)
+        this.accompaniment = [
+          'F3', 'C4', 'A4', 'C4',  'F3', 'C4', 'A4', 'C4',
+          'A3', 'E4', 'C5', 'E4',  'A3', 'E4', 'C5', 'E4',
+          'Bb3', 'F4', 'D5', 'F4', 'Bb3', 'F4', 'D5', 'F4',
+          'C4', 'G4', 'E5', 'G4',  'C4', 'G4', 'Bb4', 'G4',
+          'D4', 'A4', 'F5', 'A4',  'D4', 'A4', 'F5', 'A4',
+          'A3', 'E4', 'C5', 'E4',  'A3', 'E4', 'C5', 'E4',
+          'G3', 'D4', 'Bb4', 'D4', 'C4', 'G4', 'E5', 'C5',
+          'F3', 'C4', 'A4', 'C5',  'F4', null, null, null
+        ];
+      }
+
+      // 1. 오르골 (Music Box) 신스: 맑고 영롱한 배음과 짧은 잔향
+      playMusicBox(freq, time) {
+        if (!freq) return;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle'; // 16비트 레트로 감성을 위한 배음 추가
+
+        osc1.frequency.setValueAtTime(freq, time);
+        osc2.frequency.setValueAtTime(freq * 2, time); // 1옥타브 위 배음으로 오르골 쇠구슬 느낌
+
+        const osc2Gain = this.ctx.createGain();
+        osc2Gain.gain.setValueAtTime(0.08, time);
+
+        // 오르골 특유의 톡! 하고 맑게 퍼지는 엔벨로프
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.18, time + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 1.4);
+
+        osc1.connect(gain);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(time);
+        osc2.start(time);
+        osc1.stop(time + 1.45);
+        osc2.stop(time + 1.45);
+      }
+
+      // 2. 마림바 & 피치카토 (Marimba / Pizzicato) 신스: 따뜻하고 통통 튀는 저음부
+      playMarimba(freq, time) {
+        if (!freq) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        // 나무 건반을 두드리는 듯한 짧고 둥근 엔벨로프
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.14, time + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.35);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + 0.38);
+      }
+
+      scheduler() {
+        const now = this.ctx.currentTime;
+        const melNote = this.melody[this.step];
+        const accNote = this.accompaniment[this.step];
+
+        if (melNote && this.notes[melNote]) {
+          this.playMusicBox(this.notes[melNote], now);
+        }
+        if (accNote && this.notes[accNote]) {
+          this.playMarimba(this.notes[accNote], now);
+        }
+
+        // 64스텝 완료 시 0으로 돌아가 자연스럽게 무한 루프
+        this.step = (this.step + 1) % this.melody.length;
+      }
+
+      start() {
+        if (this.isPlaying) return;
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        this.isPlaying = true;
+        this.step = 0;
+        this.scheduler();
+        this.timer = setInterval(() => this.scheduler(), this.stepDuration * 1000);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+    }
+
+    const tokkingHomeBGM = new TokkingHomeBGM();
+  </script>
+</body>
+</html>

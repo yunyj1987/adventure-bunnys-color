@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Adventure Bunny's Color</title>
+<style>
+@font-face {
+  font-family: 'DungGeunMo';
+  src: url('DungGeunMo.woff2') format('woff2'),
+       url('neodgm.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#0b0a14;overflow:hidden;font-family:'DungGeunMo','Apple SD Gothic Neo','Malgun Gothic',monospace,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+/* 9:16 고정 스테이지 (PC에서도 중앙 스마트폰 비율) */
+#stage{position:relative;width:360px;height:640px;background:#000;overflow:hidden;box-shadow:0 0 50px #000c}
+#game{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
+img{image-rendering:pixelated;image-rendering:crisp-edges;-webkit-user-drag:none}
+/* UI 레이어는 360x640 논리 좌표로 만들고 JS가 scale 적용 */
+#ui{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:0 0;pointer-events:none}
+.screen{position:absolute;inset:0;display:none;pointer-events:none}
+.screen.on{display:block}
+.slot{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;pointer-events:none}
+
+/* 키캡 클릭 애니메이션 */
+.kc{display:block;cursor:pointer;pointer-events:auto;
+  transition:transform .09s cubic-bezier(.3,1.7,.5,1),filter .09s;
+  filter:drop-shadow(0 4px 0 rgba(40,25,60,.45))}
+.kc:active{transform:translateY(4px) scale(0.95);filter:drop-shadow(0 0 0 rgba(40,25,60,.45))}
+.kc.off{filter:grayscale(1) brightness(.85) drop-shadow(0 4px 0 rgba(40,25,60,.45))}
+.kc.off:active{filter:grayscale(1) brightness(.85) drop-shadow(0 0 0 rgba(40,25,60,.45))}
+.fbtn{padding:8px 16px;border-radius:10px;background:#ff9fc6;color:#fff;font-size:16px;text-align:center;border:3px solid #fff;text-shadow:0 2px 0 #c25a86;white-space:nowrap}
+
+/* 로딩 */
+#loading{position:absolute;inset:0;background:#14101f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;z-index:50;pointer-events:auto}
+#loading .lt{font-size:22px;background:linear-gradient(90deg,#ff9bb8,#ffd27a,#8fe6b0,#8fc8ff,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#loading .bar{width:200px;height:10px;border-radius:4px;background:#2d2742;overflow:hidden}
+#loading .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9bb8,#ffd27a,#8fe6b0,#8fc8ff,#c4a8ff)}
+#lmsg{font-size:13px;opacity:.7}
+
+/* 타이틀 */
+#logo{position:absolute;left:50%;top:70px;width:310px;transform:translateX(-50%);opacity:0;transition:opacity 1.8s ease}
+#logo.on{opacity:1}
+#logo img{width:100%;display:block}
+#logo .txt{font-size:42px;line-height:1.1;text-align:center;background:linear-gradient(90deg,#ff7aa5,#ffc65c,#6fdc97,#6fb8ff,#b48cff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(255,255,255,.5))}
+#title-btn{bottom:64px}
+#lobby-btn{bottom:36px}
+
+/* 로비 히트박스 */
+.hot{position:absolute;pointer-events:auto;cursor:pointer;border-radius:12px}
+body.debug .hot{outline:2px dashed rgba(255,60,120,.9);background:rgba(255,60,120,.12)}
+body.debug .hot::after{content:attr(data-n);position:absolute;left:2px;top:2px;font-size:11px;color:#fff;background:#d02060;padding:0 3px}
+
+/* 로비 터치 영역: 눌렀을 때 은은한 하이라이트 + 정중앙 파스텔 파동(Ripple) */
+.hot:active{background:radial-gradient(ellipse at center,rgba(255,255,255,.55),rgba(255,210,240,.25) 60%,rgba(255,255,255,0) 76%)}
+.rip{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #ffc0e8;color:#ffc0e8;
+  box-shadow:0 0 8px currentColor,inset 0 0 6px rgba(255,255,255,.7);opacity:0;pointer-events:none}
+.rip.go{animation:ripple 1.3s ease-out}
+.rip.r2.go{animation-delay:.18s;animation-fill-mode:backwards}
+@keyframes ripple{0%{transform:scale(.4);opacity:.95}65%{opacity:.5}100%{transform:scale(3.8);opacity:0}}
+
+/* 팝업 (도트 픽셀 테두리 통일) */
+.panel.boxed{width:300px;padding:15% 12% 11%;display:flex;flex-direction:column;justify-content:center;background-color:transparent;background-repeat:no-repeat;background-size:100% 100%;border:0;box-shadow:none;border-radius:0}
+.panel.boxed h2{font-size:18px;margin-bottom:6px}
+.panel.boxed p{font-size:13px;margin:4px 0 8px}
+.panel.boxed .close{right:-6px;top:-10px}
+.panel.boxed .opt{padding:8px 4px;font-size:12px}
+.panel.boxed .opt img.pic{width:66px;height:66px}
+.panel.boxed .row{gap:10px;margin:6px 0}
+.popwrap{position:absolute;inset:0;display:none;z-index:20}
+.popwrap.on{display:block}
+.dim{position:absolute;inset:0;background:rgba(10,6,24,.62);pointer-events:auto}
+.panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:312px;padding:18px 14px 16px;pointer-events:auto;text-align:center;color:#5a3f26;
+  background:linear-gradient(#fff9ef,#ffeccc);border:4px solid #5a3f26;border-radius:6px;box-shadow:0 6px 0 #3d2817,inset 0 0 0 3px #fffdf8;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translate(-50%,-46%) scale(.9);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:normal;color:#7a4a2a;text-shadow:1px 1px 0 #fff}
+.panel p{margin:6px 6px 10px;font-size:14px;line-height:1.45;word-break:keep-all}
+.panel .close{position:absolute;right:-8px;top:-12px}
+.row{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px 0}
+.opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:6px;background:rgba(255,255,255,.75);border:3px solid #c9a775;font-size:13px}
+.opt img.pic{width:84px;height:84px;object-fit:contain;cursor:pointer;pointer-events:auto}
+.opt.locked img.pic{filter:grayscale(1) brightness(.75);cursor:default}
+.opt.locked{color:#8a8a8a}
+.card{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;margin:8px 0;border-radius:6px;background:#fffdf7;border:3px solid #9c7448;box-shadow:0 3px 0 #7a5a3a;cursor:pointer;pointer-events:auto;transition:transform .09s cubic-bezier(.3,1.7,.5,1)}
+.card:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 #7a5a3a}
+.card .ic{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;background:#ffecc7;border:2px solid #d4af7a;border-radius:4px}
+.card .ic img{width:38px;height:38px;object-fit:contain}
+.card b{display:block;font-size:15px;font-weight:normal;color:#63391d;margin-bottom:2px}
+.card span{font-size:12px;color:#856343;line-height:1.35;display:block;word-break:keep-all}
+.card em{font-style:normal;font-size:11px;color:#e04885;display:inline-block;margin-top:2px}
+.sw{display:flex;gap:4px;justify-content:center;margin:8px 0}
+.sw i{display:block;width:24px;height:24px;border-radius:4px;border:2px solid #fff;box-shadow:0 0 0 1px #0003}
+.stats{font-size:14px;margin:4px 0 8px;line-height:1.55}
+.banner{width:100%;display:block;margin:0 auto 6px}
+.bigtxt{font-size:30px;margin:6px 0 10px}
+
+/* 보스 경고 */
+#boss-warn{position:absolute;left:50%;top:38%;width:300px;transform:translate(-50%,-50%);display:none;z-index:15;pointer-events:none;text-align:center;font-size:40px;color:#ff3b4d;text-shadow:0 3px 0 #fff,0 0 20px #f00}
+#boss-warn.on{display:block;animation:warn .4s steps(2,jump-none) infinite}
+#boss-warn img{width:100%;display:block}
+@keyframes warn{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:.35;transform:translate(-50%,-50%) scale(1.06)}}
+#pause-slot{position:absolute;right:8px;top:36px;pointer-events:none}
+
+/* 실시간 물리·카메라 튜닝 테스트 패널 (T키 토글) */
+#tune-panel{position:absolute;right:6px;top:74px;width:230px;max-height:510px;overflow-y:auto;background:rgba(18,12,32,.88);border:2px solid #ff9fc6;border-radius:8px;padding:8px 10px;color:#fff;font-size:11px;z-index:40;display:none;pointer-events:auto;touch-action:auto}
+#tune-panel.on{display:block}
+#tune-panel h3{margin:0 0 6px;font-size:13px;color:#ffd27a;display:flex;justify-content:space-between;align-items:center}
+#tune-panel .grp{margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,.15);color:#8fe6b0;font-size:11px}
+#tune-panel label{display:flex;flex-direction:column;margin:4px 0;gap:2px}
+#tune-panel label span{display:flex;justify-content:space-between}
+#tune-panel input[type=range]{width:100%;height:14px;accent-color:#ff9fc6;cursor:pointer}
+#tune-panel .tbtns{display:flex;gap:6px;margin-top:8px}
+#tune-panel button{flex:1;padding:4px;border:0;border-radius:4px;background:#ff9fc6;color:#221;font-family:inherit;font-size:11px;cursor:pointer}
+/* 1. 타이틀(확대 페이드아웃) <-> 로비(축소 페이드인) 전환 + 글로벌 색채 해방 필터 */
+#stage{transition:filter .6s ease}
+#stage.c-0{filter:sepia(.55) hue-rotate(48deg) saturate(.75) contrast(1.04)}
+#stage.c-1{filter:sepia(.38) hue-rotate(30deg) saturate(.85)}
+#stage.c-2{filter:sepia(.20) hue-rotate(12deg) saturate(.92)}
+#stage.c-3{filter:sepia(.08) saturate(.97)}
+#stage.c-4{filter:none}
+
+#game{transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+#game.zoom-out{transform:scale(1.25);opacity:0}
+#game.zoom-in-start{transition:none;transform:scale(1.18);opacity:0}
+
+/* 2. 팝업 스프링 확대 애니메이션 */
+@keyframes pop{
+  0%{transform:translate(-50%,-50%) scale(.35);opacity:0}
+  70%{transform:translate(-50%,-50%) scale(1.04);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:1}
+}
+
+/* 3. 로비 우측 하단 톱니바퀴 버튼 */
+#lobby-gear{position:absolute;right:18px;bottom:22px;z-index:12;pointer-events:auto}
+#lobby-gear img{width:46px;height:auto}
+
+/* 4. LANGUAGE 위로 촤라락 펼쳐지는 아코디언 리스트 */
+.lang-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.lang-list{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:6px;padding-bottom:8px;pointer-events:none;z-index:30}
+.lang-list.open{pointer-events:auto}
+.lang-item{opacity:0;transform:translateY(16px) scale(.85);transition:transform .24s cubic-bezier(.2,1.5,.4,1),opacity .2s ease}
+.lang-list.open .lang-item{opacity:1;transform:translateY(0) scale(1)}
+.lang-list.open .lang-item:nth-child(1){transition-delay:.02s}
+.lang-list.open .lang-item:nth-child(2){transition-delay:.08s}
+.lang-list.open .lang-item:nth-child(3){transition-delay:.14s}
+
+
+/* ===== [추가] 모바일 safe-area-inset (노치 / 둥근 모서리 / 하단 제스처 바) ===== */
+:root{--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+@supports (height:100dvh){html,body{height:100dvh}}
+body{-webkit-touch-callout:none;overscroll-behavior:none}
+
+/* ===== [추가] 스테이지 선택 줄 (무기 선택 팝업) ===== */
+.stg-wrap{margin:2px 0 6px}
+.stg-row{display:flex;justify-content:center;gap:6px}
+.stg{min-width:0;padding:4px 5px;border-radius:6px;border:2px solid #fff;background:var(--c,#ccc);color:#4a3320;font-size:12px;white-space:nowrap;cursor:pointer;pointer-events:auto;opacity:.75;box-shadow:0 3px 0 rgba(60,40,20,.35);transition:transform .09s cubic-bezier(.3,1.7,.5,1)}
+.stg:active{transform:translateY(3px) scale(.95);box-shadow:0 0 0 rgba(0,0,0,0)}
+.stg.on{opacity:1;outline:2px solid #e04885}
+.stg.lock{filter:grayscale(1) brightness(.85)}
+.stg-name{font-size:12px;margin-top:5px;color:#7a4a2a;word-break:keep-all}
+/* 1. 팝업 제목 리본 위 가독성 100% 개선 (진한 갈색 글씨 + 두꺼운 흰 테두리) */
+/* 팝업 제목: 커다란 붓으로 파스텔 물감을 스윽 그은 명패 + 선명한 진갈색 글씨 */
+.panel h2, #pop h2 {
+  position: relative;
+  display: inline-block;
+  padding: 5px 22px;
+  margin: 0 auto 6px;
+  color: #3d1e12 !important;
+  font-size: 16px !important;
+  letter-spacing: 1px;
+  text-shadow: -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 1.5px 1.5px 0 #fff !important;
+  background: linear-gradient(90deg, rgba(255,214,229,0) 0%, #ffd6e5 10%, #fff3c4 50%, #cdeeff 90%, rgba(205,238,255,0) 100%);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(90, 50, 35, 0.25);
+  z-index: 2;
+}
+.panel h2::before, #pop h2::before {
+  content: '';
+  position: absolute;
+  inset: 2px 8px;
+  border-top: 2px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 2px solid rgba(210, 145, 130, 0.45);
+  border-radius: 4px;
+  transform: skewX(-12deg);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 2. 화면 중앙 빨간 네모 영역: 위에서 아래로 촤라락 펼쳐지는 스테이지 배너 리스트 */
+.st-cascade-wrap {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 240px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  z-index: 50; pointer-events: auto;
+}
+.st-banner-item {
+  width: 220px; cursor: pointer; position: relative;
+  opacity: 0; transform: translateY(-28px) scale(0.85);
+  transition: transform 0.32s cubic-bezier(0.2, 1.45, 0.35, 1), opacity 0.24s ease;
+}
+.st-cascade-wrap.open .st-banner-item { opacity: 1; transform: translateY(0) scale(1); }
+.st-cascade-wrap.open .st-banner-item:nth-child(1) { transition-delay: 0.03s; }
+.st-cascade-wrap.open .st-banner-item:nth-child(2) { transition-delay: 0.09s; }
+.st-cascade-wrap.open .st-banner-item:nth-child(3) { transition-delay: 0.15s; }
+.st-cascade-wrap.open .st-banner-item:nth-child(4) { transition-delay: 0.21s; }
+.st-cascade-wrap.open .st-banner-item:nth-child(5) { transition-delay: 0.27s; }
+.st-banner-item img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(40,20,10,0.45)); }
+.st-banner-item.locked { cursor: not-allowed; }
+.st-banner-item.locked img { filter: grayscale(1) brightness(0.68) drop-shadow(0 4px 0 rgba(0,0,0,0.4)); }
+.st-banner-item:not(.locked):active { transform: scale(0.95); }
+
+
+/* ===== [추가] 물감 머신기 4x4 그리드 / 동료 도감 ===== */
+.panel.machine{padding:15% 9% 10%}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:2px 0 4px}
+.mcell{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.32);border-radius:6px;font-size:22px;cursor:pointer;pointer-events:auto;transition:transform .09s cubic-bezier(.3,1.7,.5,1)}
+.mcell:active{transform:translateY(3px) scale(.95)}
+.mcell img{width:92%;height:92%;object-fit:contain}
+.mcell.dim img,.mcell.dim{filter:grayscale(1) brightness(.78)}
+.mcell.done{box-shadow:inset 0 0 0 2px #ffd34d,0 0 8px #ffe98a}
+.mcell.done::after{content:'\2714';position:absolute;right:2px;top:0;font-size:11px;color:#e0a800}
+.mcell.flask .cnt{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:11px;color:#5a2a8a;text-shadow:0 0 3px #fff,0 0 3px #fff;background:linear-gradient(90deg,#ffb3c7,#fff0a0,#b8f0c4,#a8dcff,#c9b8ff);-webkit-background-clip:text;background-clip:text}
+.mstatus{font-size:11px;min-height:28px;margin:2px 4px;color:#5a3f26;line-height:1.3;word-break:keep-all}
+.friends{display:flex;justify-content:center;gap:4px;margin:4px 0}
+.fr{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.fr img{width:100%;max-height:116px;object-fit:contain}
+.fr .fem{font-size:34px;line-height:84px}
+.fr span{font-size:10px;color:#5a3f26;white-space:nowrap}
+.fr.on img{filter:drop-shadow(0 0 6px #fff7b0)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+  <div id="ui">
+    <div id="s-title" class="screen">
+      <div id="logo"></div>
+      <div id="title-btn" class="slot"></div>
+    </div>
+    <div id="s-lobby" class="screen">
+      <div id="hot"></div>
+      <div id="lobby-btn" class="slot"></div>
+    </div>
+    <div id="s-hud" class="screen">
+      <div id="pause-slot"></div>
+    </div>
+    <div id="boss-warn"></div>
+    <div id="pop" class="popwrap"></div>
+    <div id="loading"><div class="lt">Adventure Bunny's Color</div><div class="bar"><i id="lbar"></i></div><div id="lmsg">불러오는 중…</div></div>
+  </div>
+</div>
+<script src="manifest.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

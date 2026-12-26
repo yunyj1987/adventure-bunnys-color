@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Adventure Bunny's Color - 핑크빛 동화 마을 BGM</title>
+  <style>
+    body {
+      background-color: #FFF0F5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: sans-serif;
+      color: #5C4B51;
+    }
+    button {
+      background-color: #FF85A1;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 133, 161, 0.4);
+      margin: 10px;
+      transition: transform 0.1s;
+    }
+    button:active { transform: scale(0.95); }
+    button.stop { background-color: #A0E7E5; color: #4A5568; }
+  </style>
+</head>
+<body>
+
+  <h2>🌸 Adventure Bunny's Color</h2>
+  <p>② 핑크빛 동화 마을 (오픈월드) BGM - 118 BPM (경쾌한 왈츠풍)</p>
+  <div>
+    <button onclick="pinkVillageBGM.start()">▶️ 마을 BGM 재생하기</button>
+    <button class="stop" onclick="pinkVillageBGM.stop()">⏹️ 정지</button>
+  </div>
+
+  <script>
+    class PinkVillageBGM {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        this.bpm = 118;
+        // 3/4박자 왈츠 기준: 8분음표 1스텝 = (60 / 118) / 2초 (한 마디 = 6스텝)
+        this.stepDuration = (60 / this.bpm) / 2;
+
+        // C Major / G Major 밝고 화사한 동화풍 음계
+        this.notes = {
+          'C3': 130.81, 'D3': 146.83, 'E3': 164.81, 'F3': 174.61, 'G3': 196.00, 'A3': 220.00, 'B3': 246.94,
+          'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
+          'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99, 'A5': 880.00, 'B5': 987.77,
+          'C6': 1046.50
+        };
+
+        // 16마디(총 96스텝, 1마디 = 6스텝) 왈츠 멜로디 (플루트 & 아코디언)
+        this.melody = [
+          // 1~4마디: 벚꽃 잎이 날리는 밝은 첫인사 (C -> G/B -> Am -> Em)
+          'E5', null, 'G5', 'C6', 'B5', 'G5',
+          'A5', null, 'G5', 'E5', null, null,
+          'F5', null, 'E5', 'D5', 'C5', 'D5',
+          'E5', null, null, null, null, null,
+
+          // 5~8마디: 동물 친구들과 인사하며 폴짝폴짝 (F -> C/E -> Dm7 -> G7)
+          'A5', null, 'F5', 'D5', 'F5', 'A5',
+          'G5', null, 'E5', 'C5', null, null,
+          'D5', null, 'E5', 'F5', 'G5', 'A5',
+          'G5', null, null, 'B5', null, null,
+
+          // 9~12마디: 무지개 분수 주변을 빙글빙글 도는 아코디언 선율 (C -> E7 -> Am -> C7)
+          'C6', null, 'B5', 'A5', 'G5', 'E5',
+          'G#5' in this.notes ? 'G#5' : 'A5', null, 'E5', 'B5', null, null,
+          'A5', null, 'G5', 'F5', 'E5', 'D5',
+          'E5', null, 'G5', 'C6', null, null,
+
+          // 13~16마디: 당근 수확 후 포근하게 마무리되며 루프 (F -> Fm/G -> C -> G7)
+          'F5', null, 'A5', 'C6', 'B5', 'A5',
+          'G5', null, 'E5', 'D5', 'C5', 'D5',
+          'C5', null, null, null, null, null,
+          null, null, 'G4', 'A4', 'B4', null
+        ];
+
+        // 왈츠 반주 패턴 (1마디 6스텝: [0]쿵(베이스), [2]짝(화음), [4]짝(화음))
+        this.waltzPattern = [
+          // 1~4마디
+          { bass: 'C3' }, null, { chord: ['E4', 'G4'] }, null, { chord: ['E4', 'G4'] }, null,
+          { bass: 'B2' }, null, { chord: ['D4', 'G4'] }, null, { chord: ['D4', 'G4'] }, null,
+          { bass: 'A2' }, null, { chord: ['C4', 'E4'] }, null, { chord: ['C4', 'E4'] }, null,
+          { bass: 'G2' }, null, { chord: ['C4', 'E4'] }, null, { chord: ['C4', 'E4'] }, null,
+
+          // 5~8마디
+          { bass: 'F3' }, null, { chord: ['A4', 'C5'] }, null, { chord: ['A4', 'C5'] }, null,
+          { bass: 'E3' }, null, { chord: ['G4', 'C5'] }, null, { chord: ['G4', 'C5'] }, null,
+          { bass: 'D3' }, null, { chord: ['F4', 'A4'] }, null, { chord: ['F4', 'A4'] }, null,
+          { bass: 'G3' }, null, { chord: ['B4', 'D5'] }, null, { chord: ['B4', 'D5'] }, null,
+
+          // 9~12마디
+          { bass: 'C3' }, null, { chord: ['E4', 'G4'] }, null, { chord: ['E4', 'G4'] }, null,
+          { bass: 'E3' }, null, { chord: ['G4', 'B4'] }, null, { chord: ['G4', 'B4'] }, null,
+          { bass: 'A2' }, null, { chord: ['C4', 'E4'] }, null, { chord: ['C4', 'E4'] }, null,
+          { bass: 'G2' }, null, { chord: ['C4', 'E4'] }, null, { chord: ['C4', 'E4'] }, null,
+
+          // 13~16마디
+          { bass: 'F3' }, null, { chord: ['A4', 'C5'] }, null, { chord: ['A4', 'C5'] }, null,
+          { bass: 'G3' }, null, { chord: ['F4', 'B4'] }, null, { chord: ['F4', 'B4'] }, null,
+          { bass: 'C3' }, null, { chord: ['E4', 'G4'] }, null, { bell: 'C6' }, null,
+          { bass: 'G3' }, null, { chord: ['D4', 'G4'] }, null, { bell: 'G5' }, null
+        ];
+      }
+
+      // 1. 플루트 & 아코디언 혼합 신스 (따뜻하고 숨결이 느껴지는 목관 톤)
+      playFluteAccordion(freq, time) {
+        if (!freq) return;
+        const oscFlute = this.ctx.createOscillator();
+        const oscAccordion = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        oscFlute.type = 'triangle';
+        oscAccordion.type = 'sawtooth'; // 아코디언의 아기자기한 리드 배음
+
+        oscFlute.frequency.setValueAtTime(freq, time);
+        oscAccordion.frequency.setValueAtTime(freq, time);
+
+        // 아코디언 배음을 부드럽게 깎아주는 로우패스 필터
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, time);
+
+        const accGain = this.ctx.createGain();
+        accGain.gain.setValueAtTime(0.06, time);
+
+        // 부드럽게 불어주는 목관 엔벨로프
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.16, time + 0.04);
+        gain.gain.setValueAtTime(0.14, time + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.55);
+
+        oscFlute.connect(gain);
+        oscAccordion.connect(accGain);
+        accGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        oscFlute.start(time);
+        oscAccordion.start(time);
+        oscFlute.stop(time + 0.58);
+        oscAccordion.stop(time + 0.58);
+      }
+
+      // 2. 통통 튀는 피치카토 베이스 ('쿵-')
+      playPizzicatoBass(freq, time) {
+        if (!freq) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, time);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.22, time + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + 0.3);
+      }
+
+      // 3. 가벼운 피아노 & 피치카토 화음 ('-짝-짝')
+      playWaltzChord(noteList, time) {
+        noteList.forEach(noteName => {
+          const freq = this.notes[noteName];
+          if (!freq) return;
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(0.07, time + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.2);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(time);
+          osc.stop(time + 0.22);
+        });
+      }
+
+      // 4. 무지개 분수 반짝임 16비트 차임벨
+      playChiptuneBell(freq, time) {
+        if (!freq) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.09, time + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.6);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + 0.65);
+      }
+
+      scheduler() {
+        const now = this.ctx.currentTime;
+        const melNote = this.melody[this.step];
+        const waltz = this.waltzPattern[this.step];
+
+        if (melNote && this.notes[melNote]) {
+          this.playFluteAccordion(this.notes[melNote], now);
+        }
+
+        if (waltz) {
+          if (waltz.bass) {
+            const bassFreq = this.notes[waltz.bass] || (this.notes[waltz.bass.replace('2', '3')] / 2);
+            this.playPizzicatoBass(bassFreq, now);
+          }
+          if (waltz.chord) {
+            this.playWaltzChord(waltz.chord, now);
+          }
+          if (waltz.bell && this.notes[waltz.bell]) {
+            this.playChiptuneBell(this.notes[waltz.bell], now);
+          }
+        }
+
+        this.step = (this.step + 1) % this.melody.length;
+      }
+
+      start() {
+        if (this.isPlaying) return;
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        this.isPlaying = true;
+        this.step = 0;
+        this.scheduler();
+        this.timer = setInterval(() => this.scheduler(), this.stepDuration * 1000);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+    }
+
+    const pinkVillageBGM = new PinkVillageBGM();
+  </script>
+</body>
+</html>

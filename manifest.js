@@ -6,6 +6,26 @@ window.ABC_MANIFEST = {
   standFps: 8,
   walkFps: 12,
 
+  /* ------------------------------------------------------------------
+   * [추가] 스테이지 1~5 는 game.js 의 STAGE_PRESETS 에 기본 내장 (img/pixel/map/st.N, img/pixel/character/st.N 자동 로드). 아래는 선택적 덮어쓰기용입니다. stageLock:true 를 최상위에 두면 이전 스테이지 클리어 후 해금.
+   *  - floor      : 바닥 타일  (기본 'map/st.N/stage.N.png')
+   *  - decals     : 데칼 이름 배열 (생략 시 files['map/st.N object'] 목록 사용)
+   *  - animals    : { 종류: 'animal-xxx.png' | {file,size,r,need,speed,exp,ai} }  (생략 시 files['animals/st.N'] 의 animal-*.png 자동 인식)
+   *                 ai = 행동 패턴 chick / caterpillar / bee / cat / dog / pig / cow (새 종류의 기본값은 cat)
+   *  - spawn      : [[종류, 가중치, 등장 시작 초], ...]   - goalTime : 생존 목표(=보스 출현) 초
+   *  - boss       : { kinds:[후보], size, r, need, speed } - reward   : 첫 클리어 시 무지개 물감(2배)
+   * ------------------------------------------------------------------ */
+  /* [추가] 선택 옵션: bossEye(필드 보스 눈 위치 비율 [[x,y],..]), bossHudEye(좌상단 초상화 눈), chat{bottom,px,ps}(대사창 위치), bottleNeed(물감병 7개 필요 물감) */
+  stages: {
+    // 2: {
+    //   name: { ko: '노을 사막', en: 'Sunset Desert', jp: 'ゆうやけさばく' },
+    //   theme: { color: '#ffd27a' },
+    //   floor: 'map/st.2/stage.2.png',
+    //   animals: { chick: 'animal-fox.png', cat: 'animal-lizard.png', cow: { file: 'animal-camel.png', size: 130, need: 24 } },
+    //   goalTime: 180
+    // }
+  },
+
   // 실제 img/pixel/ 폴더 안의 .jpg 타이틀 파일 2장 정확히 연결!
   title: {
     bg: ['img/pixel/ABC start page base.jpg'],

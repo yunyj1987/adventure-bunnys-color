@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>⑫ 보스 C 단독 WAV 추출기</title>
+<style>
+  body { background: #2B2D42; font-family: sans-serif; color: #EDF2F4; text-align: center; padding-top: 80px; }
+  button { background: #F77F00; color: #FFF; border: none; padding: 14px 26px; font-size: 16px; border-radius: 25px; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h2>🔥 ⑫ 스테이지 보스 C (164 BPM)</h2>
+  <button onclick="downloadBossC()">💾 12_boss_battle_C.wav 다운로드</button>
+
+<script>
+const N = {
+  D2:73.42, C2:65.41, Bb2:116.54, A2:110.00,
+  D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, Bb3:233.08,
+  C4:261.63, D4:293.66, A4:440.00, Bb4:466.16,
+  C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00
+};
+
+function tone(ctx, freq, type, t, dur, vol, detune = 0) {
+  if (!freq || isNaN(freq)) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (detune) o.detune.setValueAtTime(detune, t);
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+
+function drum(ctx, t, isSnare) {
+  if (!isSnare) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(155, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.09);
+    g.gain.setValueAtTime(0.26, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.12);
+  } else {
+    const len = Math.floor(ctx.sampleRate * 0.1), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = buf; g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    s.connect(g); g.connect(ctx.destination); s.start(t);
+  }
+}
+
+function bufferToWav(buf) {
+  const len = buf.length * 2 + 44, ab = new ArrayBuffer(len), v = new DataView(ab), ch = buf.getChannelData(0);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, len - 8, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, buf.length * 2, true);
+  for (let i = 0, o = 44; i < ch.length; i++, o += 2) {
+    const s = Math.max(-1, Math.min(1, ch[i]));
+    v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return new Blob([ab], { type: 'audio/wav' });
+}
+
+async function downloadBossC() {
+  const mel = new Array('D5',0,0,'A4','Bb4',0,'C5',0,'D5',0,0,0,'E5',0,'F5',0,'E5',0,0,'C5','A4',0,'C5',0,'D5',0,0,0,0,0,0,0,'F5',0,0,'E5','D5',0,'C5',0,'Bb4',0,'C5',0,'D5',0,'E5',0,'F5',0,'G5','A5','G5',0,'F5',0,'E5',0,'C5',0,'D5',0,0,0);
+  const chords = new Array(new Array('D3','F3','A3','D4'), new Array('C3','E3','G3','C4'), new Array('Bb2','D3','F3','Bb3'), new Array('A2','C3','E3','A3'));
+  const roots = new Array('D2', 'C2', 'Bb2', 'A2');
+  const arpIdx = new Array(0, 1, 2, 3, 2, 1, 0, 1, 0, 2, 1, 3, 2, 1, 2, 3);
+  const stepSec = (60 / 164) / 4;
+  const ctx = new OfflineAudioContext(1, Math.ceil(44100 * (stepSec * 128 + 0.5)), 44100);
+
+  for (let l = 0; l < 2; l++) {
+    for (let s = 0; s < 64; s++) {
+      const t = (l * 64 + s) * stepSec, bar = Math.floor(s / 16), sub = s % 16;
+      tone(ctx, N[mel[s]], 'sawtooth', t, 0.32, 0.11, 4);
+      tone(ctx, N[chords[bar][arpIdx[sub]]], 'triangle', t, 0.13, 0.06);
+      const r = N[roots[bar]];
+      tone(ctx, sub % 2 ? r * 2 : r, 'sawtooth', t, 0.11, 0.13);
+      if (sub === 0 || sub === 6 || sub === 8 || sub === 14) drum(ctx, t, false);
+      if (sub === 4 || sub === 12) drum(ctx, t, true);
+    }
+  }
+
+  const buf = await ctx.startRendering();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(bufferToWav(buf));
+  a.download = '12_boss_battle_C.wav';
+  a.click();
+}
+</script>
+</body>
+</html>

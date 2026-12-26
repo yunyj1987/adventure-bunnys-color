@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Adventure Bunny's Color - 4종 루프 BGM 미리듣기</title>
+<style>
+  body { font-family: 'Malgun Gothic', sans-serif; background: #fff5f9; color: #4a2c18; display: flex; flex-direction: column; align-items: center; padding: 30px 16px; margin: 0; }
+  h1 { color: #d6457d; margin-bottom: 6px; font-size: 22px; }
+  p.sub { color: #7a5846; margin-top: 0; margin-bottom: 24px; font-size: 13px; }
+  .card { background: #fffdf9; border: 3px solid #5a3f26; border-radius: 16px; padding: 16px 20px; width: 100%; max-width: 440px; margin-bottom: 14px; box-shadow: 0 4px 0 #d9b89c; }
+  .card h2 { margin: 0 0 6px; font-size: 16px; color: #3d1e12; }
+  .card p { margin: 0 0 12px; font-size: 12px; color: #6e4e3a; }
+  .btns { display: flex; gap: 10px; }
+  button { flex: 1; padding: 10px; border-radius: 10px; border: 2px solid #fff; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,0.2); }
+  button:active { transform: translateY(2px); box-shadow: none; }
+  .play { background: #ff8fb8; color: #fff; text-shadow: 0 1px 0 #b3456d; }
+  .play.active { background: #4cc98b; text-shadow: 0 1px 0 #267a50; }
+  .stop { background: #e6d5c3; color: #4a2c18; }
+</style>
+</head>
+<body>
+  <h1>🐰 Adventure Bunny's Color BGM</h1>
+  <p class="sub">16비트 파스텔 동화풍 무한 루프(Loop) BGM 4종 테스트</p>
+
+  <div class="card">
+    <h2>① 토낑이 집 (실내 로비) — 96 BPM</h2>
+    <p>포근한 오르골과 어쿠스틱 멜로디의 아늑한 휴식 루프</p>
+    <div class="btns">
+      <button class="play" id="btn-0" onclick="playBgm(0)">▶ 로비 BGM 재생</button>
+      <button class="stop" onclick="stopBgm()">⏹ 정지</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>② 핑크빛 동화 마을 (오픈월드) — 118 BPM</h2>
+    <p>벚꽃과 무지개 분수가 어우러진 경쾌한 산책 루프</p>
+    <div class="btns">
+      <button class="play" id="btn-1" onclick="playBgm(1)">▶ 마을 BGM 재생</button>
+      <button class="stop" onclick="stopBgm()">⏹ 정지</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>③ 일반 스테이지 전투 — 142 BPM</h2>
+    <p>통통 튀는 무지개 물감 파티 캐주얼 액션 루프</p>
+    <div class="btns">
+      <button class="play" id="btn-2" onclick="playBgm(2)">▶ 전투 BGM 재생</button>
+      <button class="stop" onclick="stopBgm()">⏹ 정지</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>④ 스테이지 보스전 — 156 BPM</h2>
+    <p>긴장감 속 희망찬 클라이맥스 결전 루프</p>
+    <div class="btns">
+      <button class="play" id="btn-3" onclick="playBgm(3)">▶ 보스전 BGM 재생</button>
+      <button class="stop" onclick="stopBgm()">⏹ 정지</button>
+    </div>
+  </div>
+
+<script>
+let ctx = null, timer = null, step = 0, curIdx = -1;
+
+const TRACKS = [
+  { // 0: 로비 (96 BPM, 오르골 & 왈츠풍 포근함)
+    stepMs: 312, type: 'sine', bassType: 'triangle',
+    mel: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 587.33],
+    bas: [261.63, 0, 196.00, 0, 220.00, 0, 174.61, 0, 261.63, 0, 196.00, 0, 174.61, 0, 196.00, 0]
+  },
+  { // 1: 마을 (118 BPM, 밝고 경쾌한 파스텔 산책)
+    stepMs: 254, type: 'triangle', bassType: 'sine',
+    mel: [523.25, 587.33, 659.25, 783.99, 659.25, 783.99, 880.00, 783.99, 698.46, 659.25, 587.33, 659.25, 523.25, 0, 392.00, 0],
+    bas: [261.63, 196.00, 261.63, 196.00, 220.00, 164.81, 220.00, 164.81, 174.61, 130.81, 196.00, 146.83, 261.63, 196.00, 261.63, 0]
+  },
+  { // 2: 일반 전투 (142 BPM, 통통 튀는 칩튠 액션)
+    stepMs: 211, type: 'square', bassType: 'triangle',
+    mel: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 783.99, 587.33, 698.46, 880.00, 698.46, 783.99, 659.25, 587.33, 493.88],
+    bas: [130.81, 261.63, 130.81, 261.63, 146.83, 293.66, 146.83, 293.66, 174.61, 349.23, 174.61, 349.23, 196.00, 392.00, 196.00, 392.00]
+  },
+  { // 3: 보스전 (156 BPM, 단조 긴장감 + 희망적 선율)
+    stepMs: 192, type: 'sawtooth', bassType: 'square',
+    mel: [440.00, 523.25, 659.25, 523.25, 698.46, 659.25, 587.33, 523.25, 493.88, 587.33, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33],
+    bas: [110.00, 110.00, 220.00, 110.00, 87.31, 87.31, 174.61, 87.31, 98.00, 98.00, 196.00, 98.00, 164.81, 164.81, 329.63, 164.81]
+  }
+];
+
+function tone(freq, dur, type, vol) {
+  if (!freq || !ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+
+function stopBgm() {
+  if (timer) { clearInterval(timer); timer = null; }
+  curIdx = -1;
+  document.querySelectorAll('.play').forEach(b => b.classList.remove('active'));
+}
+
+function playBgm(idx) {
+  stopBgm();
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  curIdx = idx; step = 0;
+  document.getElementById('btn-' + idx).classList.add('active');
+  const tr = TRACKS[idx];
+  const tick = () => {
+    const i = step % 16;
+    tone(tr.mel[i], (tr.stepMs / 1000) * 0.9, tr.type, tr.type === 'square' || tr.type === 'sawtooth' ? 0.035 : 0.07);
+    tone(tr.bas[i], (tr.stepMs / 1000) * 1.4, tr.bassType, 0.05);
+    step++;
+  };
+  tick();
+  timer = setInterval(tick, tr.stepMs);
+}
+</script>
+</body>
+</html>

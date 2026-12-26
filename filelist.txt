@@ -1,0 +1,670 @@
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\ABC start page base.jpg
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\ABC start_eng.jpg
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\ABC stop.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\ABC_start_jap.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\ABC_start_kor.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\영상
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-beaver.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-bee.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-bunny.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-cat.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-caterpillar.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-chick.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-cow.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-crab.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-deer.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-dog.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-elephant.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-fish.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-fox.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-giraffe.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-hog.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-koala.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-lion.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-monkey.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-panda.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-parrot.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-penguin.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-pig.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-polar.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\동물\animal-tiger.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby base.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby0.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby0.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby1.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby2.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby3.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby4.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\로비\CBA game lobby4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\영상\Character_performing_animated_gr…_04f0bf8e_t3.4-6.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\영상\Tokking_character_breathing_idle…_fab3219a.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\영상\Tokking_character_breathing_idle…_fab3219a_t0-2.4.mp4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비0\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비1\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비2\ezgif-frame-015.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비3\ezgif-frame-015.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\움직이는픽셀\로비4\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\Create_game_UI_button_sheet_11da54b9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\Create_game_UI_button_sprite_a7dbad5d.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\Create_game_UI_sprite_sheet_d61d045c.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\Create_glossy_icon_sprite_sheet_bac9956b.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\oprion box.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\Pixel_art_item_sprite_sheet_a06bcf61.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\Pixel_art_projectile_sprite_sheet_b9735af0.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\원본ui\Pixel_art_weapon_sprite_sheet_5df3dea2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\걷기\CBA walk8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\스탠드\CBA stand9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west.gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\north-west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\south-west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\origin\인게임모션\총들고걷기\west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map_item
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\stage
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\upgrade_icon
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.2
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.3
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.5
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1\animal-bee.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1\animal-cat.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1\animal-caterpillar.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1\animal-chick.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1\animal-cow.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1\animal-dog.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.1\animal-pig.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.2\animal-deer.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.2\animal-fox.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.2\animal-hog.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.2\animal-koala.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.2\animal-panda.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.3\animal-beaver.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.3\animal-crab.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.3\animal-fish.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.3\animal-parrot.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.4\animal-elephant.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.4\animal-giraffe.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.4\animal-monkey.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.5\animal-fox.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.5\animal-lion.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.5\animal-panda.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.5\animal-polar.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\animals\st.5\animal-tiger.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\boss_warning.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\clear_painted.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\color.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\effect.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\exit.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\face.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\fail_faded.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\home.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\option box.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\pause.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\resume.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\retry.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\select.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\sound.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\for_UI\start.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.2
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.3
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.5
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1\stage.1 (4).png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\clover1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\clover2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\dirt1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\dirt2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\dirt3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\dirt4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\footprint1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\footprint2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\footprint3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\footprint4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint dirt1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint dirt2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint foot1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint foot2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\paint4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\rock1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map\st.1 object\rock2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map_item\bome.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map_item\boost.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map_item\exp.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map_item\hp+1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\map_item\magnet.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby0\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby1\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby2\ezgif-frame-015.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby3\ezgif-frame-015.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-008.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-009.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-010.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-011.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-012.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-013.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\lobby\lobby4\ezgif-frame-014.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\down\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left down\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\left up\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right down\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\right up\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\10.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\11.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\12.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\6.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\7.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\8.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\stand\up\9.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\gif
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\north-west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\south-west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk no weapon\west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\north-west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-east\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\south-west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_000.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_001.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_002.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_003.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_004.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_005.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_006.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\MOV_pix\walk with weapon\west\frame_007.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\stage\stage1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\stage\stage2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\stage\stage3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\stage\stage4.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\stage\stage5.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\upgrade_icon\bubble bullet.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\upgrade_icon\paint pencil.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\upgrade_icon\paint spray.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\paint gun.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\paint sword.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_0_0.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_0_1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_0_2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_0_3.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_1_0.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_1_1.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_1_2.png
+C:\Users\yunyj.JUN527\Desktop\Adventure Bunny's Color\img\pixel\weapon\bubble\chroma-piece_1_3.png

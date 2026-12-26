@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Adventure Bunny's Color - 추가 효과음(SFX) 10종 추출기</title>
+<style>
+  body { background: #F0F7FF; font-family: sans-serif; color: #3D405B; max-width: 640px; margin: 30px auto; padding: 20px; text-align: center; }
+  h2 { color: #5E60CE; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .card { background: #FFF; border-radius: 14px; padding: 14px; border: 2px solid #DCE8FF; }
+  .card h4 { margin: 0 0 10px; font-size: 15px; color: #4A4E69; }
+  button { background: #7400B8; color: #FFF; border: none; padding: 9px 16px; border-radius: 18px; font-weight: bold; font-size: 13px; cursor: pointer; }
+  button:hover { background: #5E60CE; }
+</style>
+</head>
+<body>
+
+<h2>✨ Adventure Bunny's Color 추가 효과음(SFX) 세트 2</h2>
+<p>버튼을 누르면 즉시 .wav 파일로 다운로드됩니다.</p>
+
+<div class="grid">
+  <div class="card"><h4>① 토낑이 피격 / 튕김</h4><button onclick="dlSfx('hurt', 'sfx_player_hurt.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>② 보스 등장 경고음</h4><button onclick="dlSfx('warning', 'sfx_boss_warning.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>③ 무지개 광역 필살기</h4><button onclick="dlSfx('bomb', 'sfx_rainbow_bomb.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>④ 스테이지 클리어 징글</h4><button onclick="dlSfx('clear', 'sfx_stage_clear.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑤ 스태미나 소진 / 실패</h4><button onclick="dlSfx('fail', 'sfx_game_over.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑥ 물감 스태미나 충전</h4><button onclick="dlSfx('refill', 'sfx_stamina_refill.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑦ 보물상자 오픈</h4><button onclick="dlSfx('chest', 'sfx_chest_open.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑧ 마을 건설 / 업그레이드</h4><button onclick="dlSfx('build', 'sfx_build_village.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑨ 동물 친구 대화 보이스</h4><button onclick="dlSfx('talk', 'sfx_animal_talk.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑩ 팝업 / 도감 열기</h4><button onclick="dlSfx('popup', 'sfx_popup_open.wav')">💾 WAV 다운로드</button></div>
+</div>
+
+<script>
+function bufferToWav(buf) {
+  const len = buf.length * 2 + 44, ab = new ArrayBuffer(len), v = new DataView(ab), ch = buf.getChannelData(0);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, len - 8, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, buf.length * 2, true);
+  for (let i = 0, o = 44; i < ch.length; i++, o += 2) {
+    const s = Math.max(-1, Math.min(1, ch[i]));
+    v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return new Blob([ab], { type: 'audio/wav' });
+}
+function makeNoise(ctx, dur) {
+  const len = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  return src;
+}
+
+const SFX_LIST2 = {
+  hurt: {
+    dur: 0.28,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(420, 0);
+      o.frequency.exponentialRampToValueAtTime(160, 0.12);
+      o.frequency.exponentialRampToValueAtTime(320, 0.24);
+      g.gain.setValueAtTime(0.3, 0);
+      g.gain.exponentialRampToValueAtTime(0.001, 0.25);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.26);
+    }
+  },
+  warning: {
+    dur: 1.1,
+    fn: (ctx) => {
+      for (let i = 0; i < 2; i++) {
+        const t = i * 0.52, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(330, t);
+        o.frequency.linearRampToValueAtTime(660, t + 0.25);
+        o.frequency.linearRampToValueAtTime(330, t + 0.48);
+        g.gain.setValueAtTime(0.01, t);
+        g.gain.linearRampToValueAtTime(0.18, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.49);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.5);
+      }
+    }
+  },
+  bomb: {
+    dur: 0.75,
+    fn: (ctx) => {
+      const n = makeNoise(ctx, 0.65), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(2400, 0);
+      f.frequency.exponentialRampToValueAtTime(180, 0.65);
+      g.gain.setValueAtTime(0.38, 0);
+      g.gain.exponentialRampToValueAtTime(0.001, 0.68);
+      n.connect(f); f.connect(g); g.connect(ctx.destination);
+      n.start(0);
+
+      const notes = new Array(523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98);
+      notes.forEach((freq, i) => {
+        const o = ctx.createOscillator(), og = ctx.createGain(), t = 0.08 + i * 0.06;
+        o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+        og.gain.setValueAtTime(0.18, t);
+        og.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        o.connect(og); og.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.31);
+      });
+    }
+  },
+  clear: {
+    dur: 1.45,
+    fn: (ctx) => {
+      const notes = new Array(523.25, 659.25, 783.99, 1046.50, 987.77, 1046.50, 1318.51);
+      const times = new Array(0, 0.12, 0.24, 0.36, 0.56, 0.70, 0.88);
+      const durs = new Array(0.15, 0.15, 0.15, 0.22, 0.15, 0.18, 0.52);
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = times[i];
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.28, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + durs[i]);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + durs[i] + 0.02);
+      });
+    }
+  },
+  fail: {
+    dur: 0.95,
+    fn: (ctx) => {
+      const notes = new Array(493.88, 466.16, 440.00, 392.00);
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = i * 0.18;
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.24, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.24);
+      });
+    }
+  },
+  refill: {
+    dur: 0.55,
+    fn: (ctx) => {
+      const notes = new Array(392.00, 493.88, 587.33, 783.99);
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = i * 0.09;
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.01, t);
+        g.gain.linearRampToValueAtTime(0.24, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.21);
+      });
+    }
+  },
+  chest: {
+    dur: 0.85,
+    fn: (ctx) => {
+      const o1 = ctx.createOscillator(), g1 = ctx.createGain();
+      o1.type = 'sawtooth';
+      o1.frequency.setValueAtTime(140, 0);
+      o1.frequency.linearRampToValueAtTime(220, 0.25);
+      g1.gain.setValueAtTime(0.14, 0);
+      g1.gain.exponentialRampToValueAtTime(0.001, 0.28);
+      o1.connect(g1); g1.connect(ctx.destination);
+      o1.start(0); o1.stop(0.29);
+
+      const notes = new Array(659.25, 830.61, 987.77, 1318.51);
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = 0.26 + i * 0.08;
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.22, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.29);
+      });
+    }
+  },
+  build: {
+    dur: 0.65,
+    fn: (ctx) => {
+      const notes = new Array(329.63, 392.00, 493.88, 659.25);
+      const times = new Array(0, 0.1, 0.2, 0.34);
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = times[i];
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.26, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.25);
+      });
+    }
+  },
+  talk: {
+    dur: 0.36,
+    fn: (ctx) => {
+      const pitches = new Array(720, 860, 680, 920);
+      pitches.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = i * 0.075;
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.2, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.065);
+      });
+    }
+  },
+  popup: {
+    dur: 0.22,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(480, 0);
+      o.frequency.exponentialRampToValueAtTime(760, 0.14);
+      g.gain.setValueAtTime(0.22, 0);
+      g.gain.exponentialRampToValueAtTime(0.001, 0.18);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.19);
+    }
+  }
+};
+
+async function dlSfx(key, filename) {
+  const item = SFX_LIST2[key];
+  const ctx = new OfflineAudioContext(1, Math.ceil(44100 * item.dur), 44100);
+  item.fn(ctx);
+  const buf = await ctx.startRendering();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(bufferToWav(buf));
+  a.download = filename;
+  a.click();
+}
+</script>
+</body>
+</html>

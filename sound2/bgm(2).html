@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Adventure Bunny's Color - WAV 추출기 (세트 2)</title>
+<style>
+  body { background: #F4F9FF; font-family: sans-serif; color: #3D405B; max-width: 520px; margin: 40px auto; padding: 20px; text-align: center; }
+  h2 { color: #5E60CE; }
+  .box { background: #FFF; border-radius: 16px; padding: 16px; margin: 14px 0; border: 2px solid #E0EAFF; }
+  button { background: #64DFDF; color: #2B2D42; border: none; padding: 12px 22px; border-radius: 20px; font-weight: bold; font-size: 15px; cursor: pointer; }
+  button:hover { background: #48BFE3; color: #FFF; }
+</style>
+</head>
+<body>
+
+<h2>🌈 4종 BGM → WAV 파일 추출기 (세트 2)</h2>
+<p>버튼을 누르면 새로운 멜로디의 .wav 파일이 다운로드됩니다.</p>
+
+<div class="box"><h3>⑤ 토낑이 집 B (별빛 다락방 - 92 BPM)</h3><button onclick="exportWav('home2', '05_tokking_home_B.wav')">💾 로비 B 다운로드</button></div>
+<div class="box"><h3>⑥ 동화 마을 B (햇살 텃밭 소풍 - 124 BPM)</h3><button onclick="exportWav('village2', '06_pink_village_B.wav')">💾 마을 B 다운로드</button></div>
+<div class="box"><h3>⑦ 일반 전투 B (무지개 스플래시 - 146 BPM)</h3><button onclick="exportWav('battle2', '07_stage_battle_B.wav')">💾 전투 B 다운로드</button></div>
+<div class="box"><h3>⑧ 스테이지 보스 B (안개 정화 결전 - 160 BPM)</h3><button onclick="exportWav('boss2', '08_boss_battle_B.wav')">💾 보스 B 다운로드</button></div>
+
+<script>
+const N = {
+  C2:65.41, D2:73.42, E2:82.41, F2:87.31, G2:98.00, A2:110.00, B2:123.47,
+  C3:130.81, D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, B3:246.94,
+  C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+  C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00, B5:987.77,
+  C6:1046.50, D6:1174.66, E6:1318.51
+};
+
+function bufferToWav(buf) {
+  const len = buf.length * 2 + 44, ab = new ArrayBuffer(len), v = new DataView(ab), ch = buf.getChannelData(0);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, len - 8, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, buf.length * 2, true);
+  for (let i = 0, o = 44; i < ch.length; i++, o += 2) {
+    const s = Math.max(-1, Math.min(1, ch[i]));
+    v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return new Blob([ab], { type: 'audio/wav' });
+}
+function tone(ctx, freq, type, t, dur, vol, detune = 0) {
+  if (!freq) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (detune) o.detune.setValueAtTime(detune, t);
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+
+function drum(ctx, t, isSnare) {
+  if (!isSnare) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(155, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.09);
+    g.gain.setValueAtTime(0.26, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.12);
+  } else {
+    const len = Math.floor(ctx.sampleRate * 0.1), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = buf; g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    s.connect(g); g.connect(ctx.destination); s.start(t);
+  }
+}
+
+const TRACKS = {
+  home2: {
+    bpm: 92, div: 2, len: 32,
+    mel: new Array('G5',0,'E5','C5','D5',0,'B4',0,'C5',0,'E5','G5','A5',0,0,0,'B5',0,'A5','G5','E5',0,'D5',0,'E5',0,'D5','B4','C5',0,0,0),
+    acc: new Array('C3','G3','E4','G3','G2','D3','B3','D3','A2','E3','C4','E3','F2','C3','A3','C3','G2','D3','B3','D3','C3','G3','E4','G3','G2','D3','B3','G3','C3',0,0,0),
+    fn: (ctx, s, t, d) => {
+      tone(ctx, N[d.mel[s]], 'sine', t, 1.2, 0.15);
+      tone(ctx, N[d.mel[s]] * 2, 'sine', t, 0.4, 0.03);
+      tone(ctx, N[d.acc[s]], 'triangle', t, 0.4, 0.11);
+    }
+  },
+  village2: {
+    bpm: 124, div: 4, len: 64,
+    mel: new Array('G5',0,'E5',0,'C5',0,'D5','E5','F5',0,'A5',0,'G5',0,0,0,'E5',0,'G5',0,'C6',0,'B5','A5','G5',0,'E5',0,'D5',0,0,0,'F5',0,'A5',0,'G5',0,'F5','E5','D5',0,'F5',0,'E5',0,'D5','C5','B4',0,'D5',0,'G5',0,'B4',0,'C5',0,0,0,0,0,0,0),
+    bass: new Array('C3',0,0,0,'G3',0,0,0,'F3',0,0,0,'C3',0,0,0,'C3',0,0,0,'E3',0,0,0,'G3',0,0,0,'G2',0,0,0,'D3',0,0,0,'G3',0,0,0,'F3',0,0,0,'C3',0,0,0,'G2',0,0,0,'B2',0,0,0,'C3',0,0,0,0,0,0,0),
+    fn: (ctx, s, t, d) => {
+      tone(ctx, N[d.mel[s]], 'triangle', t, 0.35, 0.15);
+      tone(ctx, N[d.mel[s]], 'sine', t, 0.35, 0.08, 3);
+      tone(ctx, N[d.bass[s]], 'triangle', t, 0.25, 0.18);
+      if (s % 8 === 4) tone(ctx, N.G4, 'sine', t, 0.15, 0.06);
+    }
+  },
+  battle2: {
+    bpm: 146, div: 4, len: 64,
+    mel: new Array('E5',0,'G5',0,'B5',0,'A5','G5','F5',0,'A5',0,'D5',0,0,0,'C5',0,'E5',0,'G5',0,'A5',0,'B5',0,'A5','G5','A5',0,0,0,'B5',0,'D6',0,'C6',0,'B5','A5','G5',0,'A5',0,'B5',0,0,0,'A5',0,'G5','F5','E5',0,'D5',0,'C5',0,'D5',0,'E5',0,0,0),
+    bass: new Array('E2',0,'E3',0,'E2',0,'E3',0,'D2',0,'D3',0,'D2',0,'D3',0,'C2',0,'C3',0,'C2',0,'C3',0,'B2',0,'B3',0,'B2',0,'B3',0,'G2',0,'G3',0,'G2',0,'G3',0,'E2',0,'E3',0,'E2',0,'E3',0,'F2',0,'F3',0,'G2',0,'G3',0,'E2',0,'B2',0,'E3',0,0,0),
+    fn: (ctx, s, t, d) => {
+      tone(ctx, N[d.mel[s]], 'square', t, 0.22, 0.08, 3);
+      tone(ctx, N[d.mel[s]], 'triangle', t, 0.22, 0.1);
+      tone(ctx, N[d.bass[s]], 'sawtooth', t, 0.14, 0.14);
+      if (s % 8 === 0 || s % 8 === 6) drum(ctx, t, false);
+      if (s % 8 === 4) drum(ctx, t, true);
+    }
+  },
+  boss2: {
+    bpm: 160, div: 4, len: 64,
+    mel: new Array('A5',0,0,'E5','F5',0,'G5',0,'A5',0,0,0,'B5',0,'C6',0,'B5',0,0,'G5','E5',0,'G5',0,'A5',0,0,0,0,0,0,0,'C6',0,0,'B5','A5',0,'G5',0,'F5',0,'G5',0,'A5',0,'B5',0,'C6',0,'D6','C6','B5',0,'A5',0,'G5',0,'E5',0,'A5',0,0,0),
+    chords: new Array(new Array('A3','C4','E4','A4'), new Array('G3','D4','G4','B4'), new Array('F3','A3','C4','F4'), new Array('E3','G3','E4','G4')),
+    roots: new Array('A2', 'G2', 'F2', 'E2'),
+    arpIdx: new Array(0, 2, 1, 3, 0, 2, 1, 3, 0, 1, 2, 3, 2, 1, 2, 3),
+    fn: (ctx, s, t, d) => {
+      const bar = Math.floor(s / 16);
+      const sub = s % 16;
+      tone(ctx, N[d.mel[s]], 'sawtooth', t, 0.34, 0.11, 4);
+      const arpNote = d.chords[bar][d.arpIdx[sub]];
+      tone(ctx, N[arpNote], 'triangle', t, 0.13, 0.06);
+      const r = N[d.roots[bar]];
+      tone(sub % 2 ? r * 2 : r, 'sawtooth', t, 0.11, 0.13);
+      if (sub === 0 || sub === 6 || sub === 8 || sub === 14) drum(ctx, t, false);
+      if (sub === 4 || sub === 12) drum(ctx, t, true);
+    }
+  }
+};
+
+async function exportWav(trackName, filename) {
+  const d = TRACKS[trackName];
+  const stepSec = (60 / d.bpm) / d.div;
+  const loops = 2;
+  const totalSec = stepSec * d.len * loops + 0.5;
+  const ctx = new OfflineAudioContext(1, Math.ceil(44100 * totalSec), 44100);
+
+  for (let l = 0; l < loops; l++) {
+    for (let s = 0; s < d.len; s++) {
+      const t = (l * d.len + s) * stepSec;
+      d.fn(ctx, s, t, d);
+    }
+  }
+
+  const renderedBuffer = await ctx.startRendering();
+  const wavBlob = bufferToWav(renderedBuffer);
+  const url = URL.createObjectURL(wavBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

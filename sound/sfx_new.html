@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>재미있는 경험치 · 피격음 · 발사음 9종 추출기</title>
+<style>
+  body { background: #FFF9EC; font-family: sans-serif; color: #4A403A; max-width: 660px; margin: 30px auto; padding: 20px; text-align: center; }
+  h2 { color: #F77F00; }
+  h3.sec { color: #D62828; margin-top: 24px; border-bottom: 2px solid #FFE8C2; padding-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .card { background: #FFF; border-radius: 14px; padding: 14px 10px; border: 2px solid #FFE8C2; }
+  .card h4 { margin: 0 0 10px; font-size: 13px; color: #5C4B51; }
+  button { background: #FCBF49; color: #3D2C2E; border: none; padding: 8px 14px; border-radius: 16px; font-weight: bold; font-size: 12px; cursor: pointer; }
+  button:hover { background: #F77F00; color: #FFF; }
+</style>
+</head>
+<body>
+
+<h2>🎪 이색 코믹 효과음 9종 (경험치 · 피격 · 발사)</h2>
+<p>귀가 피로하지 않으면서도 유쾌한 개성이 살아있는 9가지 효과음입니다.</p>
+
+<h3 class="sec">⭐ 경험치 습득음 (3종)</h3>
+<div class="grid">
+  <div class="card"><h4>① 요정 가루 띠리링</h4><button onclick="dlFun9('e_fairy', 'sfx_fun5_exp_fairy.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>② 젤리 흡수 츄릅!</h4><button onclick="dlFun9('e_slurp', 'sfx_fun5_exp_slurp.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>③ 보너스 띵동!</h4><button onclick="dlFun9('e_ding', 'sfx_fun5_exp_dingdong.wav')">💾 WAV 다운로드</button></div>
+</div>
+
+<h3 class="sec">💥 몬스터 피격음 (3종)</h3>
+<div class="grid">
+  <div class="card"><h4>④ 장난감 펭귄 뀍!</h4><button onclick="dlFun9('h_penguin', 'sfx_fun5_hit_penguin.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑤ 고무줄 튕기기 띠잉~</h4><button onclick="dlFun9('h_twang', 'sfx_fun5_hit_twang.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑥ 만화 뽁뽁이 톡!</h4><button onclick="dlFun9('h_wrap', 'sfx_fun5_hit_bubblewrap.wav')">💾 WAV 다운로드</button></div>
+</div>
+
+<h3 class="sec">🫧 버블샷 발사음 (3종)</h3>
+<div class="grid">
+  <div class="card"><h4>⑦ 장난감 딱총 탕!</h4><button onclick="dlFun9('s_popgun', 'sfx_fun5_shot_popgun.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑧ 스프링 대포 뾰옹!</h4><button onclick="dlFun9('s_spring', 'sfx_fun5_shot_spring.wav')">💾 WAV 다운로드</button></div>
+  <div class="card"><h4>⑨ 꼬마 우주선 삐용!</h4><button onclick="dlFun9('s_ufo', 'sfx_fun5_shot_ufo.wav')">💾 WAV 다운로드</button></div>
+</div>
+
+<script>
+function bufferToWav(buf) {
+  const len = buf.length * 2 + 44, ab = new ArrayBuffer(len), v = new DataView(ab), ch = buf.getChannelData(0);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, len - 8, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, buf.length * 2, true);
+  for (let i = 0, o = 44; i < ch.length; i++, o += 2) {
+    const s = Math.max(-1, Math.min(1, ch[i]));
+    v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return new Blob([ab], { type: 'audio/wav' });
+}
+
+const FUN_SFX9 = {
+  // 1. 요정 가루 띠리링 (경쾌한 3단 상행 트라이앵글)
+  e_fairy: {
+    dur: 0.34,
+    fn: (ctx) => {
+      const notes = new Array(587.33, 783.99, 1174.66);
+      notes.forEach((f, i) => {
+        const t = i * 0.045, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.18, t + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.20);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.21);
+      });
+    }
+  },
+  // 2. 젤리 흡수 츄릅! (가속도 붙는 S자형 피치 상승)
+  e_slurp: {
+    dur: 0.28,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(320, 0);
+      o.frequency.linearRampToValueAtTime(460, 0.08);
+      o.frequency.exponentialRampToValueAtTime(1180, 0.18);
+      g.gain.setValueAtTime(0.001, 0);
+      g.gain.linearRampToValueAtTime(0.19, 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, 0.26);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.27);
+    }
+  },
+  // 3. 보너스 띵동! (맑은 2음 종소리)
+  e_ding: {
+    dur: 0.34,
+    fn: (ctx) => {
+      const notes = new Array(880, 698.46);
+      notes.forEach((f, i) => {
+        const t = i * 0.08, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.18, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.23);
+      });
+    }
+  },
+  // 4. 장난감 펭귄 뀍! (공기가 눌리며 짧게 울리는 귀여운 인형 소리)
+  h_penguin: {
+    dur: 0.28,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(480, 0);
+      o.frequency.linearRampToValueAtTime(720, 0.04);
+      o.frequency.exponentialRampToValueAtTime(390, 0.14);
+      f.type = 'bandpass'; f.frequency.setValueAtTime(1200, 0); f.Q.setValueAtTime(2.5, 0);
+      g.gain.setValueAtTime(0.001, 0);
+      g.gain.linearRampToValueAtTime(0.21, 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, 0.24);
+      o.connect(f); f.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.25);
+    }
+  },
+  // 5. 고무줄 튕기기 띠잉~ (빠른 비브라토와 함께 위로 탄성 있게 튕김)
+  h_twang: {
+    dur: 0.30,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), lfo = ctx.createOscillator(), lfoG = ctx.createGain(), g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(260, 0);
+      o.frequency.exponentialRampToValueAtTime(460, 0.20);
+      lfo.frequency.setValueAtTime(28, 0);
+      lfoG.gain.setValueAtTime(40, 0);
+      lfo.connect(lfoG); lfoG.connect(o.frequency);
+      g.gain.setValueAtTime(0.001, 0);
+      g.gain.linearRampToValueAtTime(0.21, 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, 0.28);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); lfo.start(0);
+      o.stop(0.29); lfo.stop(0.29);
+    }
+  },
+  // 6. 만화 뽁뽁이 톡! (매우 짧은 어택과 둥근 피치 팝)
+  h_wrap: {
+    dur: 0.24,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(450, 0);
+      o.frequency.exponentialRampToValueAtTime(950, 0.045);
+      g.gain.setValueAtTime(0.001, 0);
+      g.gain.linearRampToValueAtTime(0.22, 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, 0.16);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.17);
+    }
+  },
+  // 7. 장난감 딱총 탕! (가벼운 타격 어택 + 하강 톤)
+  s_popgun: {
+    dur: 0.22,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(760, 0);
+      o.frequency.exponentialRampToValueAtTime(210, 0.11);
+      g.gain.setValueAtTime(0.001, 0);
+      g.gain.linearRampToValueAtTime(0.22, 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, 0.18);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.19);
+    }
+  },
+  // 8. 스프링 대포 뾰옹! (아래로 눌렸다가 위로 튕겨 나가는 발사음)
+  s_spring: {
+    dur: 0.24,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(440, 0);
+      o.frequency.linearRampToValueAtTime(280, 0.04);
+      o.frequency.exponentialRampToValueAtTime(880, 0.15);
+      g.gain.setValueAtTime(0.001, 0);
+      g.gain.linearRampToValueAtTime(0.20, 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.23);
+    }
+  },
+  // 9. 꼬마 우주선 삐용! (2단 주파수 점프로 날아가는 8비트 광선)
+  s_ufo: {
+    dur: 0.24,
+    fn: (ctx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(520, 0);
+      o.frequency.linearRampToValueAtTime(780, 0.05);
+      o.frequency.setValueAtTime(640, 0.06);
+      o.frequency.exponentialRampToValueAtTime(1120, 0.16);
+      g.gain.setValueAtTime(0.001, 0);
+      g.gain.linearRampToValueAtTime(0.19, 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(0); o.stop(0.23);
+    }
+  }
+};
+
+async function dlFun9(key, filename) {
+  const item = FUN_SFX9[key];
+  const ctx = new OfflineAudioContext(1, Math.ceil(44100 * item.dur), 44100);
+  item.fn(ctx);
+  const buf = await ctx.startRendering();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(bufferToWav(buf));
+  a.download = filename;
+  a.click();
+}
+</script>
+</body>
+</html>

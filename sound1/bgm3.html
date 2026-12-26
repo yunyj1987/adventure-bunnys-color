@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Adventure Bunny's Color - 일반 스테이지 전투 BGM</title>
+  <style>
+    body {
+      background-color: #F0F4FF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: sans-serif;
+      color: #4A4E69;
+    }
+    button {
+      background: linear-gradient(135deg, #FF9AA2, #FFB7B2, #FFDAC1, #E2F0CB, #B5EAD7, #C7CEEA);
+      color: #3D405B;
+      font-weight: bold;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(199, 206, 234, 0.6);
+      margin: 10px;
+      transition: transform 0.1s;
+    }
+    button:active { transform: scale(0.95); }
+    button.stop { background: #E2E8F0; color: #4A5568; }
+  </style>
+</head>
+<body>
+
+  <h2>🫧 Adventure Bunny's Color</h2>
+  <p>③ 일반 스테이지 전투 BGM - 142 BPM (통통 튀는 무지개 물감 파티 액션)</p>
+  <div>
+    <button onclick="rainbowBattleBGM.start()">▶️ 전투 BGM 재생하기</button>
+    <button class="stop" onclick="rainbowBattleBGM.stop()">⏹️ 정지</button>
+  </div>
+
+  <script>
+    class RainbowBattleBGM {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        this.bpm = 142;
+        this.stepDuration = (60 / this.bpm) / 4;
+
+        this.notes = {
+          'F2': 87.31, 'G2': 98.00, 'A2': 110.00, 'Bb2': 116.54, 'C3': 130.81, 'D3': 146.83, 'E3': 164.81,
+          'F3': 174.61, 'G3': 196.00, 'A3': 220.00, 'Bb3': 233.08, 'C4': 261.63, 'D4': 293.66, 'E4': 329.63,
+          'F4': 349.23, 'G4': 392.00, 'A4': 440.00, 'Bb4': 466.16, 'C5': 523.25, 'D5': 587.33, 'E5': 659.25,
+          'F5': 698.46, 'G5': 783.99, 'A5': 880.00, 'Bb5': 932.33, 'C6': 1046.50, 'D6': 1174.66, 'E6': 1318.51
+        };
+
+        this.melody = [
+          'D5', null, 'F5', null, 'A5', null, 'G5', 'F5', 'E5', null, 'F5', null, 'D5', null, null, null,
+          'Bb4', null, 'D5', null, 'F5', null, 'G5', null, 'A5', null, 'G5', 'F5', 'G5', null, null, null,
+          'C5', null, 'E5', null, 'G5', null, 'A5', 'G5', 'F5', null, 'E5', null, 'C5', null, null, null,
+          'E5', null, 'F5', 'G5', 'A5', null, 'G5', null, 'F5', null, 'E5', null, 'D5', null, null, null,
+          'A5', null, 'C6', null, 'A5', null, 'G5', 'F5', 'G5', null, 'A5', null, 'F5', null, null, null,
+          'G5', null, 'Bb5', null, 'A5', null, 'G5', 'F5', 'E5', null, 'F5', null, 'G5', null, null, null,
+          'D5', null, 'F5', null, 'Bb5', null, 'A5', 'G5', 'C6', null, 'Bb5', null, 'A5', null, 'G5', null,
+          'F5', null, 'G5', 'A5', 'D5', null, null, null, 'A4', null, 'C5', null, 'D5', null, null, null
+        ];
+
+        this.bass = [
+          'D2', null, 'D3', null, 'D2', null, 'D3', null, 'D2', null, 'D3', null, 'F2', null, 'A2', null,
+          'Bb2', null, 'Bb3', null, 'Bb2', null, 'Bb3', null, 'Bb2', null, 'Bb3', null, 'D3', null, 'F3', null,
+          'C3', null, 'C4', null, 'C3', null, 'C4', null, 'C3', null, 'C4', null, 'E3', null, 'G3', null,
+          'A2', null, 'A3', null, 'A2', null, 'A3', null, 'A2', null, 'G2', null, 'F2', null, 'E2', null,
+          'F2', null, 'F3', null, 'F2', null, 'F3', null, 'F2', null, 'F3', null, 'A2', null, 'C3', null,
+          'C3', null, 'C4', null, 'C3', null, 'C4', null, 'C3', null, 'C4', null, 'G2', null, 'E2', null,
+          'Bb2', null, 'Bb3', null, 'Bb2', null, 'Bb3', null, 'C3', null, 'C4', null, 'C3', null, 'C4', null,
+          'D2', null, 'D3', null, 'D2', null, 'D3', null, 'A2', null, 'C3', null, 'D3', null, null, null
+        ];
+
+        this.arpPattern = [
+          'F5', 'A5', 'D6', 'A5', 'F5', 'A5', 'D6', 'A5',
+          'G5', 'Bb5', 'D6', 'Bb5', 'G5', 'Bb5', 'E6', 'C6'
+        ];
+      }
+
+      playSynthLead(freq, time) {
+        if (!freq) return;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'square';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, time);
+        osc2.frequency.setValueAtTime(freq * 1.004, time);
+
+        const osc1Gain = this.ctx.createGain();
+        osc1Gain.gain.setValueAtTime(0.06, time);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.14, time + 0.01);
+        gain.gain.setValueAtTime(0.11, time + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+
+        osc1.connect(osc1Gain);
+        osc1Gain.connect(gain);
+        osc2.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(time);
+        osc2.start(time);
+        osc1.stop(time + 0.3);
+        osc2.stop(time + 0.3);
+      }
+
+      playFunkyBass(freq, time) {
+        if (!freq) return;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, time);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, time);
+        filter.frequency.exponentialRampToValueAtTime(220, time + 0.14);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.22, time + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.16);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + 0.18);
+      }
+
+      playXylophone(freq, time) {
+        if (!freq) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.045, time + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.12);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + 0.13);
+      }
+
+      playKick(time) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, time);
+        osc.frequency.exponentialRampToValueAtTime(42, time + 0.09);
+
+        gain.gain.setValueAtTime(0.28, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.11);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + 0.12);
+      }
+
+      playSnare(time, isHihat = false) {
+        const bufferSize = this.ctx.sampleRate * (isHihat ? 0.04 : 0.12);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = isHihat ? 'highpass' : 'bandpass';
+        filter.frequency.setValueAtTime(isHihat ? 7000 : 1800, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(isHihat ? 0.04 : 0.14, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + (isHihat ? 0.035 : 0.11));
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        noise.start(time);
+      }
+
+      scheduler() {
+        const now = this.ctx.currentTime;
+        const stepInBar = this.step % 16;
+
+        const melNote = this.melody[this.step];
+        if (melNote && this.notes[melNote]) {
+          this.playSynthLead(this.notes[melNote], now);
+        }
+
+        const bassNote = this.bass[this.step];
+        if (bassNote && this.notes[bassNote]) {
+          this.playFunkyBass(this.notes[bassNote], now);
+        }
+
+        if (this.step % 2 === 0) {
+          const arpNote = this.arpPattern[stepInBar];
+          if (arpNote && this.notes[arpNote]) {
+            this.playXylophone(this.notes[arpNote], now);
+          }
+        }
+
+        if (stepInBar === 0 || stepInBar === 8 || stepInBar === 10) {
+          this.playKick(now);
+        }
+        if (stepInBar === 4 || stepInBar === 12) {
+          this.playSnare(now, false);
+        } else if (stepInBar % 2 === 0) {
+          this.playSnare(now, true);
+        }
+
+        this.step = (this.step + 1) % this.melody.length;
+      }
+
+      start() {
+        if (this.isPlaying) return;
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        this.isPlaying = true;
+        this.step = 0;
+        this.scheduler();
+        this.timer = setInterval(() => this.scheduler(), this.stepDuration * 1000);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+    }
+
+    const rainbowBattleBGM = new RainbowBattleBGM();
+  </script>
+</body>
+</html>

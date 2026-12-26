@@ -1,0 +1,5278 @@
+{
+ "compressionlevel": -1,
+ "height": 50,
+ "width": 50,
+ "tilewidth": 48,
+ "tileheight": 48,
+ "infinite": false,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.10.2",
+ "nextlayerid": 5,
+ "nextobjectid": 249,
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "name": "island_tiles",
+   "columns": 0,
+   "tilecount": 24,
+   "tilewidth": 256,
+   "tileheight": 256,
+   "margin": 0,
+   "spacing": 0,
+   "tilerendersize": "grid",
+   "fillmode": "stretch",
+   "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "image": "tiles/clean/piece_0_0.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 1,
+     "image": "tiles/clean/piece_0_1.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 2,
+     "image": "tiles/clean/piece_0_2.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 3,
+     "image": "tiles/clean/piece_0_3.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 4,
+     "image": "tiles/clean/piece_0_4.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 5,
+     "image": "tiles/clean/piece_1_0.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 6,
+     "image": "tiles/clean/piece_1_1.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 7,
+     "image": "tiles/clean/piece_1_2.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 8,
+     "image": "tiles/clean/piece_1_3.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 9,
+     "image": "tiles/clean/piece_1_4.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 10,
+     "image": "tiles/clean/piece_2_0.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 11,
+     "image": "tiles/clean/piece_2_1.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 12,
+     "image": "tiles/clean/piece_2_2.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 13,
+     "image": "tiles/clean/piece_2_3.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 14,
+     "image": "tiles/clean/piece_2_4.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 15,
+     "image": "tiles/clean/piece_3_0.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 16,
+     "image": "tiles/clean/piece_3_1.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 17,
+     "image": "tiles/clean/piece_3_2.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 18,
+     "image": "tiles/clean/piece_3_3.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 19,
+     "image": "tiles/clean/piece_3_4.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 20,
+     "image": "tiles/clean2/piece_2_4.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 21,
+     "image": "tiles/clean2/piece_3_4.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 22,
+     "image": "tiles/clean2/piece_0_1.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 23,
+     "image": "tiles/clean1/piece_4_0.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    }
+   ]
+  },
+  {
+   "firstgid": 101,
+   "name": "island_objects",
+   "columns": 0,
+   "tilecount": 34,
+   "tilewidth": 256,
+   "tileheight": 256,
+   "margin": 0,
+   "spacing": 0,
+   "tilerendersize": "grid",
+   "fillmode": "stretch",
+   "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "image": "objects/clean/스크린샷 2026-12-20 075341.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 1,
+     "image": "objects/clean/스크린샷 2026-12-20 075346.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 2,
+     "image": "objects/clean/스크린샷 2026-12-20 075350.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 3,
+     "image": "objects/clean/스크린샷 2026-12-20 075352.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 4,
+     "image": "objects/clean/스크린샷 2026-12-20 075358.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 5,
+     "image": "objects/clean/스크린샷 2026-12-20 075401.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 6,
+     "image": "objects/clean/스크린샷 2026-12-20 075404.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 7,
+     "image": "objects/clean/스크린샷 2026-12-20 075406.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 8,
+     "image": "objects/clean/스크린샷 2026-12-20 075409.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 9,
+     "image": "objects/clean/스크린샷 2026-12-20 075411.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 10,
+     "image": "objects/clean/스크린샷 2026-12-20 075416.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 11,
+     "image": "objects/clean/스크린샷 2026-12-20 075418.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 12,
+     "image": "objects/clean/스크린샷 2026-12-20 075421.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 13,
+     "image": "objects/clean/스크린샷 2026-12-20 075423.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 14,
+     "image": "objects/clean/스크린샷 2026-12-20 075425.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 15,
+     "image": "objects/clean/스크린샷 2026-12-20 075429.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 16,
+     "image": "objects/clean/스크린샷 2026-12-20 075433.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 17,
+     "image": "objects/clean/스크린샷 2026-12-20 075437.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 18,
+     "image": "objects/clean/스크린샷 2026-12-20 075440.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 19,
+     "image": "objects/clean/스크린샷 2026-12-20 075443.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 20,
+     "image": "objects/clean/스크린샷 2026-12-20 075451.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 21,
+     "image": "objects/clean/스크린샷 2026-12-20 075453.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 22,
+     "image": "objects/clean/스크린샷 2026-12-20 075456.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 23,
+     "image": "objects/clean/스크린샷 2026-12-20 075458.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 24,
+     "image": "objects/clean/스크린샷 2026-12-20 075505.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 25,
+     "image": "objects/clean/스크린샷 2026-12-20 075507.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 26,
+     "image": "objects/clean/스크린샷 2026-12-20 075510.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 27,
+     "image": "objects/clean/스크린샷 2026-12-20 075512.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 28,
+     "image": "objects/clean/스크린샷 2026-12-20 075514.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 29,
+     "image": "objects/clean/스크린샷 2026-12-20 075516.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 30,
+     "image": "objects/clean/스크린샷 2026-12-20 075523.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 31,
+     "image": "objects/clean/스크린샷 2026-12-20 075530.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 32,
+     "image": "objects/clean/스크린샷 2026-12-20 075533.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 33,
+     "image": "objects/clean/스크린샷 2026-12-20 075538.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    }
+   ]
+  },
+  {
+   "firstgid": 201,
+   "name": "island_houses",
+   "columns": 0,
+   "tilecount": 15,
+   "tilewidth": 256,
+   "tileheight": 256,
+   "margin": 0,
+   "spacing": 0,
+   "tilerendersize": "grid",
+   "fillmode": "stretch",
+   "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "image": "houses/house_tokking.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 1,
+     "image": "houses/house_tiger.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 2,
+     "image": "houses/house_cat.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 3,
+     "image": "houses/shop_cafe.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 4,
+     "image": "houses/house_fox.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 5,
+     "image": "houses/house_parrot.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 6,
+     "image": "houses/house_giraffe.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 7,
+     "image": "houses/shop_atelier.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 8,
+     "image": "houses/house_frog.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 9,
+     "image": "houses/house_sheep.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 10,
+     "image": "houses/house_owl.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 11,
+     "image": "houses/house_bear.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 12,
+     "image": "houses/shop_seed.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 13,
+     "image": "houses/house_panda.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    },
+    {
+     "id": 14,
+     "image": "houses/house_penguin.png",
+     "imagewidth": 256,
+     "imageheight": 256
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "Ground",
+   "type": "tilelayer",
+   "x": 0,
+   "y": 0,
+   "width": 50,
+   "height": 50,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,2,1,1,1,1,1,1,7,7,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,1,22,22,
+   22,22,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,1,1,1,1,3,2,1,1,1,3,1,1,3,1,1,2,2,1,1,1,1,22,22,
+   22,22,1,1,1,1,1,1,2,1,1,1,2,1,1,1,1,3,1,1,1,1,1,1,7,7,1,1,1,1,3,1,1,3,1,1,1,1,1,1,1,1,1,1,1,3,1,2,22,22,
+   22,22,1,1,3,2,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,7,7,3,1,1,1,1,1,1,1,1,1,1,1,2,1,2,1,1,3,1,1,1,1,22,22,
+   22,22,1,1,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,21,21,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,1,1,22,22,
+   22,22,1,1,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,21,21,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,1,2,22,22,
+   22,22,1,3,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,2,1,1,1,7,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,1,1,2,1,1,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,1,2,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,3,22,22,
+   22,22,1,1,1,1,1,1,1,1,1,2,1,1,2,1,1,3,1,1,1,1,1,1,7,7,3,1,1,1,2,2,3,1,1,1,1,1,1,1,1,1,1,1,3,1,1,3,22,22,
+   22,22,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,2,7,7,1,1,1,1,2,1,1,1,1,1,1,1,2,1,2,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,1,1,1,1,1,1,3,1,1,3,1,1,1,1,3,1,1,1,1,1,7,7,1,1,1,3,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,1,3,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,3,1,7,7,1,1,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,2,1,1,1,1,22,22,
+   22,22,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,3,1,1,1,3,1,22,22,
+   22,22,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,1,1,1,1,1,1,1,1,1,1,1,3,1,2,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,2,2,2,1,1,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,22,22,
+   22,22,1,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,7,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,3,1,1,1,1,22,22,
+   22,22,1,2,3,2,2,2,1,1,1,1,1,1,1,1,1,1,8,6,6,6,6,6,8,8,6,6,6,6,6,8,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,2,1,2,2,2,1,1,1,1,1,1,1,1,1,7,1,2,1,1,1,7,7,1,1,1,1,1,7,2,1,3,1,1,1,1,3,1,1,1,1,1,1,1,1,22,22,
+   22,22,3,3,1,2,2,2,1,2,3,1,1,1,1,1,1,1,7,1,3,1,1,1,7,7,1,1,1,1,2,7,1,1,1,1,1,1,1,2,1,3,1,1,1,1,1,1,22,22,
+   22,22,3,1,2,2,2,1,1,3,1,1,1,1,1,1,1,1,7,1,1,5,10,5,10,5,10,5,10,1,3,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,22,22,
+   22,22,2,2,1,2,2,3,1,1,1,1,1,1,1,1,1,1,7,3,1,10,5,10,5,10,5,10,5,1,1,7,1,12,12,12,12,1,1,1,1,1,1,3,1,1,1,1,22,22,
+   22,22,1,3,1,2,2,1,2,1,1,1,1,1,1,1,1,3,7,3,1,5,10,5,10,5,10,5,10,1,2,7,12,12,12,12,12,12,1,1,3,1,1,2,1,1,1,1,22,22,
+   22,22,1,2,6,6,6,6,6,6,6,6,6,6,6,6,6,6,8,6,6,10,5,10,5,10,5,10,5,6,6,8,12,12,12,12,12,12,6,6,6,6,1,1,1,1,1,1,22,22,
+   22,22,3,1,6,6,6,6,6,6,6,6,6,6,6,6,6,6,8,6,6,5,10,5,10,5,10,5,10,6,6,8,12,12,12,12,12,12,6,6,6,6,1,1,1,1,1,1,22,22,
+   22,22,3,1,1,1,1,2,1,1,1,1,1,1,1,1,3,1,7,1,1,10,5,10,5,10,5,10,5,1,1,7,12,12,12,12,12,12,1,1,3,1,1,2,1,1,3,1,22,22,
+   22,22,1,1,1,1,1,2,1,1,1,1,1,1,2,1,1,1,7,1,1,5,10,5,10,5,10,5,10,1,1,7,1,12,12,12,12,1,3,1,1,1,2,1,1,1,1,1,22,22,
+   22,22,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,1,1,10,5,10,5,10,5,10,5,1,2,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,7,1,1,1,3,3,7,7,1,1,1,1,1,7,1,2,1,1,3,1,1,1,1,1,1,1,1,1,1,1,22,22,
+   22,22,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,2,1,2,1,1,7,7,1,1,1,1,1,7,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,1,22,22,
+   22,22,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,8,6,6,6,6,6,8,8,6,6,6,6,6,8,1,1,1,1,1,1,1,1,1,2,1,3,1,1,1,1,22,22,
+   22,22,3,1,1,1,3,1,1,1,1,1,1,1,1,1,1,1,3,1,1,2,1,1,7,7,3,1,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,1,1,22,22,
+   22,22,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,1,3,1,3,2,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,1,1,1,1,1,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,1,1,1,1,2,1,1,1,1,1,1,1,2,1,3,1,1,1,1,1,1,1,22,22,
+   22,22,1,1,1,1,1,1,1,1,1,2,1,1,1,1,2,1,3,1,1,1,1,1,7,7,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,3,22,22,
+   22,22,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,22,22,
+   22,22,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,22,22,
+   22,22,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,
+   22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22
+  ]
+  },
+  {
+   "id": 2,
+   "name": "Deco",
+   "type": "tilelayer",
+   "x": 0,
+   "y": 0,
+   "width": 50,
+   "height": 50,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,18,0,18,0,0,0,0,18,0,18,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,20,20,20,20,20,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,20,20,20,20,20,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,18,0,18,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  ]
+  },
+  {
+   "id": 3,
+   "name": "Objects",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 1,
+     "name": "tokking",
+     "type": "house",
+     "class": "house",
+     "gid": 201,
+     "x": 957,
+     "y": 672,
+     "width": 150,
+     "height": 150,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "tokking"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "name": "carrotBox",
+     "type": "deco",
+     "class": "deco",
+     "gid": 116,
+     "x": 923,
+     "y": 716,
+     "width": 34,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 6,
+     "name": "lavender",
+     "type": "deco",
+     "class": "deco",
+     "gid": 126,
+     "x": 1104,
+     "y": 716,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 7,
+     "name": "tiger",
+     "type": "house",
+     "class": "house",
+     "gid": 202,
+     "x": 1293,
+     "y": 672,
+     "width": 150,
+     "height": 150,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "tiger"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "name": "snowPine",
+     "type": "deco",
+     "class": "deco",
+     "gid": 122,
+     "x": 1266,
+     "y": 716,
+     "width": 20,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 12,
+     "name": "barrel",
+     "type": "deco",
+     "class": "deco",
+     "gid": 128,
+     "x": 1447,
+     "y": 716,
+     "width": 27,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 13,
+     "name": "cat",
+     "type": "house",
+     "class": "house",
+     "gid": 203,
+     "x": 1690,
+     "y": 672,
+     "width": 124,
+     "height": 124,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "cat"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "lavender",
+     "type": "deco",
+     "class": "deco",
+     "gid": 126,
+     "x": 1640,
+     "y": 716,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 18,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 1829,
+     "y": 716,
+     "width": 31,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 19,
+     "name": "cafe",
+     "type": "house",
+     "class": "house",
+     "gid": 204,
+     "x": 1445,
+     "y": 912,
+     "width": 134,
+     "height": 134,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "cafe"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "name": "barrel",
+     "type": "deco",
+     "class": "deco",
+     "gid": 128,
+     "x": 1407,
+     "y": 956,
+     "width": 27,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 24,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 1584,
+     "y": 956,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 25,
+     "name": "fox",
+     "type": "house",
+     "class": "house",
+     "gid": 205,
+     "x": 2026,
+     "y": 816,
+     "width": 124,
+     "height": 124,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "fox"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 1981,
+     "y": 860,
+     "width": 31,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 30,
+     "name": "roseBed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 125,
+     "x": 2160,
+     "y": 860,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 31,
+     "name": "parrot",
+     "type": "house",
+     "class": "house",
+     "gid": 206,
+     "x": 634,
+     "y": 672,
+     "width": 124,
+     "height": 124,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "parrot"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 584,
+     "y": 716,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 36,
+     "name": "lavender",
+     "type": "deco",
+     "class": "deco",
+     "gid": 126,
+     "x": 768,
+     "y": 716,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 37,
+     "name": "giraffe",
+     "type": "house",
+     "class": "house",
+     "gid": 207,
+     "x": 298,
+     "y": 816,
+     "width": 124,
+     "height": 124,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "giraffe"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "name": "roseBed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 125,
+     "x": 248,
+     "y": 860,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 42,
+     "name": "barrel",
+     "type": "deco",
+     "class": "deco",
+     "gid": 128,
+     "x": 439,
+     "y": 860,
+     "width": 27,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 43,
+     "name": "atelier",
+     "type": "house",
+     "class": "house",
+     "gid": 208,
+     "x": 629,
+     "y": 1008,
+     "width": 134,
+     "height": 134,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "atelier"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "name": "lavender",
+     "type": "deco",
+     "class": "deco",
+     "gid": 126,
+     "x": 584,
+     "y": 1052,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 48,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 773,
+     "y": 1052,
+     "width": 31,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 49,
+     "name": "frog",
+     "type": "house",
+     "class": "house",
+     "gid": 209,
+     "x": 256,
+     "y": 1440,
+     "width": 112,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "frog"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "name": "barrel",
+     "type": "deco",
+     "class": "deco",
+     "gid": 128,
+     "x": 207,
+     "y": 1484,
+     "width": 27,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 54,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 384,
+     "y": 1484,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 55,
+     "name": "sheep",
+     "type": "house",
+     "class": "house",
+     "gid": 210,
+     "x": 592,
+     "y": 1488,
+     "width": 112,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "sheep"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 59,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 541,
+     "y": 1532,
+     "width": 31,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 60,
+     "name": "roseBed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 125,
+     "x": 720,
+     "y": 1532,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 61,
+     "name": "owl",
+     "type": "house",
+     "class": "house",
+     "gid": 211,
+     "x": 448,
+     "y": 1680,
+     "width": 112,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "owl"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 65,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 392,
+     "y": 1724,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 66,
+     "name": "lavender",
+     "type": "deco",
+     "class": "deco",
+     "gid": 126,
+     "x": 576,
+     "y": 1724,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 67,
+     "name": "bear",
+     "type": "house",
+     "class": "house",
+     "gid": 212,
+     "x": 832,
+     "y": 1584,
+     "width": 112,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "bear"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 71,
+     "name": "roseBed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 125,
+     "x": 776,
+     "y": 1628,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 72,
+     "name": "barrel",
+     "type": "deco",
+     "class": "deco",
+     "gid": 128,
+     "x": 967,
+     "y": 1628,
+     "width": 27,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 73,
+     "name": "seed",
+     "type": "house",
+     "class": "house",
+     "gid": 213,
+     "x": 1402,
+     "y": 1584,
+     "width": 124,
+     "height": 124,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "seed"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 77,
+     "name": "lavender",
+     "type": "deco",
+     "class": "deco",
+     "gid": 126,
+     "x": 1352,
+     "y": 1628,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 78,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 1541,
+     "y": 1628,
+     "width": 31,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 79,
+     "name": "panda",
+     "type": "house",
+     "class": "house",
+     "gid": 214,
+     "x": 1696,
+     "y": 1488,
+     "width": 112,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "panda"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 83,
+     "name": "barrel",
+     "type": "deco",
+     "class": "deco",
+     "gid": 128,
+     "x": 1647,
+     "y": 1532,
+     "width": 27,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 84,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 1824,
+     "y": 1532,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 85,
+     "name": "penguin",
+     "type": "house",
+     "class": "house",
+     "gid": 215,
+     "x": 1984,
+     "y": 1632,
+     "width": 112,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "penguin"
+      },
+      {
+       "name": "yard",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "shop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "two",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 89,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 1933,
+     "y": 1676,
+     "width": 31,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 90,
+     "name": "roseBed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 125,
+     "x": 2112,
+     "y": 1676,
+     "width": 41,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 91,
+     "name": "tokking_door",
+     "type": "trigger",
+     "class": "trigger",
+     "x": 1008,
+     "y": 676,
+     "width": 48,
+     "height": 24,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "enter_lobby"
+      }
+     ]
+    },
+    {
+     "id": 92,
+     "name": "home",
+     "type": "spawn",
+     "class": "spawn",
+     "x": 1032,
+     "y": 718,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 93,
+     "name": "start",
+     "type": "spawn",
+     "class": "spawn",
+     "x": 1200,
+     "y": 1322,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 94,
+     "name": "fountain",
+     "type": "deco",
+     "class": "deco",
+     "gid": 101,
+     "x": 1148,
+     "y": 1244,
+     "width": 104,
+     "height": 104,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 96,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1013,
+     "y": 1026,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 98,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1371,
+     "y": 1026,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 100,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1013,
+     "y": 1381,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 102,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1371,
+     "y": 1381,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 104,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1138,
+     "y": 1790,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 106,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1246,
+     "y": 1790,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 108,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1122,
+     "y": 800,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 110,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1262,
+     "y": 520,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 112,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 792,
+     "y": 1186,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 114,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1592,
+     "y": 1186,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 116,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1102,
+     "y": 735,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 118,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1282,
+     "y": 735,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 120,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 892,
+     "y": 1560,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 122,
+     "name": "lamp",
+     "type": "deco",
+     "class": "deco",
+     "gid": 106,
+     "x": 1472,
+     "y": 1560,
+     "width": 16,
+     "height": 46,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "light",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 124,
+     "name": "bench",
+     "type": "deco",
+     "class": "deco",
+     "gid": 119,
+     "x": 1091,
+     "y": 1036,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 125,
+     "name": "bench",
+     "type": "deco",
+     "class": "deco",
+     "gid": 119,
+     "x": 1279,
+     "y": 1036,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 126,
+     "name": "bench",
+     "type": "deco",
+     "class": "deco",
+     "gid": 119,
+     "x": 1091,
+     "y": 1386,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 127,
+     "name": "bench",
+     "type": "deco",
+     "class": "deco",
+     "gid": 119,
+     "x": 1279,
+     "y": 1386,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 128,
+     "name": "sign",
+     "type": "deco",
+     "class": "deco",
+     "gid": 120,
+     "x": 1150,
+     "y": 1440,
+     "width": 32,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 129,
+     "name": "picnic",
+     "type": "deco",
+     "class": "deco",
+     "gid": 117,
+     "x": 1456,
+     "y": 1060,
+     "width": 48,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 130,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 1141,
+     "y": 1096,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 131,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 1231,
+     "y": 1306,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 132,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 1291,
+     "y": 1096,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 133,
+     "name": "flowerbed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 110,
+     "x": 1081,
+     "y": 1311,
+     "width": 31,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 134,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 921,
+     "y": 976,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 136,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 1411,
+     "y": 976,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 138,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 921,
+     "y": 1436,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 140,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 1411,
+     "y": 1436,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 142,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 785,
+     "y": 1250,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 144,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 525,
+     "y": 900,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 146,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 965,
+     "y": 520,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 148,
+     "name": "cherryTree",
+     "type": "deco",
+     "class": "deco",
+     "gid": 104,
+     "x": 1445,
+     "y": 540,
+     "width": 70,
+     "height": 78,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 150,
+     "name": "mailbox",
+     "type": "mailbox",
+     "class": "mailbox",
+     "gid": 118,
+     "x": 1120,
+     "y": 706,
+     "width": 20,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "wardrobe"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "button"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "mail"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 44
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 20
+      }
+     ]
+    },
+    {
+     "id": 152,
+     "name": "snowPine",
+     "type": "deco",
+     "class": "deco",
+     "gid": 122,
+     "x": 1455,
+     "y": 700,
+     "width": 50,
+     "height": 84,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 154,
+     "name": "snowPine",
+     "type": "deco",
+     "class": "deco",
+     "gid": 122,
+     "x": 1445,
+     "y": 590,
+     "width": 50,
+     "height": 84,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 156,
+     "name": "roseBed",
+     "type": "deco",
+     "class": "deco",
+     "gid": 125,
+     "x": 1093,
+     "y": 780,
+     "width": 34,
+     "height": 28,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 157,
+     "name": "lavender",
+     "type": "deco",
+     "class": "deco",
+     "gid": 126,
+     "x": 1273,
+     "y": 780,
+     "width": 34,
+     "height": 28,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 158,
+     "name": "carrot_plot",
+     "type": "carrot_plot",
+     "class": "carrot_plot",
+     "gid": 102,
+     "x": 858,
+     "y": 700,
+     "width": 36,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_orange"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 26
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": -4
+      },
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 159,
+     "name": "carrot_plot",
+     "type": "carrot_plot",
+     "class": "carrot_plot",
+     "gid": 102,
+     "x": 902,
+     "y": 700,
+     "width": 36,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_orange"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 26
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": -4
+      },
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 160,
+     "name": "carrot_plot",
+     "type": "carrot_plot",
+     "class": "carrot_plot",
+     "gid": 102,
+     "x": 946,
+     "y": 700,
+     "width": 36,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_orange"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 26
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": -4
+      },
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 161,
+     "name": "carrot_plot",
+     "type": "carrot_plot",
+     "class": "carrot_plot",
+     "gid": 102,
+     "x": 858,
+     "y": 744,
+     "width": 36,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_orange"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 26
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": -4
+      },
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 162,
+     "name": "carrot_plot",
+     "type": "carrot_plot",
+     "class": "carrot_plot",
+     "gid": 102,
+     "x": 902,
+     "y": 744,
+     "width": 36,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_orange"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 26
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": -4
+      },
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 163,
+     "name": "carrot_plot",
+     "type": "carrot_plot",
+     "class": "carrot_plot",
+     "gid": 102,
+     "x": 946,
+     "y": 744,
+     "width": 36,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_orange"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 26
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": -4
+      },
+      {
+       "name": "flat",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 164,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 1928,
+     "y": 1090,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 166,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 2004,
+     "y": 1090,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 168,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 2080,
+     "y": 1090,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 170,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 2156,
+     "y": 1090,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 172,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 1958,
+     "y": 1390,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 174,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 2034,
+     "y": 1390,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 176,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 2110,
+     "y": 1390,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 178,
+     "name": "apple_tree",
+     "type": "apple_tree",
+     "class": "apple_tree",
+     "gid": 103,
+     "x": 2186,
+     "y": 1390,
+     "width": 65,
+     "height": 72,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_red"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 38
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 6
+      },
+      {
+       "name": "soil",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 180,
+     "name": "windmill",
+     "type": "deco",
+     "class": "deco",
+     "gid": 121,
+     "x": 2142,
+     "y": 1520,
+     "width": 96,
+     "height": 120,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 182,
+     "name": "appleBasket",
+     "type": "deco",
+     "class": "deco",
+     "gid": 107,
+     "x": 1915,
+     "y": 1180,
+     "width": 30,
+     "height": 30,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 183,
+     "name": "appleBasket",
+     "type": "deco",
+     "class": "deco",
+     "gid": 107,
+     "x": 2235,
+     "y": 1420,
+     "width": 30,
+     "height": 30,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 184,
+     "name": "barrel",
+     "type": "deco",
+     "class": "deco",
+     "gid": 128,
+     "x": 1889,
+     "y": 1090,
+     "width": 22,
+     "height": 28,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 185,
+     "name": "cloud_rod",
+     "type": "fishing_spot",
+     "class": "fishing_spot",
+     "gid": 130,
+     "x": 315,
+     "y": 1270,
+     "width": 31,
+     "height": 44,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_blue"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "button"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "fish"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 56
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 22
+      }
+     ]
+    },
+    {
+     "id": 186,
+     "name": "campfire",
+     "type": "deco",
+     "class": "deco",
+     "gid": 131,
+     "x": 545,
+     "y": 1260,
+     "width": 31,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 187,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 472,
+     "y": 1180,
+     "width": 16,
+     "height": 18,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 188,
+     "name": "mushroom",
+     "type": "deco",
+     "class": "deco",
+     "gid": 132,
+     "x": 432,
+     "y": 1370,
+     "width": 16,
+     "height": 18,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 189,
+     "name": "picnicTable",
+     "type": "deco",
+     "class": "deco",
+     "gid": 127,
+     "x": 736,
+     "y": 1280,
+     "width": 48,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 190,
+     "name": "well",
+     "type": "deco",
+     "class": "deco",
+     "gid": 124,
+     "x": 805,
+     "y": 1120,
+     "width": 50,
+     "height": 56,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 192,
+     "name": "star_rod",
+     "type": "fishing_spot",
+     "class": "fishing_spot",
+     "gid": 130,
+     "x": 1215,
+     "y": 2040,
+     "width": 31,
+     "height": 44,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_yellow"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "button"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "fish"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 62
+      },
+      {
+       "name": "ox",
+       "type": "int",
+       "value": -30
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": -10
+      },
+      {
+       "name": "night_only",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 193,
+     "name": "palm",
+     "type": "deco",
+     "class": "deco",
+     "gid": 123,
+     "x": 872,
+     "y": 1790,
+     "width": 56,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 195,
+     "name": "palm",
+     "type": "deco",
+     "class": "deco",
+     "gid": 123,
+     "x": 1532,
+     "y": 1790,
+     "width": 56,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 197,
+     "name": "palm",
+     "type": "deco",
+     "class": "deco",
+     "gid": 123,
+     "x": 1772,
+     "y": 1800,
+     "width": 56,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 199,
+     "name": "palm",
+     "type": "deco",
+     "class": "deco",
+     "gid": 123,
+     "x": 572,
+     "y": 1800,
+     "width": 56,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 201,
+     "name": "parasol",
+     "type": "deco",
+     "class": "deco",
+     "gid": 129,
+     "x": 1303,
+     "y": 1830,
+     "width": 54,
+     "height": 60,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 202,
+     "name": "boat",
+     "type": "deco",
+     "class": "deco",
+     "gid": 133,
+     "x": 1722,
+     "y": 1990,
+     "width": 56,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 203,
+     "name": "shell",
+     "type": "deco",
+     "class": "deco",
+     "gid": 134,
+     "x": 1243,
+     "y": 1840,
+     "width": 14,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 204,
+     "name": "shell",
+     "type": "deco",
+     "class": "deco",
+     "gid": 134,
+     "x": 973,
+     "y": 1850,
+     "width": 14,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 205,
+     "name": "shell",
+     "type": "deco",
+     "class": "deco",
+     "gid": 134,
+     "x": 1493,
+     "y": 1860,
+     "width": 14,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 206,
+     "name": "gem_cave",
+     "type": "gem_cave",
+     "class": "gem_cave",
+     "gid": 105,
+     "x": 1139,
+     "y": 250,
+     "width": 123,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "cave_coming_soon"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "button"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "cave"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 64
+      },
+      {
+       "name": "oy",
+       "type": "int",
+       "value": 32
+      }
+     ]
+    },
+    {
+     "id": 208,
+     "name": "sapphire",
+     "type": "deco",
+     "class": "deco",
+     "gid": 114,
+     "x": 1093,
+     "y": 252,
+     "width": 22,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 209,
+     "name": "amethyst",
+     "type": "deco",
+     "class": "deco",
+     "gid": 115,
+     "x": 1285,
+     "y": 252,
+     "width": 22,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 210,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 839,
+     "y": 868,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 211,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 1669,
+     "y": 1036,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 212,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 1318,
+     "y": 1725,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 213,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 873,
+     "y": 660,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 214,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 1077,
+     "y": 1693,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 215,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 1612,
+     "y": 1629,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 216,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 803,
+     "y": 1388,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 217,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 1419,
+     "y": 536,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 218,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 840,
+     "y": 1369,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 219,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 831,
+     "y": 634,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 220,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 926,
+     "y": 1461,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 221,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 711,
+     "y": 1666,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 222,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 1011,
+     "y": 1636,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 223,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 754,
+     "y": 1364,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 224,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 1672,
+     "y": 1356,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 225,
+     "name": "clover",
+     "type": "clover",
+     "class": "clover",
+     "gid": 108,
+     "x": 531,
+     "y": 1340,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "action",
+       "type": "string",
+       "value": "gather_green"
+      },
+      {
+       "name": "mode",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "radius",
+       "type": "int",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "id": 226,
+     "name": "cloud1",
+     "type": "cloud",
+     "class": "cloud",
+     "gid": 111,
+     "x": 158,
+     "y": 946,
+     "width": 64,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 227,
+     "name": "cloud2",
+     "type": "cloud",
+     "class": "cloud",
+     "gid": 112,
+     "x": 268,
+     "y": 1006,
+     "width": 64,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 228,
+     "name": "cloud3",
+     "type": "cloud",
+     "class": "cloud",
+     "gid": 111,
+     "x": 138,
+     "y": 1126,
+     "width": 64,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 229,
+     "name": "cloud4",
+     "type": "cloud",
+     "class": "cloud",
+     "gid": 112,
+     "x": 388,
+     "y": 1196,
+     "width": 64,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 230,
+     "name": "cloud5",
+     "type": "cloud",
+     "class": "cloud",
+     "gid": 111,
+     "x": 238,
+     "y": 1306,
+     "width": 64,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 231,
+     "name": "cloud6",
+     "type": "cloud",
+     "class": "cloud",
+     "gid": 111,
+     "x": 358,
+     "y": 896,
+     "width": 64,
+     "height": 40,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 232,
+     "name": "cat_home",
+     "type": "npc_home",
+     "class": "npc_home",
+     "x": 1110,
+     "y": 1280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "friend",
+       "type": "string",
+       "value": "cat"
+      }
+     ]
+    },
+    {
+     "id": 233,
+     "name": "fox_home",
+     "type": "npc_home",
+     "class": "npc_home",
+     "x": 1290,
+     "y": 1280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "friend",
+       "type": "string",
+       "value": "fox"
+      }
+     ]
+    },
+    {
+     "id": 234,
+     "name": "parrot_home",
+     "type": "npc_home",
+     "class": "npc_home",
+     "x": 1200,
+     "y": 1110,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "friend",
+       "type": "string",
+       "value": "parrot"
+      }
+     ]
+    },
+    {
+     "id": 235,
+     "name": "giraffe_home",
+     "type": "npc_home",
+     "class": "npc_home",
+     "x": 1330,
+     "y": 1170,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "friend",
+       "type": "string",
+       "value": "giraffe"
+      }
+     ]
+    },
+    {
+     "id": 236,
+     "name": "tiger_home",
+     "type": "npc_home",
+     "class": "npc_home",
+     "x": 1070,
+     "y": 1160,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "friend",
+       "type": "string",
+       "value": "tiger"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Collision",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 2,
+     "name": "wall_tokking",
+     "type": "solid",
+     "class": "solid",
+     "x": 969,
+     "y": 638,
+     "width": 126,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 3,
+     "name": "fence_tokking_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 960,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 4,
+     "name": "fence_tokking_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 1056,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 8,
+     "name": "wall_tiger",
+     "type": "solid",
+     "class": "solid",
+     "x": 1305,
+     "y": 638,
+     "width": 126,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 9,
+     "name": "fence_tiger_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 1296,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 10,
+     "name": "fence_tiger_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 1392,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 14,
+     "name": "wall_cat",
+     "type": "solid",
+     "class": "solid",
+     "x": 1700,
+     "y": 638,
+     "width": 104,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 15,
+     "name": "fence_cat_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 1680,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 16,
+     "name": "fence_cat_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 1776,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 20,
+     "name": "wall_cafe",
+     "type": "solid",
+     "class": "solid",
+     "x": 1456,
+     "y": 878,
+     "width": 113,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 21,
+     "name": "fence_cafe_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 1440,
+     "y": 1022,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 22,
+     "name": "fence_cafe_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 1536,
+     "y": 1022,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 26,
+     "name": "wall_fox",
+     "type": "solid",
+     "class": "solid",
+     "x": 2036,
+     "y": 782,
+     "width": 104,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 27,
+     "name": "fence_fox_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 2016,
+     "y": 926,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 28,
+     "name": "fence_fox_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 2112,
+     "y": 926,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 32,
+     "name": "wall_parrot",
+     "type": "solid",
+     "class": "solid",
+     "x": 644,
+     "y": 638,
+     "width": 104,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 33,
+     "name": "fence_parrot_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 624,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 34,
+     "name": "fence_parrot_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 720,
+     "y": 782,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 38,
+     "name": "wall_giraffe",
+     "type": "solid",
+     "class": "solid",
+     "x": 308,
+     "y": 782,
+     "width": 104,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 39,
+     "name": "fence_giraffe_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 288,
+     "y": 926,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 40,
+     "name": "fence_giraffe_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 384,
+     "y": 926,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 44,
+     "name": "wall_atelier",
+     "type": "solid",
+     "class": "solid",
+     "x": 640,
+     "y": 974,
+     "width": 113,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 45,
+     "name": "fence_atelier_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 624,
+     "y": 1118,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 46,
+     "name": "fence_atelier_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 720,
+     "y": 1118,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 50,
+     "name": "wall_frog",
+     "type": "solid",
+     "class": "solid",
+     "x": 265,
+     "y": 1406,
+     "width": 94,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 51,
+     "name": "fence_frog_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 240,
+     "y": 1550,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 52,
+     "name": "fence_frog_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 336,
+     "y": 1550,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 56,
+     "name": "wall_sheep",
+     "type": "solid",
+     "class": "solid",
+     "x": 601,
+     "y": 1454,
+     "width": 94,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 57,
+     "name": "fence_sheep_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 576,
+     "y": 1598,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 58,
+     "name": "fence_sheep_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 672,
+     "y": 1598,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 62,
+     "name": "wall_owl",
+     "type": "solid",
+     "class": "solid",
+     "x": 457,
+     "y": 1646,
+     "width": 94,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 63,
+     "name": "fence_owl_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 432,
+     "y": 1790,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 64,
+     "name": "fence_owl_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 528,
+     "y": 1790,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 68,
+     "name": "wall_bear",
+     "type": "solid",
+     "class": "solid",
+     "x": 841,
+     "y": 1550,
+     "width": 94,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 69,
+     "name": "fence_bear_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 816,
+     "y": 1694,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 70,
+     "name": "fence_bear_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 912,
+     "y": 1694,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 74,
+     "name": "wall_seed",
+     "type": "solid",
+     "class": "solid",
+     "x": 1412,
+     "y": 1550,
+     "width": 104,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 75,
+     "name": "fence_seed_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 1392,
+     "y": 1694,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 76,
+     "name": "fence_seed_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 1488,
+     "y": 1694,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 80,
+     "name": "wall_panda",
+     "type": "solid",
+     "class": "solid",
+     "x": 1705,
+     "y": 1454,
+     "width": 94,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 81,
+     "name": "fence_panda_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 1680,
+     "y": 1598,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 82,
+     "name": "fence_panda_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 1776,
+     "y": 1598,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 86,
+     "name": "wall_penguin",
+     "type": "solid",
+     "class": "solid",
+     "x": 1993,
+     "y": 1598,
+     "width": 94,
+     "height": 34,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 87,
+     "name": "fence_penguin_L",
+     "type": "solid",
+     "class": "solid",
+     "x": 1968,
+     "y": 1742,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 88,
+     "name": "fence_penguin_R",
+     "type": "solid",
+     "class": "solid",
+     "x": 2064,
+     "y": 1742,
+     "width": 48,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 95,
+     "name": "fountain",
+     "type": "solid",
+     "class": "solid",
+     "x": 1160,
+     "y": 1214,
+     "width": 80,
+     "height": 30,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 97,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1016,
+     "y": 1020,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 99,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1374,
+     "y": 1020,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 101,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1016,
+     "y": 1375,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 103,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1374,
+     "y": 1375,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 105,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1141,
+     "y": 1784,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 107,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1249,
+     "y": 1784,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 109,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1125,
+     "y": 794,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 111,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1265,
+     "y": 514,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 113,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 795,
+     "y": 1180,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 115,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1595,
+     "y": 1180,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 117,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1105,
+     "y": 729,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 119,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1285,
+     "y": 729,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 121,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 895,
+     "y": 1554,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 123,
+     "name": "lamp",
+     "type": "solid",
+     "class": "solid",
+     "x": 1475,
+     "y": 1554,
+     "width": 10,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 135,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 948,
+     "y": 968,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 137,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1438,
+     "y": 968,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 139,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 948,
+     "y": 1428,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 141,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1438,
+     "y": 1428,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 143,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 812,
+     "y": 1242,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 145,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 552,
+     "y": 892,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 147,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 992,
+     "y": 512,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 149,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1472,
+     "y": 532,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 151,
+     "name": "mailbox",
+     "type": "solid",
+     "class": "solid",
+     "x": 1124,
+     "y": 700,
+     "width": 12,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 153,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1472,
+     "y": 692,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 155,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1462,
+     "y": 582,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 165,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1952,
+     "y": 1082,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 167,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 2028,
+     "y": 1082,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 169,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 2104,
+     "y": 1082,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 171,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 2180,
+     "y": 1082,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 173,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1982,
+     "y": 1382,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 175,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 2058,
+     "y": 1382,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 177,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 2134,
+     "y": 1382,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 179,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 2210,
+     "y": 1382,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 181,
+     "name": "windmill",
+     "type": "solid",
+     "class": "solid",
+     "x": 2160,
+     "y": 1490,
+     "width": 60,
+     "height": 30,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 191,
+     "name": "well",
+     "type": "solid",
+     "class": "solid",
+     "x": 808,
+     "y": 1100,
+     "width": 44,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 194,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 894,
+     "y": 1784,
+     "width": 12,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 196,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1554,
+     "y": 1784,
+     "width": 12,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 198,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 1794,
+     "y": 1794,
+     "width": 12,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 200,
+     "name": "trunk",
+     "type": "solid",
+     "class": "solid",
+     "x": 594,
+     "y": 1794,
+     "width": 12,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 207,
+     "name": "gem_cave",
+     "type": "solid",
+     "class": "solid",
+     "x": 1150,
+     "y": 218,
+     "width": 100,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 237,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 0,
+     "y": 0,
+     "width": 2400,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 238,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 1584,
+     "y": 1056,
+     "width": 192,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 239,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 1536,
+     "y": 1104,
+     "width": 288,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 240,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 1536,
+     "y": 1248,
+     "width": 288,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 241,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 1584,
+     "y": 1296,
+     "width": 192,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 242,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 0,
+     "y": 96,
+     "width": 96,
+     "height": 1824,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 243,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 2304,
+     "y": 96,
+     "width": 96,
+     "height": 1824,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 244,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 0,
+     "y": 1920,
+     "width": 1152,
+     "height": 192,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 245,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 1248,
+     "y": 1920,
+     "width": 1152,
+     "height": 192,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 246,
+     "name": "water",
+     "type": "water",
+     "class": "water",
+     "x": 0,
+     "y": 2112,
+     "width": 2400,
+     "height": 288,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 247,
+     "name": "cliff",
+     "type": "cliff",
+     "class": "cliff",
+     "x": 192,
+     "y": 288,
+     "width": 960,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 248,
+     "name": "cliff",
+     "type": "cliff",
+     "class": "cliff",
+     "x": 1248,
+     "y": 288,
+     "width": 960,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    }
+   ]
+  }
+ ]
+}
