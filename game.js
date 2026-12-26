@@ -1604,44 +1604,44 @@ const UPG = [   // 이름/설명 텍스트는 I18N[lang].upg[id] 에서 읽는�
 ];
 UPG.forEach(u => { Object.defineProperty(u, 'name', { get: () => L().upg[u.id][0] }); u.d = l => { const a = L().upg[u.id]; return (l && a[2]) || a[1]; }; });
 const DEFAULT_TUNE = {
-  maxSpd: 115,      // 캐릭터 최고속도
-  accel: 12,        // 출발/선회 가속도
-  friction: 14,     // 정지 감속도/마찰
-  turnBrake: 1.8,   // 급선회 브레이크 가중
-  enSpdMul: 1.0,    // 몬스터 이동속도 배율
-  enInertia: 0.85,  // 몬스터 추적 관성
-  enTurn: 5.5,      // 몬스터 선회 감도
-  camLead: 38,      // 카메라 전방 시야 선행 거리
-  camSmooth: 7.5,   // 카메라 추적 부드러움
-  zoomNormal: 1.0,  // 일반 상황 시야 배율
-  zoomBoss: 0.82,   // 보스/위기 상황 시야 배율
-  gameSpd: 1.0,     // 게임 배속 (0.5 / 1 / 2 / 4)
-  godMode: false,   // 무적 모드
-  enHpMul: 1.0,     // 몬스터 체력 배율
-  knockMul: 1.0,    // 피격 시 넉백 거리 배율
-  stunDur: 0.22,    // 넉백 후 경직 시간(초)
-  spawnMul: 1.0,    // 리젠 속도/발생량 배율
-  bossHpMul: 1.0,   // 보스 체력 배율
-  bossCdMul: 1.0,   // 보스 패턴 주기 배율
-  dmgMul: 1.0,      // 공격력 배율
-  fireMul: 1.0,     // 연사력 배율
-  critRate: 10,     // 물감 팡!(치명타) 확률 %
-  critMul: 2.0,     // 물감 팡! 채색 배율
-  expMul: 1.0,      // 경험치 획득 배율
-  buSpdMul: 1.0,    // 탄속 배율
-  rangeMul: 1.0,    // 자동 조준 사거리 배율
-  dropHeart: 3.5,   // 하트 드롭률 %
-  dropMag: 2.5,     // 자석 드롭률 %
-  dropBoost: 2.5,   // 부스트 드롭률 %
-  dropBomb: 2.0,    // 폭탄 드롭률 %
-  lvSpawnMul: 5,    // 레벨당 젠 증가(%)
-  lvHpMul: 4,       // 레벨당 적 체력(%)
-  stScaleMul: 1.25, // 스테이지 난이도 배율 (ST.N 마다 거듭제곱)
-  ambushCd: 8.0,    // 전방 기습 주기(초)
-  ambushCnt: 5,     // 전방 기습 마릿수
-  spawnDist: 150,   // 화면 밖 리젠 여백
-  baseAmmo: 6,      // 기본 탄창 발수
-  reloadSec: 1.7    // 기본 재장전(초)
+  "maxSpd": 100,
+  "accel": 11,
+  "friction": 7,
+  "turnBrake": 2.2,
+  "enSpdMul": 1.1,
+  "enInertia": 0.85,
+  "enTurn": 5,
+  "camLead": 14,
+  "camSmooth": 4,
+  "zoomNormal": 1.14,
+  "zoomBoss": 0.86,
+  "gameSpd": 1,
+  "godMode": true,
+  "enHpMul": 1.3,
+  "knockMul": 1.5,
+  "stunDur": 0.3,
+  "spawnMul": 1.2,
+  "bossHpMul": 1.5,
+  "bossCdMul": 0.7,
+  "dmgMul": 1,
+  "fireMul": 1,
+  "critRate": 5,
+  "critMul": 2,
+  "expMul": 1,
+  "buSpdMul": 1,
+  "rangeMul": 1,
+  "dropHeart": 1,
+  "dropMag": 2,
+  "dropBoost": 1.3,
+  "dropBomb": 0.3,
+  "lvSpawnMul": 5,
+  "lvHpMul": 4,
+  "stScaleMul": 1.25,
+  "ambushCd": 8,
+  "ambushCnt": 5,
+  "spawnDist": 150,
+  "baseAmmo": 6,
+  "reloadSec": 1.7
 };
 const TUNE = Object.assign({}, DEFAULT_TUNE, JSON.parse(localStorage.getItem('ABC_TUNE') || '{}'));
 
