@@ -233,7 +233,7 @@ const stageDecalNames = n => [...Array.from({ length: 8 }, (_, i) => 'footprint'
 for (const nm of stageDecalNames(1)) if (!DECAL_NAMES.includes(nm)) DECAL_NAMES.push(nm);
 /* [추가] 스테이지 동물 로더: character/st.N/ 우선, 없으면 animals/st.N/ (animal-xxx.png · xxx.png 등 파일명 후보 자동 탐색) */
 async function loadAnimalSprite(n, kind, hint) {
-  const dirs = ['animals/st.' + n, 'character/st.' + n];
+  const dirs = ['animals/chapter.' + n, 'animals/st.' + n];
   const names = [hint, 'animal-' + kind + '.png', kind + '.png'].filter((v, i, a) => v && a.indexOf(v) === i);
   for (const d of dirs) for (const nm of names) { const i = await loadImg(BASE + d + '/' + nm); if (i) { LOG.ok.push(d + '/' + nm); return chroma(fromImg(i), 'flood'); } }
   LOG.miss.push('animals/st.' + n + '/' + kind); return null;
@@ -288,7 +288,49 @@ async function loadDirSet(base, map, names, fps, pingpong) {
 }
 
 /* 도형 폴백 (에셋이 없어도 게임은 돌아가도록) */
-const TYPES = {   // 모든 몬스터 이미지 크기(size) 2배 확대 + 이동 속도(speed) 10% 감속
+const TYPES = {   
+  chick_gold: { r: 15, size: 42, need: 3, speed: 60, exp: 3, ai: 'swarm' },
+  ladybug: { r: 15, size: 40, need: 3, speed: 74, exp: 3, ai: 'zigzag' },
+  snail: { r: 18, size: 48, need: 8, speed: 34, exp: 5, ai: 'tank' },
+  mole: { r: 17, size: 46, need: 6, speed: 56, exp: 4, ai: 'charge' },
+  hen: { r: 18, size: 48, need: 6, speed: 52, exp: 4, ai: 'chase' },
+  crab_red: { r: 17, size: 46, need: 5, speed: 64, exp: 4, ai: 'zigzag' },
+  duck_white: { r: 17, size: 46, need: 5, speed: 58, exp: 4, ai: 'chase' },
+  frog: { r: 16, size: 44, need: 5, speed: 72, exp: 4, ai: 'leap' },
+  deer_spot: { r: 18, size: 50, need: 7, speed: 76, exp: 5, ai: 'leap' },
+  fox_arctic: { r: 18, size: 48, need: 8, speed: 78, exp: 5, ai: 'zigzag' },
+  hedgehog_pink: { r: 17, size: 46, need: 9, speed: 52, exp: 5, ai: 'spin' },
+  boar_tusk: { r: 21, size: 56, need: 14, speed: 62, exp: 8, ai: 'charge' },
+  koala_baby: { r: 18, size: 48, need: 8, speed: 50, exp: 5, ai: 'chase' },
+  owl_snow: { r: 17, size: 48, need: 7, speed: 68, exp: 5, ai: 'ranged' },
+  panda_red: { r: 21, size: 56, need: 15, speed: 46, exp: 8, ai: 'tank' },
+  raccoon_bandit: { r: 18, size: 48, need: 8, speed: 70, exp: 5, ai: 'zigzag' },
+  beaver_dam: { r: 19, size: 50, need: 10, speed: 54, exp: 6, ai: 'tank' },
+  crab_king: { r: 18, size: 48, need: 9, speed: 68, exp: 6, ai: 'zigzag' },
+  fish_clown: { r: 16, size: 44, need: 7, speed: 76, exp: 5, ai: 'swarm' },
+  lobster_blue: { r: 19, size: 52, need: 12, speed: 58, exp: 7, ai: 'charge' },
+  octopus_pink: { r: 19, size: 52, need: 11, speed: 52, exp: 7, ai: 'ranged' },
+  parrot_macaw: { r: 17, size: 46, need: 8, speed: 80, exp: 6, ai: 'zigzag' },
+  turtle_sea: { r: 21, size: 56, need: 18, speed: 40, exp: 9, ai: 'tank' },
+  whale_baby: { r: 23, size: 62, need: 22, speed: 44, exp: 11, ai: 'tank' },
+  elephant_calf: { r: 24, size: 64, need: 24, speed: 42, exp: 12, ai: 'tank' },
+  giraffe_sun: { r: 21, size: 58, need: 16, speed: 62, exp: 9, ai: 'ranged' },
+  hippo_pink: { r: 23, size: 62, need: 22, speed: 46, exp: 11, ai: 'charge' },
+  lion_mane: { r: 21, size: 58, need: 18, speed: 74, exp: 10, ai: 'charge' },
+  monkey_gold: { r: 18, size: 48, need: 11, speed: 82, exp: 7, ai: 'leap' },
+  rhino_armor: { r: 23, size: 62, need: 23, speed: 58, exp: 12, ai: 'charge' },
+  tiger_white: { r: 21, size: 58, need: 18, speed: 78, exp: 10, ai: 'leap' },
+  zebra_stripe: { r: 20, size: 54, need: 14, speed: 76, exp: 8, ai: 'chase' },
+  alpaca_fluff: { r: 20, size: 54, need: 16, speed: 64, exp: 9, ai: 'chase' },
+  narwhal_ice: { r: 21, size: 58, need: 19, speed: 72, exp: 11, ai: 'charge' },
+  penguin_king: { r: 18, size: 48, need: 14, speed: 68, exp: 8, ai: 'swarm' },
+  polarbear_cub: { r: 24, size: 64, need: 26, speed: 48, exp: 13, ai: 'tank' },
+  reindeer_star: { r: 20, size: 56, need: 18, speed: 80, exp: 10, ai: 'leap' },
+  seal_white: { r: 19, size: 52, need: 15, speed: 62, exp: 9, ai: 'charge' },
+  snowbunny_royal: { r: 17, size: 46, need: 13, speed: 88, exp: 8, ai: 'leap' },
+  walrus_tusk: { r: 24, size: 64, need: 28, speed: 44, exp: 14, ai: 'tank' },
+
+// 모든 몬스터 이미지 크기(size) 2배 확대 + 이동 속도(speed) 10% 감속
   chick: { size: 52, r: 16, need: 2, speed: 76, exp: 1 },        // 빠른 물량형
   caterpillar: { size: 60, r: 18, need: 3, speed: 67, exp: 1 }, // 빠른 물량형
   bee: { size: 56, r: 16, need: 3, speed: 65, exp: 2 },          // 직선 돌진형
@@ -306,75 +348,91 @@ const TYPES = {   // 모든 몬스터 이미지 크기(size) 2배 확대 + 이�
  *  - 동물 spec 은 'animal-xxx.png' 문자열 또는 {file,size,r,need,speed,exp,ai} (ai: 기존 행동 패턴 chick/caterpillar/bee/cat/dog/pig/cow)
  * ================================================================ */
 const TYPES_BASE = JSON.parse(JSON.stringify(TYPES));
-const STAGE_MAX = 5;
+const STAGE_MAX = 25;
 const STAGE_THEME = ['#a5e57f', '#c4a8ff', '#8fd8ff', '#ffb36b', '#e6f4ff'];
-const STAGE_LOCK = !!M.stageLock;   // manifest 에 stageLock:true 를 두면 '이전 스테이지 클리어' 후 해금 (기본: 1~5 모두 선택 가능)
-/* 스테이지별 기본 몬스터/보스 (manifest.stages[N] 으로 덮어쓰기 가능). ai = 기존 행동 패턴 chick/caterpillar/bee/cat/dog/pig/cow */
-const STAGE_PRESETS = {
-  1: { name: { ko: '파스텔 초원', en: 'Pastel Meadow', jp: 'パステルそうげん' }, boss: 'cat', swarm: 'chick', animals: {
-    sheep: { ai: 'hop', size: 72, r: 22, need: 7, speed: 48, exp: 3 } } },   // 기존 7종(TYPES) + 양
-  2: { name: { ko: '깊은 버섯 숲', en: 'Deep Mushroom Forest', jp: 'ふかいキノコのもり' }, boss: 'fox', swarm: 'deer', animals: {
-    deer: { ai: 'chick', size: 56, r: 17, need: 3, speed: 70, exp: 1 }, hedgehog: { ai: 'spit_spore', size: 52, r: 16, need: 3, speed: 62, exp: 1 },
-    fox: { ai: 'bee', size: 58, r: 17, need: 4, speed: 62, exp: 2 }, owl: { ai: 'swoop', size: 56, r: 16, need: 4, speed: 64, exp: 2 },
-    raccoon: { ai: 'cat', size: 62, r: 19, need: 6, speed: 52, exp: 2 }, koala: { ai: 'dog', size: 64, r: 20, need: 6, speed: 50, exp: 2 },
-    hog: { ai: 'pig', size: 104, r: 34, need: 14, speed: 31, exp: 4 }, panda: { ai: 'cow', size: 116, r: 38, need: 18, speed: 26, exp: 5 } } },
-  3: { name: { ko: '반짝이는 물감 해변', en: 'Sparkling Paint Beach', jp: 'きらきら絵の具ビーチ' }, boss: 'parrot', swarm: 'beaver', animals: {
-    beaver: { ai: 'chick', size: 54, r: 16, need: 3, speed: 72, exp: 1 }, crab: { ai: 'strafe', size: 58, r: 18, need: 3, speed: 64, exp: 1 },
-    fish: { ai: 'bee', size: 56, r: 16, need: 4, speed: 66, exp: 2 }, parrot: { ai: 'cat', size: 62, r: 18, need: 6, speed: 54, exp: 3 },
-    octopus: { ai: 'ink_shot', size: 76, r: 22, need: 8, speed: 48, exp: 3 }, turtle: { ai: 'shell_guard', size: 90, r: 28, need: 12, speed: 34, exp: 4 },
-    lobster: { ai: 'pig', size: 92, r: 30, need: 13, speed: 34, exp: 4 }, whale: { ai: 'cow', size: 124, r: 42, need: 22, speed: 24, exp: 6 } } },
-  4: { name: { ko: '노을빛 사바나', en: 'Sunset Savanna', jp: 'ゆうやけサバンナ' }, boss: 'giraffe', swarm: 'monkey', animals: {
-    monkey: { ai: 'chick', size: 56, r: 17, need: 4, speed: 72, exp: 2 }, zebra: { ai: 'stampede', size: 70, r: 20, need: 6, speed: 60, exp: 2 },
-    lion: { ai: 'dog', size: 72, r: 22, need: 8, speed: 52, exp: 3 }, tiger: { ai: 'cat', size: 72, r: 22, need: 9, speed: 56, exp: 4 },
-    giraffe: { ai: 'dog', size: 104, r: 30, need: 10, speed: 46, exp: 4 }, hippo: { ai: 'pig', size: 112, r: 36, need: 16, speed: 30, exp: 5 },
-    rhino: { ai: 'pig', size: 108, r: 36, need: 16, speed: 32, exp: 5 }, elephant: { ai: 'stomp_wave', size: 124, r: 42, need: 22, speed: 24, exp: 6 } } },
-  5: { name: { ko: '신비의 설산 성역', en: 'Mystic Snow Sanctuary', jp: 'しんぴのせつざんせいいき' }, boss: 'tiger', swarm: 'penguin', animals: {
-    penguin: { ai: 'chick', size: 54, r: 16, need: 4, speed: 72, exp: 2 }, snowbunny: { ai: 'blink', size: 52, r: 16, need: 4, speed: 74, exp: 2 },
-    seal: { ai: 'caterpillar', size: 62, r: 19, need: 5, speed: 62, exp: 2 }, reindeer: { ai: 'bee', size: 70, r: 21, need: 6, speed: 62, exp: 3 },
-    narwhal: { ai: 'ice_lance', size: 72, r: 22, need: 8, speed: 52, exp: 3 }, alpaca: { ai: 'dog', size: 72, r: 22, need: 8, speed: 52, exp: 3 },
-    polar: { ai: 'pig', size: 108, r: 35, need: 16, speed: 32, exp: 5 }, walrus: { ai: 'cow', size: 120, r: 40, need: 20, speed: 25, exp: 6 } } }
+const STAGE_LOCK = !!M.stageLock;
+const CH_PRESETS = {
+  1: { name: { ko: '파스텔 초원', en: 'Pastel Meadow', jp: 'パステルそうげん' }, boss: 'cat', swarm: 'chick',
+    add: ['chick_gold', 'ladybug', 'snail', 'mole', 'hen', 'crab_red', 'duck_white', 'frog'],
+    animals: { sheep: { ai: 'hop', size: 72, r: 22, need: 7, speed: 48, exp: 3 } } },
+  2: { name: { ko: '깊은 버섯 숲', en: 'Deep Mushroom Forest', jp: 'ふかいキノコのもり' }, boss: 'fox', swarm: 'deer',
+    add: ['deer_spot', 'fox_arctic', 'hedgehog_pink', 'boar_tusk', 'koala_baby', 'owl_snow', 'panda_red', 'raccoon_bandit'],
+    animals: {
+      deer: { ai: 'chick', size: 56, r: 17, need: 3, speed: 70, exp: 1 }, hedgehog: { ai: 'spit_spore', size: 52, r: 16, need: 3, speed: 62, exp: 1 },
+      fox: { ai: 'bee', size: 58, r: 17, need: 4, speed: 62, exp: 2 }, owl: { ai: 'swoop', size: 56, r: 16, need: 4, speed: 64, exp: 2 },
+      raccoon: { ai: 'cat', size: 62, r: 19, need: 6, speed: 52, exp: 2 }, koala: { ai: 'dog', size: 64, r: 20, need: 6, speed: 50, exp: 2 },
+      hog: { ai: 'pig', size: 104, r: 34, need: 14, speed: 31, exp: 4 }, panda: { ai: 'cow', size: 116, r: 38, need: 18, speed: 26, exp: 5 } } },
+  3: { name: { ko: '반짝이는 물감 해변', en: 'Sparkling Paint Beach', jp: 'きらきら絵の具ビーチ' }, boss: 'parrot', swarm: 'beaver',
+    add: ['beaver_dam', 'crab_king', 'fish_clown', 'lobster_blue', 'octopus_pink', 'parrot_macaw', 'turtle_sea', 'whale_baby'],
+    animals: {
+      beaver: { ai: 'chick', size: 54, r: 16, need: 3, speed: 72, exp: 1 }, crab: { ai: 'strafe', size: 58, r: 18, need: 3, speed: 64, exp: 1 },
+      fish: { ai: 'bee', size: 56, r: 16, need: 4, speed: 66, exp: 2 }, parrot: { ai: 'cat', size: 62, r: 18, need: 6, speed: 54, exp: 3 },
+      octopus: { ai: 'ink_shot', size: 76, r: 22, need: 8, speed: 48, exp: 3 }, turtle: { ai: 'shell_guard', size: 90, r: 28, need: 12, speed: 34, exp: 4 },
+      lobster: { ai: 'pig', size: 92, r: 30, need: 13, speed: 34, exp: 4 }, whale: { ai: 'cow', size: 124, r: 42, need: 22, speed: 24, exp: 6 } } },
+  4: { name: { ko: '노을빛 사바나', en: 'Sunset Savanna', jp: 'ゆうやけサバンナ' }, boss: 'giraffe', swarm: 'monkey',
+    add: ['elephant_calf', 'giraffe_sun', 'hippo_pink', 'lion_mane', 'monkey_gold', 'rhino_armor', 'tiger_white', 'zebra_stripe'],
+    animals: {
+      monkey: { ai: 'chick', size: 56, r: 17, need: 4, speed: 72, exp: 2 }, zebra: { ai: 'stampede', size: 70, r: 20, need: 6, speed: 60, exp: 2 },
+      lion: { ai: 'dog', size: 72, r: 22, need: 8, speed: 52, exp: 3 }, tiger: { ai: 'cat', size: 72, r: 22, need: 9, speed: 56, exp: 4 },
+      giraffe: { ai: 'dog', size: 104, r: 30, need: 10, speed: 46, exp: 4 }, hippo: { ai: 'pig', size: 112, r: 36, need: 16, speed: 30, exp: 5 },
+      rhino: { ai: 'pig', size: 108, r: 36, need: 16, speed: 32, exp: 5 }, elephant: { ai: 'stomp_wave', size: 124, r: 42, need: 22, speed: 24, exp: 6 } } },
+  5: { name: { ko: '신비의 설산 성역', en: 'Mystic Snow Sanctuary', jp: 'しんぴのせつざんせいいき' }, boss: 'tiger', swarm: 'penguin',
+    add: ['alpaca_fluff', 'narwhal_ice', 'penguin_king', 'polarbear_cub', 'reindeer_star', 'seal_white', 'snowbunny_royal', 'walrus_tusk'],
+    animals: {
+      penguin: { ai: 'chick', size: 54, r: 16, need: 4, speed: 72, exp: 2 }, snowbunny: { ai: 'blink', size: 52, r: 16, need: 4, speed: 74, exp: 2 },
+      seal: { ai: 'caterpillar', size: 62, r: 19, need: 5, speed: 62, exp: 2 }, reindeer: { ai: 'bee', size: 70, r: 21, need: 6, speed: 62, exp: 3 },
+      narwhal: { ai: 'ice_lance', size: 72, r: 22, need: 8, speed: 52, exp: 3 }, alpaca: { ai: 'dog', size: 72, r: 22, need: 8, speed: 52, exp: 3 },
+      polar: { ai: 'pig', size: 108, r: 35, need: 16, speed: 32, exp: 5 }, walrus: { ai: 'cow', size: 120, r: 40, need: 20, speed: 25, exp: 6 } } }
 };
 const STAGES = [];
 let CUR_STAGE = null;
 function buildStages() {
-  const ms = M.stages || {};
   for (let n = 1; n <= STAGE_MAX; n++) {
-    const m = ms[n] || {}, pr = STAGE_PRESETS[n], key = m.key || ('st.' + n);
+    const ch = Math.ceil(n / 5), sub = ((n - 1) % 5) + 1;
+    const pr = CH_PRESETS[ch], key = 'chapter.' + ch;
     const an = {};
-    if (n === 1) for (const [k, f] of Object.entries(Object.assign({}, ANIMAL_FILES, M.animals || {}))) an[k] = { file: f };
-    for (const [k, v] of Object.entries(pr.animals || {})) an[k] = Object.assign({}, an[k] || {}, v);   // 프리셋 동물(스테이지 1 = 양 추가)
-    for (const [k, v] of Object.entries(m.animals || {})) an[k] = Object.assign({}, an[k] || {}, typeof v === 'string' ? { file: v } : v);
+    if (ch === 1) for (const [k, f] of Object.entries(ANIMAL_FILES)) an[k] = { file: f };
+    for (const [k, v] of Object.entries(pr.animals || {})) an[k] = Object.assign({}, an[k] || {}, v);
+    for (const k of pr.add) an[k] = Object.assign({}, TYPES_BASE[k] || { size: 54, r: 17, need: 6, speed: 60, exp: 4 });
     const types = {}, spec = {};
     for (const [k, o] of Object.entries(an)) {
       spec[k] = o.file || null;
       const stats = {}; for (const f of ['size', 'r', 'need', 'speed', 'exp', 'ai']) if (o[f] !== undefined) stats[f] = o[f];
       types[k] = Object.assign({}, TYPES_BASE[k] || { size: 60, r: 18, need: 4, speed: 55, exp: 2, ai: 'cat' }, stats);
     }
-    const kinds = Object.keys(spec), order = kinds.slice().sort((a, b) => types[a].need - types[b].need);
-    const boss = Object.assign({ kind: m.boss && m.boss.kind || pr.boss, size: 132, r: 46, need: 110, speed: 24 }, m.boss);
-    const others = order.filter(k => k !== boss.kind);
-    const swarm = m.swarm || pr.swarm;
+    const baseOrder = Object.keys(pr.animals || {});
+    if (ch === 1) baseOrder.unshift(...Object.keys(ANIMAL_FILES));
+    const order = [...baseOrder, ...pr.add];
+    const isMainBoss = sub === 5;
+    const mbId = isMainBoss ? pr.boss : ('mb_' + n);
+    const boss = { kind: mbId, size: isMainBoss ? 148 : 124, r: 46, need: 80 + n * 12, speed: 26 + ch * 2 };
+    const swarm = pr.swarm;
     const st = {
-      id: n, key,
-      name: Object.assign({}, pr.name, m.name),
-      theme: Object.assign({ color: STAGE_THEME[n - 1], dark: '#0b0a14' }, m.theme),
-      floors: m.floor ? [m.floor] : (n === 1 ? ['map/st.1/stage1.png', 'map/st.1/stage.1 (4).png'] : [`map/${key}/stage${n}.png`, `map/${key}/stage.${n}.png`]),
-      decalDir: m.decalDir || ('map/' + key + ' object'),
-      decalNames: m.decals || (n === 1 ? DECAL_NAMES.slice() : stageDecalNames(n)),
+      id: n, ch, sub, key, isMainBoss,
+      name: { ko: `${ch}-${sub}. ${pr.name.ko}`, en: `${ch}-${sub}. ${pr.name.en}`, jp: `${ch}-${sub}. ${pr.name.jp}` },
+      theme: { color: STAGE_THEME[ch - 1], dark: '#0b0a14' },
+      floors: ch === 1
+        ? (sub % 2 === 1 ? ['map/chapter.1/stage1.png', 'map/chapter.1/stage1_add.png'] : ['map/chapter.1/stage1_add.png', 'map/chapter.1/stage1.png'])
+        : [`map/chapter.${ch}/stage${ch}_${sub}.png`, `map/chapter.${ch}/stage${ch}.png`, `map/chapter.${ch}/stage.${ch}.png`],
+      decalDir: `map/cp.${ch} object`,
+      decalNames: ch === 1 ? DECAL_NAMES.slice() : stageDecalNames(ch),
       animals: spec, types, order, swarm, boss,
-      subBoss: [0, 1, 2, 3].map(i => others[i % Math.max(1, others.length)] || boss.kind),   // 소스테이지 X-1~X-4 중간보스 (X-5 는 스테이지 보스)
-      poolFn: n === 1 ? ((t, sub) => {   // ← 스테이지 1: 사용자님의 기존 등장 규칙 그대로
-        const pool = [['chick', 1.4], ['caterpillar', 1.2]];
-        if (t > 10 || sub >= 2) pool.push(['bee', 1.2]);
-        if (t > 20 || sub >= 2) pool.push(['cat', 1.0]);
-        if (t > 30 || sub >= 3) pool.push(['pig', 0.9]);
-        if (t > 40 || sub >= 4) pool.push(['dog', 1.0]);
-        if (t > 45 || sub >= 4) pool.push(['sheep', 0.8]);
-        if (t > 55 || sub >= 5) pool.push(['cow', 0.7]);
-        return pool;
-      }) : ((t, sub) => order.map((k, i) => [k, Math.max(.6, 1.4 - .15 * i), i]).filter(([k, w, i]) => i < 2 || t > 10 * (i - 1) || sub >= i - 2).map(([k, w]) => [k, w])),
-      goalTime: QS.get('boss') ? BOSS_T : (m.goalTime || BOSS_T),
-      reward: m.reward !== undefined ? m.reward : 10 * n,
+      subBoss: [1, 2, 3, 4].map(s => 'mb_' + ((ch - 1) * 5 + s)),
+      poolFn: (t, s) => {
+        // 스테이지 1~5(sub)마다 다른 몬스터 조합이 등장하고, 한 판 안의 1~5구역(s)이 진행될수록 해당 스테이지 몬스터가 순차 투입됨
+        const stPools = [
+          order.slice(0, 6),                          // X-1 스테이지: 초반 6종
+          order.slice(2, 9),                          // X-2 스테이지: 중초반 7종
+          order.slice(5, 12),                         // X-3 스테이지: 중반 7종
+          order.slice(8, 15),                         // X-4 스테이지: 중후반 7종
+          order                                       // X-5 스테이지: 전체 16종 총출동
+        ];
+        const curList = stPools[sub - 1] || order;
+        const waveCnt = Math.min(curList.length, 2 + s * 2);
+        return curList.slice(0, waveCnt).map((k, idx) => [k, idx < 2 ? 1.3 : 1.0]);
+      },
+      goalTime: QS.get('boss') ? BOSS_T : BOSS_T,
+      reward: 8 + n * 2,
       assets: null, ok: null
     };
     STAGES.push(st);
@@ -391,26 +449,41 @@ function themeTile(color) {
   for (let k = 0; k < 70; k++) { x.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.12)'; const s = rint(2, 5); x.fillRect(rint(0, 250), rint(0, 250), s, s); }
   return c;
 }
-/* 스테이지 2~5 에셋은 선택 시점에 지연 로딩 (스테이지 1 은 loadAll 이 채움): 바닥 / 발자국+오브젝트 / 동물 */
 async function ensureStage(st) {
   if (st.assets) return st.ok;
+  const ch = st.ch || Math.ceil(st.id / 5);
   const a = { floor: null, decals: {}, animals: {} }, jobs = [];
   jobs.push((async () => { for (const f of st.floors) { const c = await loadSprite(f, null); if (c) { a.floor = c; break; } } })());
-  for (const n of st.decalNames) jobs.push(loadSprite(st.decalDir + '/' + n + '.png', 'global').then(c => { if (c) a.decals[n] = c; }));
-  for (const [k, f] of Object.entries(st.animals)) jobs.push(loadAnimalSprite(st.id, k, f).then(c => { if (c) a.animals[k] = c; }));
+  for (const sh of [`ch${ch}_obj_sheet`, `ch${ch}_foot_sheet`]) {
+    jobs.push(loadSprite(`map/cp.${ch} object/${sh}.png`, 'global').then(c => {
+      if (!c) return;
+      const cw = Math.floor(c.width / 4), chH = Math.floor(c.height / 2);
+      for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) {
+        const cell = cnv(cw, chH); cell.getContext('2d').drawImage(c, q * cw, r * chH, cw, chH, 0, 0, cw, chH);
+        const tr = islTrim(cell); if (tr && tr.width > 4) a.decals[sh + '_' + (r * 4 + q)] = tr;
+      }
+    }));
+  }
+  if (ch === 1) {
+    for (const n of st.decalNames) jobs.push(loadSprite('map/cp.1 object/' + n + '.png', 'global').then(c => { if (c) a.decals[n] = c; }));
+  }
+  for (const [k, f] of Object.entries(st.animals)) {
+    if (A.animals[k]) { a.animals[k] = A.animals[k]; continue; }
+    jobs.push(loadAnimalSprite(ch, k, f).then(c => { if (c) { a.animals[k] = c; A.animals[k] = c; } }));
+  }
   await Promise.all(jobs);
+  for (let i = 1; i <= 24; i++) if (A.animals['mb_' + i]) a.animals['mb_' + i] = A.animals['mb_' + i];
   if (!a.floor) a.floor = themeTile(st.theme.color);
   st.assets = a; st.ok = Object.keys(a.animals).length > 0;
   return st.ok;
 }
-/* 전투 시작 직전: 선택된 스테이지의 에셋/몬스터 스탯/데칼 목록을 게임 전역에 연결 */
 function useStage(st) {
   CUR_STAGE = st; const a = st.assets;
   for (const k of Object.keys(TYPES)) delete TYPES[k];
   for (const [k, v] of Object.entries(TYPES_BASE)) TYPES[k] = Object.assign({}, v);
   for (const [k, v] of Object.entries(st.types)) TYPES[k] = Object.assign({}, v);
-  if (a) { A.floor = a.floor || A.floor; A.decals = a.decals; A.animals = a.animals; }
-  DECAL_NAMES.length = 0; DECAL_NAMES.push(...st.decalNames);
+  if (a) { A.floor = a.floor || A.floor; A.decals = a.decals; A.animals = Object.assign({}, A.animals, a.animals); }
+  DECAL_NAMES.length = 0; DECAL_NAMES.push(...Object.keys(A.decals));
   stage.style.setProperty('--stage-color', st.theme.color);
 }
 
@@ -473,6 +546,48 @@ async function loadAll(setP) {
     }
     A.ui.forge_btns = btns;
   }));
+  A.ui.chLogos = {};
+  for (let ch = 1; ch <= 5; ch++) {
+    jobs.push(T(loadSprite('for_UI/chapter.' + ch + '.png', 'global')).then(c => { if (c) A.ui.chLogos[ch] = islTrim(c); }));
+  }
+
+  const CH_ADD_KEYS = {
+    1: ['chick_gold', 'ladybug', 'snail', 'mole', 'hen', 'crab_red', 'duck_white', 'frog'],
+    2: ['deer_spot', 'fox_arctic', 'hedgehog_pink', 'boar_tusk', 'koala_baby', 'owl_snow', 'panda_red', 'raccoon_bandit'],
+    3: ['beaver_dam', 'crab_king', 'fish_clown', 'lobster_blue', 'octopus_pink', 'parrot_macaw', 'turtle_sea', 'whale_baby'],
+    4: ['elephant_calf', 'giraffe_sun', 'hippo_pink', 'lion_mane', 'monkey_gold', 'rhino_armor', 'tiger_white', 'zebra_stripe'],
+    5: ['alpaca_fluff', 'narwhal_ice', 'penguin_king', 'polarbear_cub', 'reindeer_star', 'seal_white', 'snowbunny_royal', 'walrus_tusk']
+  };
+  for (let ch = 1; ch <= 5; ch++) {
+    jobs.push(T(loadSprite('animals/chapter.' + ch + '/ch' + ch + '_add.png', 'global')).then(c => {
+      if (!c) return;
+      const cw = Math.floor(c.width / 4), chH = Math.floor(c.height / 2);
+      for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) {
+        const cell = cnv(cw, chH);
+        cell.getContext('2d').drawImage(c, q * cw, r * chH, cw, chH, 0, 0, cw, chH);
+        const k = CH_ADD_KEYS[ch][r * 4 + q];
+        if (k) A.animals[k] = islTrim(cell);
+      }
+    }));
+  }
+  const BOSS_SHEETS = [
+    ['boss_1-4_6-9', 2, 4, ['mb_1', 'mb_2', 'mb_3', 'mb_4', 'mb_6', 'mb_7', 'mb_8', 'mb_9']],
+    ['boss_11-14_16-19', 2, 4, ['mb_11', 'mb_12', 'mb_13', 'mb_14', 'mb_16', 'mb_17', 'mb_18', 'mb_19']],
+    ['boss_20-24', 1, 4, ['mb_21', 'mb_22', 'mb_23', 'mb_24']]
+  ];
+  for (const [sn, rows, cols, ids] of BOSS_SHEETS) {
+    jobs.push(T(loadSprite('boss/' + sn + '.png', 'global')).then(c => {
+      if (!c) return;
+      const cw = Math.floor(c.width / cols), chH = Math.floor(c.height / rows);
+      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+        const cell = cnv(cw, chH);
+        cell.getContext('2d').drawImage(c, q * cw, r * chH, cw, chH, 0, 0, cw, chH);
+        const id = ids[r * cols + q];
+        if (id) A.animals[id] = islTrim(cell);
+      }
+    }));
+  }
+
   A.ui.forge_cards = new Array(12).fill(null);
   for (let idx = 1; idx <= 6; idx++) {
     jobs.push(T(loadSprite('for_UI/forge_cards_' + idx + '.png', 'global')).then(c => {
@@ -538,8 +653,17 @@ async function loadAll(setP) {
   for (const n of ['exp', 'hp+1', 'magnet', 'boost', 'bome']) jobs.push(T(loadSprite('map_item/' + n + '.png')).then(c => A.items[n] = c));
   const bn = []; for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) bn.push(`chroma-piece_${r}_${c}.png`);
   jobs.push(T(Promise.all(bn.map(n => loadSprite('weapon/bubble/' + n))).then(l => A.bubble = l.filter(Boolean))));
-  jobs.push(T(loadSprite('map/st.1/stage1.png', null).then(c => c || loadSprite('map/st.1/stage.1 (4).png', null))).then(c => A.floor = c));
-  for (const n of DECAL_NAMES) jobs.push(T(loadSprite('map/st.1 object/' + n + '.png', 'global')).then(c => { if (c) A.decals[n] = c; }));
+  jobs.push(T(loadSprite('map/chapter.1/stage.1.png', null).then(c => c || loadSprite('map/chapter.1/stage1_add.png', null))).then(c => A.floor = c));
+  for (const sh of ['ch1_obj_sheet', 'ch1_foot_sheet']) {
+    jobs.push(T(loadSprite('map/cp.1 object/' + sh + '.png', 'global')).then(c => {
+      if (!c) return;
+      const cw = Math.floor(c.width / 4), chH = Math.floor(c.height / 2);
+      for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) {
+        const cell = cnv(cw, chH); cell.getContext('2d').drawImage(c, q * cw, r * chH, cw, chH, 0, 0, cw, chH);
+        const tr = islTrim(cell); if (tr && tr.width > 4) A.decals[sh + '_' + (r * 4 + q)] = tr;
+      }
+    }));
+  }
   A.lobbies = [];
   for (let lv = 0; lv <= 4; lv++) {
     const lf = Array.from({ length: 14 }, (_, i) => `MOV_pix/lobby/lobby${lv}/ezgif-frame-` + pad(i + 1, 3) + '.png');
@@ -1867,41 +1991,108 @@ let SEL_WPN = 'gun';   // 'gun' 기본 물방울 총 / 'brush' 대왕 붓
 const brushUnlocked = () => (OPT.clearedStage || 0) >= 5 || QS.has('unlock');
 if (typeof OPT.clearedStage !== 'number') OPT.clearedStage = 0;
 
+let SEL_CH = 1;
 function stageSelectPopup() {
   closePop();
-  const maxUnlock = QS.has('unlock') ? 5 : clamp((OPT.clearedStage || 0) + 1, 1, 5);
-  const stTitle = ({ ko: '🎨 스테이지 선택', jp: '🎨 ステージ選択', en: '🎨 SELECT STAGE' })[OPT.lang] || '🎨 스테이지 선택';
-  const p = panel(stTitle, true, 'bg-battle');
-  p.style.cssText += 'width:342px!important;padding:16px 12px 14px!important;';
+  const maxSt = QS.has('unlock') ? 25 : clamp((OPT.clearedStage || 0) + 1, 1, 25);
+  const maxCh = Math.ceil(maxSt / 5);
+  if (SEL_CH > maxCh) SEL_CH = maxCh;
 
-  const wrap = el('div', 'st-cascade-wrap');
-  wrap.style.cssText = 'position:relative!important;transform:none!important;left:auto!important;top:auto!important;width:100%!important;margin:4px 0!important;';
-  for (let st = 1; st <= 5; st++) {
-    const unlocked = st <= maxUnlock;
-    const item = el('div', 'st-banner-item' + (unlocked ? '' : ' locked'));
-    const ban = A.stageBanners && A.stageBanners[st];
-    if (ban) {
-      const im = new Image(); im.src = U(ban) || '';
-      item.appendChild(im);
-    } else {
-      const fb = el('div', '', `STAGE ${st}`);
-      Object.assign(fb.style, { padding: '12px', background: '#fff8eb', border: '3px solid #5a3f26', borderRadius: '12px', textAlign: 'center', fontWeight: 'bold' });
-      item.appendChild(fb);
-    }
-    if (unlocked) {
-      item.onclick = () => {
-        sfx('click');
-        SEL_STAGE = st;
-        ABC_SAVE.curStage = st; saveGame();
-        startBattle();
-      };
-    }
-    wrap.appendChild(item);
+  if (!document.getElementById('abc-ch-sel-css')) {
+    const st = document.createElement('style'); st.id = 'abc-ch-sel-css';
+    st.textContent = `
+      @keyframes chStPop { 0% { opacity:0; transform:translateX(-14px) scale(.88); } 100% { opacity:1; transform:translateX(0) scale(1); } }
+      .ch-row { display:flex; align-items:center; gap:7px; margin-bottom:7px; min-height:54px; }
+      .ch-logo-btn { flex:0 0 132px; height:52px; border-radius:13px; border:2.5px solid #181226; background:#ffffff; box-shadow:3px 4px 0 #181226; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:3px 5px; position:relative; transition:transform .14s ease, box-shadow .14s ease, background .14s ease; }
+      .ch-logo-btn.active { flex:0 0 112px; background:#fff0f6; box-shadow:0 0 0 2.5px #ff5ca8, 3px 4px 0 #181226; transform:translateX(-2px); }
+      .ch-logo-btn.locked { filter:grayscale(.85) opacity(.65); cursor:not-allowed; }
+      .ch-logo-btn img { width:100%; height:100%; object-fit:contain; }
+      .ch-stages { flex:1; display:grid; grid-template-columns:repeat(5, 1fr); gap:4px; }
+      .ch-st-btn { height:50px; border-radius:10px; border:2px solid #181226; box-shadow:2px 3px 0 #181226; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; font-family:inherit; animation:chStPop .24s cubic-bezier(.2,1.3,.4,1) both; padding:0; }
+      .ch-st-btn:active { transform:translateY(2px); box-shadow:0 1px 0 #181226; }
+      .ch-st-btn.locked { background:#e2e8f0!important; color:#94a3b8!important; cursor:not-allowed; filter:grayscale(.6); }
+      .ch-hint { flex:1; font-size:10.5px; font-weight:bold; color:#64748b; text-align:left; padding-left:6px; }
+    `;
+    document.head.appendChild(st);
   }
-  p.appendChild(wrap);
+
+  const stTitle = ({ ko: '🎨 챕터 & 스테이지 선택', jp: '🎨 チャプター選択', en: '🎨 SELECT CHAPTER' })[OPT.lang] || '🎨 챕터 & 스테이지 선택';
+  const p = panel(stTitle, true, 'bg-battle');
+  p.style.cssText += 'width:346px!important;padding:15px 11px 13px!important;';
+
+  const list = el('div', '');
+  list.style.cssText = 'margin:4px 0 2px;';
+  p.appendChild(list);
+
+  const chSubNames = ['', '파스텔 초원', '깊은 버섯 숲', '반짝이는 해변', '노을빛 사바나', '설산 성역'];
+  const chColors = ['', '#d3f9d8', '#ffe3e3', '#d0ebff', '#fff3bf', '#e5dbff'];
+
+  function renderChapters() {
+    list.innerHTML = '';
+    for (let ch = 1; ch <= 5; ch++) {
+      const chLocked = ch > maxCh;
+      const isOpen = SEL_CH === ch && !chLocked;
+      const row = el('div', 'ch-row');
+
+      const lBtn = el('button', 'ch-logo-btn' + (isOpen ? ' active' : '') + (chLocked ? ' locked' : ''));
+      const logoCv = A.ui.chLogos && A.ui.chLogos[ch];
+      if (logoCv) {
+        const im = new Image(); im.src = U(logoCv);
+        lBtn.appendChild(im);
+      } else {
+        lBtn.innerHTML = `<b style="font-size:13px;color:#181226">CHAPTER ${ch}</b>`;
+      }
+      if (chLocked) {
+        const lk = el('span', '', '🔒');
+        lk.style.cssText = 'position:absolute;right:5px;top:3px;font-size:11px;';
+        lBtn.appendChild(lk);
+      }
+      lBtn.onclick = () => {
+        if (chLocked) { sfx('hit'); return; }
+        sfx('click');
+        SEL_CH = ch;
+        renderChapters();
+      };
+      row.appendChild(lBtn);
+
+      if (isOpen) {
+        const stWrap = el('div', 'ch-stages');
+        for (let sub = 1; sub <= 5; sub++) {
+          const stNum = (ch - 1) * 5 + sub;
+          const stLocked = stNum > maxSt;
+          const cleared = (OPT.clearedStage || 0) >= stNum;
+          const isBossSt = sub === 5;
+          const sb = el('button', 'ch-st-btn' + (stLocked ? ' locked' : ''));
+          sb.style.animationDelay = ((sub - 1) * 42) + 'ms';
+          sb.style.background = isBossSt ? '#ff85b3' : cleared ? '#fff9db' : chColors[ch];
+          sb.style.color = isBossSt ? '#ffffff' : '#181226';
+          if (isBossSt) sb.style.textShadow = '0 1px 0 #181226';
+
+          sb.innerHTML = `<span style="font-size:8px;opacity:.85;line-height:1">${isBossSt ? '👑FINAL' : 'STAGE'}</span>`
+            + `<b style="font-size:12px;line-height:1.15">${stLocked ? '🔒' : ch + '-' + sub}</b>`
+            + `<span style="font-size:8px;line-height:1;color:${isBossSt ? '#ffe066' : cleared ? '#2b8a3e' : '#64748b'}">${stLocked ? '' : cleared ? '★' : 'GO'}</span>`;
+
+          sb.onclick = () => {
+            if (stLocked) { sfx('hit'); return; }
+            sfx('click');
+            SEL_STAGE = stNum;
+            ABC_SAVE.curStage = stNum; saveGame();
+            startBattle();
+          };
+          stWrap.appendChild(sb);
+        }
+        row.appendChild(stWrap);
+      } else {
+        const hint = el('div', 'ch-hint', chLocked ? `🔒 Chapter ${ch - 1} 클리어 후 개방` : `▶ ${chSubNames[ch]} (터치해 스테이지 열기)`);
+        row.appendChild(hint);
+      }
+      list.appendChild(row);
+    }
+  }
+
+  renderChapters();
   p.appendChild(closeBtn(weaponPopup));
   openPop(p);
-  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('open')));
 }
 
 /* ================================================================
@@ -2062,12 +2253,16 @@ function hitFx(e, x, y, mode, ang) {
   }
 }
 function spawn(kind, x, y, o = {}) {
-  const T = TYPES[kind]; if (!T || !(A.animals[kind] || o.img)) return null;
+  const T = TYPES[kind]; if (!T) return null;
+  if (!A.animals[kind] && !o.img) { const fc = cnv(48, 48), fx = fc.getContext('2d'); fx.fillStyle = '#3b2d52'; fx.beginPath(); fx.arc(24, 24, 18, 0, TAU); fx.fill(); A.animals[kind] = fc; }
   const e = { kind, x, y, vx: 0, vy: 0, r: T.r, size: T.size, need: T.need, paint: 0, speed: T.speed, exp: T.exp, t: rnd(0, 6), wob: rnd(0, TAU),
     img: A.animals[kind], flip: 1, flash: 0, dead: false, dyT: 0, cd: rnd(1, 3), st: 'walk', stT: 0, boss: false, kx: 0, ky: 0, stunT: 0, orb: 0, od: Math.random() < .5 ? 1 : -1, ang: 0 };
   e.stains = []; e.sq = 0;
   Object.assign(e, o);
-  if (!e.bonus) e.need = Math.max(1, Math.round(e.need * (e.boss ? (TUNE.bossHpMul || 1) : (TUNE.enHpMul || 1) * lvHpF() * stageF()) * (OPT.easyMode ? 0.7 : 1)));   // 일반 몬스터: 레벨·스테이지 체력 곡선
+  if (!e.bonus) {
+    const m = e.boss ? (TUNE.bossHpMul || 1) : (TUNE.enHpMul || 1) * lvHpF() * stageF();
+    e.need = Math.max(1, Math.round(e.need * m * (OPT.easyMode ? 0.7 : 1)));
+  }
   S.en.push(e); return e;
 }
 const tv = k => TUNE[k] ?? DEFAULT_TUNE[k];
@@ -2235,7 +2430,7 @@ function hurt() {
 function winGame() {
   const curSt = (CUR_STAGE && CUR_STAGE.id) || SEL_STAGE || 1;
   OPT.clearedStage = Math.max(OPT.clearedStage || 0, curSt);
-  OPT.colorLv = Math.min(4, OPT.clearedStage);
+  OPT.colorLv = Math.min(4, Math.floor(OPT.clearedStage / 5));
   saveOpt(); applyColorStage();
   if (typeof ABC_SAVE !== 'undefined' && typeof CUR_STAGE !== 'undefined') {
     const id = CUR_STAGE.id, rec = ABC_SAVE.stages[id] || (ABC_SAVE.stages[id] = { clear: false, clears: 0, best: 0 });
@@ -3056,7 +3251,7 @@ function director(dt) {
     s.ambushT = (s.ambushT ?? 7) - dt;
     if (s.ambushT <= 0) {
       s.ambushT = Math.max(1.8, (tv('ambushCd') - (sub - 2) * 1.3)) / Math.sqrt(lvSpawnF());
-      const pool = CUR_STAGE.poolFn(s.t, sub).filter(p => A.animals[p[0]]);
+      const pool = CUR_STAGE.poolFn(s.t, sub);
       if (pool.length) {
         const z = s.camZ || 1, dist = Math.max(460, Math.hypot(W / 2, H / 2) / z + tv('spawnDist') - 80);
         const frontAng = s.moving ? s.mvAng : s.aim;
@@ -3082,23 +3277,21 @@ function director(dt) {
 
   s.spawnT -= dt;
   const aliveCount = s.en.filter(e => !e.dead).length;
-  const subMul = [0, 0.45, 0.9, 1.8, 3.0, 4.8][Math.min(5, sub)];
+  const subMul = new Array(0, 0.45, 0.9, 1.8, 3.0, 4.8)[Math.min(5, sub)];
   const postLv = Math.max(0, s.lvl - 5);
   const spF = (1 + tv('lvSpawnMul') / 100 * postLv) * subMul * Math.pow(stageF(), .5);
-  const minTarget = [0, 8, 22, 55, 110, 190][Math.min(5, sub)];
-  const cdMin = [0, 0.55, 0.25, 0.08, 0.04, 0.02][Math.min(5, sub)];
+  const minTarget = new Array(0, 8, 22, 55, 110, 190)[Math.min(5, sub)];
+  const cdMin = new Array(0, 0.55, 0.25, 0.08, 0.04, 0.02)[Math.min(5, sub)];
   if (aliveCount < minTarget && s.spawnT > cdMin) s.spawnT = cdMin;
   if (s.spawnT > 0) return;
 
   const t = s.t;
-  s.spawnT = Math.max(0.02, (1.1 - t * .004) / (TUNE.spawnMul || 1) / spF) * (s.boss ? 1.4 : 1);
-  const maxAlive = [0, 12, 35, 85, 160, 260][Math.min(5, sub)];
+  s.spawnT = Math.max(0.02, (1.1 - t * .004) / Math.max(0.3, TUNE.spawnMul || 1) / spF) * (s.boss ? 1.4 : 1);
+  const maxAlive = new Array(0, 12, 35, 85, 160, 260)[Math.min(5, sub)];
   if (aliveCount >= Math.round(maxAlive * Math.max(1, TUNE.spawnMul || 1))) return;
 
-  const pool = CUR_STAGE.poolFn(t, sub);   // [변경] 스테이지별 등장 규칙 (스테이지 1 = 기존 규칙 그대로)
-  for (let i = pool.length - 1; i >= 0; i--) if (!A.animals[pool[i][0]]) pool.splice(i, 1);
+  const pool = CUR_STAGE.poolFn(t, sub);
   if (!pool.length) return;
-
   let r = Math.random() * pool.reduce((a, p) => a + p[1], 0), kind = pool[0][0];
   for (const p of pool) { if ((r -= p[1]) <= 0) { kind = p[0]; break; } }
   const [x, y] = ringPos();
@@ -3478,7 +3671,8 @@ function bossPhase(e, n) {
   s.shake = Math.max(s.shake, .3); sfx('bomb'); vib([80, 40, 140]);
   for (let i = 0; i < 3; i++) s.ps.push({ x: e.x, y: e.y, vx: 0, vy: 0, l: .45 + i * .12, m: .45 + i * .12, c: i % 2 ? '#7a2fc0' : '#c18cff', s: 90 + i * 40, k: 'ring' });
   burst(e.x, e.y, 20, false);
-  const dx = s.px - e.x, dy = s.py - e.y, d = Math.hypot(dx, dy) || 1; s.bpush = { vx: dx / d * 360, vy: dy / d * 360, t: .28 };   /* 플레이어 부드럽게 밀쳐내기(약 100px) */
+  const dx = s.px - e.x, dy = s.py - e.y, d = Math.hypot(dx, dy) || 1, safeR = 135;
+  if (d < safeR) { const pushDist = Math.min(75, safeR - d); s.bpush = { vx: (dx / d) * (pushDist / .24), vy: (dy / d) * (pushDist / .24), t: .24 }; }
   e.skillTxt = (BOSS_TXT[OPT.lang] || BOSS_TXT.ko).phase; e.skillT = 1.2;
   bossSummonCrystals(e);
 }
@@ -3628,31 +3822,100 @@ function drawTentacles(cx, cy) {
     ctx.restore();
   }
 }
-function drawLance(b, cx, cy) {   // 어둠 코어 구체 + 이중 나선 리본 궤적 + 입체 충격파 링 + 꼬리 어둠 불꽃 파편
-  const c = Math.cos(b.ang), sn = Math.sin(b.ang), nx = -sn, ny = c, o = b.spd * b.t, x0 = b.x - cx, y0 = b.y - cy, fade = clamp((b.warnT + b.fireT - b.t) / .25, 0, 1), TL = 440;
-  const t0 = Math.max(0, o - TL), ox = x0 + c * o, oy = y0 + sn * o;
-  ctx.save(); ctx.globalAlpha = fade; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const g = ctx.createLinearGradient(x0 + c * t0, y0 + sn * t0, ox, oy); g.addColorStop(0, 'rgba(40,10,80,0)'); g.addColorStop(1, 'rgba(80,26,150,.75)');
-  ctx.strokeStyle = g; ctx.lineWidth = b.w * .8; ctx.beginPath(); ctx.moveTo(x0 + c * t0, y0 + sn * t0); ctx.lineTo(ox, oy); ctx.stroke();
-  for (let ph = 0; ph < 2; ph++) {   // 이중 나선 리본 (잉크 외곽 + 컬러)
-    const pts = []; for (let d = o; d >= t0; d -= 12) { const u = (o - d) / TL, amp = 26 * (1 - u * .7), off = Math.sin(d * .07 - T * 16 + ph * Math.PI) * amp; pts.push([x0 + c * d + nx * off, y0 + sn * d + ny * off]); }
-    for (const [lw, col] of [[8, INKC], [4, ph ? '#ff5fa8' : '#b06bff']]) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
-  }
-  for (let j = 0; j < 4; j++) {   // 입체 충격파 링(진행 방향에 수직인 타원 + 뒤로 퍼짐)
-    const d = o - j * 34 - ((T * 120) % 34); if (d < 0) continue; const k = 1 - j / 4;
-    ctx.save(); ctx.translate(x0 + c * d, y0 + sn * d); ctx.rotate(b.ang); ctx.strokeStyle = INKC; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, 6 + j * 1.5, 22 + 8 * k, 0, 0, TAU); ctx.stroke();
-    ctx.strokeStyle = j % 2 ? `rgba(255,200,240,${.9 * k})` : `rgba(190,130,255,${.95 * k})`; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
-  }
-  for (let i = 0; i < 18; i++) {   // 꼬리에 흩뿌려지는 어둠 불꽃 파편
-    const d = o - Math.pow(Math.random(), 1.4) * TL; if (d < 0) continue; const off = (Math.random() - .5) * 60, q = 3 + Math.random() * 5, px = x0 + c * d + nx * off, py = y0 + sn * d + ny * off;
-    ctx.globalAlpha = fade * (.35 + .6 * Math.random()); ctx.beginPath(); ctx.moveTo(px + c * q * 1.6, py + sn * q * 1.6); ctx.lineTo(px - nx * q * .6, py - ny * q * .6); ctx.lineTo(px + nx * q * .6, py + ny * q * .6); ctx.closePath(); ctx.fillStyle = i % 3 ? '#2a0b4a' : '#c46bff'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = INKC; ctx.stroke();
-  }
+function drawLance(b, cx, cy) {   // PixelFX laser-bolt 스타일: 예리한 16비트 직선 레이저 잔상 + 어둠 마력 구체
+  const c = Math.cos(b.ang), sn = Math.sin(b.ang), o = b.spd * b.t;
+  const x0 = b.x - cx, y0 = b.y - cy, fade = clamp((b.warnT + b.fireT - b.t) / .22, 0, 1);
+  const tailLen = Math.min(o, 520);
+  const ox = x0 + c * o, oy = y0 + sn * o;
+  if (tailLen < 4) return;
+
+  ctx.save();
   ctx.globalAlpha = fade;
-  const gg = ctx.createRadialGradient(ox, oy, 2, ox, oy, 56); gg.addColorStop(0, 'rgba(255,255,255,.9)'); gg.addColorStop(.3, 'rgba(176,107,255,.85)'); gg.addColorStop(1, 'rgba(60,10,110,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ox, oy, 56, 0, TAU); ctx.fill();
-  ctx.fillStyle = INKC; ctx.beginPath(); ctx.arc(ox, oy, 24, 0, TAU); ctx.fill();   // 거대한 어둠 코어 구체
-  const cg = ctx.createRadialGradient(ox - 5, oy - 6, 2, ox, oy, 21); cg.addColorStop(0, '#6a2fb8'); cg.addColorStop(.55, '#1d0c36'); cg.addColorStop(1, '#07030f'); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(ox, oy, 21, 0, TAU); ctx.fill();
-  ctx.strokeStyle = '#d9a8ff'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 5]); ctx.lineDashOffset = -T * 50; ctx.beginPath(); ctx.arc(ox, oy, 26, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.ellipse(ox - 7, oy - 8, 5, 3, -.6, 0, TAU); ctx.fill();
+  ctx.translate(ox, oy);
+  ctx.rotate(b.ang);
+
+  // 1) 가장 바깥쪽 은은한 보라-마젠타 레이저 광채 빔 (테이퍼 직선 꼬리)
+  const gOuter = ctx.createLinearGradient(-tailLen, 0, 0, 0);
+  gOuter.addColorStop(0, 'rgba(130, 50, 230, 0)');
+  gOuter.addColorStop(0.55, 'rgba(168, 85, 247, 0.35)');
+  gOuter.addColorStop(1, 'rgba(216, 180, 254, 0.85)');
+  ctx.fillStyle = gOuter;
+  ctx.beginPath();
+  ctx.moveTo(0, -18);
+  ctx.lineTo(-tailLen, -2);
+  ctx.lineTo(-tailLen, 2);
+  ctx.lineTo(0, 18);
+  ctx.closePath();
+  ctx.fill();
+
+  // 2) 중간 네온 바이올렛 레이저 코어 줄기
+  const gMid = ctx.createLinearGradient(-tailLen * 0.85, 0, 0, 0);
+  gMid.addColorStop(0, 'rgba(192, 132, 252, 0)');
+  gMid.addColorStop(0.4, 'rgba(192, 132, 252, 0.65)');
+  gMid.addColorStop(1, 'rgba(243, 232, 255, 0.98)');
+  ctx.fillStyle = gMid;
+  ctx.beginPath();
+  ctx.moveTo(4, -9);
+  ctx.lineTo(-tailLen * 0.85, -1);
+  ctx.lineTo(-tailLen * 0.85, 1);
+  ctx.lineTo(4, 9);
+  ctx.closePath();
+  ctx.fill();
+
+  // 3) 중심 순백색 고휘도 레이저 빔 + 상하 예리한 1px 픽셀 서브 빔
+  const gCore = ctx.createLinearGradient(-tailLen * 0.65, 0, 8, 0);
+  gCore.addColorStop(0, 'rgba(255, 255, 255, 0)');
+  gCore.addColorStop(0.35, 'rgba(255, 255, 255, 0.85)');
+  gCore.addColorStop(1, '#ffffff');
+  ctx.fillStyle = gCore;
+  ctx.fillRect(-tailLen * 0.65, -2.5, tailLen * 0.65 + 10, 5);
+
+  ctx.fillStyle = 'rgba(233, 213, 255, 0.75)';
+  ctx.fillRect(-tailLen * 0.45, -12, tailLen * 0.35, 1.5);
+  ctx.fillRect(-tailLen * 0.45, 10.5, tailLen * 0.35, 1.5);
+
+  // 4) 레이저 잔상을 따라 뒤로 흩어지는 16비트 픽셀 스파크 도트 22개
+  for (let i = 0; i < 22; i++) {
+    const seed = i * 19.3 + Math.floor(T * 24);
+    const dx = -((hsh_(seed) * 0.92 + 0.04) * tailLen);
+    const dy = (hsh_(seed + 7.1) - 0.5) * 26 * (1 + dx / (tailLen * 1.15));
+    const sz = hsh_(seed + 3.4) > 0.65 ? 3 : 2;
+    ctx.globalAlpha = fade * (1 + dx / tailLen) * 0.9;
+    ctx.fillStyle = i % 3 === 0 ? '#ffffff' : (i % 2 ? '#e9d5ff' : '#c084fc');
+    ctx.fillRect(Math.round(dx), Math.round(dy), sz, sz);
+  }
+
+  // 5) 선단 빛나는 어둠-보라 마력 구체 헤드 & 전방 에너지 노즈
+  ctx.globalAlpha = fade;
+  const gHead = ctx.createRadialGradient(0, 0, 2, 0, 0, 38);
+  gHead.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  gHead.addColorStop(0.35, 'rgba(216, 180, 254, 0.9)');
+  gHead.addColorStop(0.7, 'rgba(126, 34, 206, 0.45)');
+  gHead.addColorStop(1, 'rgba(59, 7, 100, 0)');
+  ctx.fillStyle = gHead;
+  ctx.beginPath(); ctx.arc(0, 0, 38, 0, TAU); ctx.fill();
+
+  // 코어 구체 (짙은 인디고 외곽선 + 심연의 보라 코어 + 순백 에너지 핵)
+  ctx.fillStyle = INKC;
+  ctx.beginPath(); ctx.arc(0, 0, 15, 0, TAU); ctx.fill();
+  const cg = ctx.createRadialGradient(-2, -2, 1, 0, 0, 13);
+  cg.addColorStop(0, '#ffffff');
+  cg.addColorStop(0.45, '#c084fc');
+  cg.addColorStop(0.85, '#3b0764');
+  cg.addColorStop(1, '#1e0536');
+  ctx.fillStyle = cg;
+  ctx.beginPath(); ctx.arc(0, 0, 13, 0, TAU); ctx.fill();
+
+  // 전방으로 뻗는 날렵한 레이저 촉수 플레어
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(26, 0);
+  ctx.lineTo(6, -4);
+  ctx.lineTo(10, 0);
+  ctx.lineTo(6, 4);
+  ctx.closePath();
+  ctx.fill();
+
   ctx.restore();
 }
 function drawBossSpecialFx(cx, cy) {
@@ -3769,17 +4032,20 @@ function enemies(dt) {
             if (!e.ph && t >= 1.25) { e.ph = 1; s.beams.push({ x: e.x, y: e.y, ang: e.ang, w: 36, t: 0, warnT: 0, fireT: .95, kind: 'lance', spd: 1700 }); sfx('bomb'); s.shake = Math.max(s.shake, .22); }
             if (t > 1.6) { e.st = 'walk'; e.stT = 0; }
             break;
-          case 'shadow_tentacles': {   // 🐙 그림자 촉수: 플레이어 위치 + 이동 방향 전방/주변 5~6곳에 장판 → 0.95초 후 솟구침
+          case 'shadow_tentacles': {   // 🐙 그림자 촉수: 현재 보이는 화면 & 주변 맵 전체에 불규칙하게 8~10개 출현
             sp = 0;
             if (!e.ph) {
-              e.ph = 1; s.tent = s.tent || []; const pts = [[s.px, s.py]], n = rint(5, 6); let vx_ = s.pvx || 0, vy_ = s.pvy || 0; const l_ = Math.hypot(vx_, vy_); const fa = l_ > 1 ? Math.atan2(vy_, vx_) : rnd(0, TAU);
-              for (let i = 1; i < n; i++) {
-                for (let tr = 0; tr < 8; tr++) {
-                  const fwd = i <= 3, a = fwd ? fa + rnd(-.8, .8) : rnd(0, TAU), d_ = fwd ? rnd(70, 210) : rnd(60, 150), x_ = clamp(s.px + Math.cos(a) * d_, -MAP_HALF + 30, MAP_HALF - 30), y_ = clamp(s.py + Math.sin(a) * d_, -MAP_HALF + 30, MAP_HALF - 30);
-                  if (pts.every(p => Math.hypot(p[0] - x_, p[1] - y_) > 56) || tr === 7) { pts.push([x_, y_]); break; }
+              e.ph = 1; s.tent = s.tent || [];
+              const zc = s.camZ || 1, hw = (W / 2 / zc) * 1.15, hh = (H / 2 / zc) * 1.15;
+              const pts = [], n = rint(8, 10);
+              for (let i = 0; i < n; i++) {
+                for (let tr = 0; tr < 24; tr++) {
+                  const x_ = clamp(s.camX + rnd(-hw, hw), -MAP_HALF + 36, MAP_HALF - 36);
+                  const y_ = clamp(s.camY + rnd(-hh, hh), -MAP_HALF + 36, MAP_HALF - 36);
+                  if (pts.every(p => Math.hypot(p[0] - x_, p[1] - y_) > 76)) { pts.push([x_, y_]); break; }
                 }
               }
-              for (const p of pts) s.tent.push({ x: p[0], y: p[1], r: 42, t: 0, up: false, hit: false, ph: rnd(0, TAU) });
+              pts.forEach((p, idx) => s.tent.push({ x: p[0], y: p[1], r: 30, t: -idx * 0.05, up: false, hit: false, ph: rnd(0, TAU) }));
             }
             if (t > .6) { e.st = 'walk'; e.stT = 0; }
             break;
@@ -3924,10 +4190,12 @@ function drawTiles(cx, cy) {
 /* 바닥 데칼: 일반 오브젝트는 맵 전체에 일정 밀도, 검은 그림자 발자국(footprint)은 소스테이지(S.subStage 1~5)가 오를수록 비중↑ */
 const DECAL_SIZE = { clover: 22, dirt: 30, footprint: 20, 'paint dirt': 38, 'paint foot': 24, paint: 40, rock: 28 };
 const FOOT_FRAC = [0, .15, .30, .50, .75, .92];   // X-1 15% · X-2 30% · X-3 50% · X-4 75% · X-5 거의 바닥 전체
-const isFoot = n => n.startsWith('footprint');
+const isFoot = n => n.startsWith('footprint') || n.includes('_foot_sheet');
 function mkDecal(n, extra) {
   const g = n.replace(/\d+$/, ''), x = rnd(-MAP_HALF, MAP_HALF), y = rnd(-MAP_HALF, MAP_HALF);
-  return Object.assign({ n, x, y, s: (DECAL_SIZE[g] || 28) * rnd(1.0, 3.0), rot: g === 'footprint' || g === 'paint foot' ? rnd(0, TAU) : rnd(-.3, .3), fl: Math.random() < .5, a: g === 'footprint' ? .85 : 1 }, extra);
+  const foot = isFoot(n) || g === 'paint foot';
+  const sz = foot ? rnd(13, 25) : (DECAL_SIZE[g] || 22) * rnd(0.55, 1.95);
+  return Object.assign({ n, x, y, s: sz, rot: foot ? rnd(0, TAU) : rnd(-.35, .35), fl: Math.random() < .5, a: foot ? .82 : 1 }, extra);
 }
 function footTarget(sub, nOther) { const f = FOOT_FRAC[clamp(sub || 1, 1, 5)]; return Math.round(nOther * f / (1 - f)); }
 function genDecals(sub = 1) {
@@ -4557,18 +4825,50 @@ function drawBombFx() {
 const BOSS_NAMES = ['cat', 'fox', 'parrot', 'giraffe', 'tiger'];
 const FRIEND_FOLDERS = ['Chibi_cat', 'Chibi_fox', 'Chibi_parrot', 'Chibi_giraffe', 'Chibi_white_tiger'];
 const TOK_FACES = ['normal', 'fight', 'serious', 'happy', 'hurt', 'danger', 'veryhappy', 'heart', 'curious', 'sleepy', 'wink', 'pout', 'shy', 'shock', 'smug', 'touched'];
-const BONUS_KEYS = ['bunny', 'squirrel', 'hamster', 'unicorn', 'dragon'];
-const BONUS = {   // size/r: 크기, need: 정화에 필요한 명중, dust: 1회 명중당 마법가루, spd: 속도 배율(일반 몬스터의 2배 기준)
-  bunny: { size: 62, r: 20, need: 7, dust: 12, spd: 1.0, rare: false }, squirrel: { size: 58, r: 18, need: 7, dust: 12, spd: 1.1, rare: false },
-  hamster: { size: 56, r: 18, need: 7, dust: 12, spd: 1.1, rare: false }, unicorn: { size: 84, r: 26, need: 16, dust: 40, spd: 1.15, rare: true },
-  dragon: { size: 100, r: 30, need: 26, dust: 60, spd: 1.2, rare: true }
+const BONUS_ADD1_KEYS = ['otter', 'fennec', 'quokka'];
+const BONUS_ADD2_KEYS = ['pegasus', 'phoenix', 'kitsune', 'moonrabbit'];
+const BONUS_KEYS = ['bunny', 'squirrel', 'hamster', ...BONUS_ADD1_KEYS, 'unicorn', 'dragon', ...BONUS_ADD2_KEYS];
+const BONUS = {
+  bunny: { size: 62, r: 20, need: 7, dust: 14, spd: 1.0, rare: false },
+  squirrel: { size: 58, r: 18, need: 7, dust: 14, spd: 1.1, rare: false },
+  hamster: { size: 56, r: 18, need: 7, dust: 14, spd: 1.1, rare: false },
+  otter: { size: 60, r: 19, need: 8, dust: 16, spd: 1.05, rare: false },
+  fennec: { size: 60, r: 19, need: 8, dust: 16, spd: 1.15, rare: false },
+  quokka: { size: 60, r: 19, need: 8, dust: 16, spd: 1.05, rare: false },
+  unicorn: { size: 84, r: 26, need: 16, dust: 45, spd: 1.15, rare: true },
+  dragon: { size: 100, r: 30, need: 26, dust: 65, spd: 1.2, rare: true },
+  pegasus: { size: 88, r: 27, need: 18, dust: 50, spd: 1.2, rare: true },
+  phoenix: { size: 92, r: 28, need: 20, dust: 55, spd: 1.22, rare: true },
+  kitsune: { size: 86, r: 26, need: 18, dust: 50, spd: 1.18, rare: true },
+  moonrabbit: { size: 84, r: 26, need: 18, dust: 50, spd: 1.18, rare: true }
 };
-const BONUS_COST = { bunny: 1000, squirrel: 1000, hamster: 1000, unicorn: 3000, dragon: 3000 };   // 동료 해금에 필요한 마법가루
+const BONUS_COST = {
+  bunny: 1000, squirrel: 1000, hamster: 1000, otter: 1200, fennec: 1200, quokka: 1200,
+  unicorn: 3000, dragon: 3500, pegasus: 3000, phoenix: 3200, kitsune: 3000, moonrabbit: 3000
+};
 const BOTTLES = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
-const BOTTLE_NEED = M.bottleNeed || [20, 60, 120, 200, 300, 450, 650];   // 보유 무지개 물감이 이 값 이상이면 병이 채워짐
-const BONUS_EMOJI = { bunny: '🐰', squirrel: '🐿️', hamster: '🐹', unicorn: '🦄', dragon: '🐉' };
+const BOTTLE_NEED = M.bottleNeed || new Array(50, 150, 300, 500, 800, 1200, 1800);
+const BONUS_EMOJI = {
+  bunny: '🐰', squirrel: '🐿️', hamster: '🐹', otter: '🦦', fennec: '🦊', quokka: '🐨',
+  unicorn: '🦄', dragon: '🐉', pegasus: '🪽', phoenix: '🔥', kitsune: '🦊', moonrabbit: '🌙'
+};
+const BONUS_EXTRA_INFO = {
+  otter: ['보너스 수달', '조개 & 물감 방울 보너스 +80 · 8초 자석 버프!'],
+  fennec: ['보너스 사막여우', '마법가루 +180 · 10초 이동속도 +35%!'],
+  quokka: ['보너스 쿼카', '체력 전체 회복 + 보호막 1회 생성!'],
+  pegasus: ['천마 페가수스', '마법가루 +350 · 레벨업 · 15초 안개 제거!'],
+  phoenix: ['불사조 피닉스', '마법가루 +450 · 전체 정화 + 무지개 폭격!'],
+  kitsune: ['별빛 구미호', '마법가루 +350 · 12초 연사·치명타 극대화!'],
+  moonrabbit: ['달빛 은토끼', '마법가루 +400 · 대량 경험치 + 전체 흡수!']
+};
+for (const lg of ['ko', 'jp', 'en']) {
+  for (const [k, [nm, desc]] of Object.entries(BONUS_EXTRA_INFO)) {
+    I18N[lg].bonusNames[k] = nm;
+    I18N[lg].bonusGet[k] = desc;
+  }
+}
 
-function cropBust(c) {   // 어깨 위 상반신(얼굴~어깨)만 확대 크롭
+function cropBust(c) {
   const w = c.width, h = c.height, d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
@@ -4593,10 +4893,25 @@ function loadExtraAssets(T, jobs) {
     A.boss[b] = {};
     ld('animals/boss/boss-' + b + '-shadow.png', c => A.boss[b].shadow = c); ld('animals/boss/boss-' + b + '-pure.png', c => A.boss[b].pure = c);
     jobs.push(T(loadSprite('boss_cutin/boss' + (i + 1) + '_shadow.png', 'flood')).then(c => { if (c) A.bossCut[i + 1] = c; }));
-
   });
-  ld('boss_cutin/boss5_half.png', c => A.bossCutHalf = c);   // 5스테이지 반각성 백호 컷인
-  for (const k of BONUS_KEYS) { ld('animals/bonus/animal-bonus-' + k + '.png', c => A.bonus[k] = c); ld('animals/bonus/lock_' + k + '.png', c => A.bonusLock[k] = c); }
+  ld('boss_cutin/boss5_half.png', c => A.bossCutHalf = c);
+  for (const k of ['bunny', 'squirrel', 'hamster', 'unicorn', 'dragon']) {
+    ld('animals/bonus/animal-bonus-' + k + '.png', c => A.bonus[k] = c);
+    ld('animals/bonus/lock_' + k + '.png', c => A.bonusLock[k] = c);
+  }
+  const splitRow = (path, keys, dst) => {
+    ld(path, c => {
+      const cw = Math.floor(c.width / keys.length), ch = c.height;
+      keys.forEach((k, idx) => {
+        const cell = cnv(cw, ch); cell.getContext('2d').drawImage(c, idx * cw, 0, cw, ch, 0, 0, cw, ch);
+        dst[k] = islTrim(cell);
+      });
+    });
+  };
+  splitRow('animals/bonus/bonus_add1.png', BONUS_ADD1_KEYS, A.bonus);
+  splitRow('animals/bonus/lock_bonus_add1.png', BONUS_ADD1_KEYS, A.bonusLock);
+  splitRow('animals/bonus/bonus_add2.png', BONUS_ADD2_KEYS, A.bonus);
+  splitRow('animals/bonus/lock_bonus_add2.png', BONUS_ADD2_KEYS, A.bonusLock);
   for (let i = 1; i <= 3; i++) ld('animals/bonus/lock_mystery' + i + '.png', c => A.mystery[i - 1] = c);
   for (const n of ['machine_box', 'chat_box1', 'chat_box2', 'bottle_empty', ...BOTTLES.map(c => 'bottle_' + c)]) ld('for_UI/' + n + '.png', c => A.ui[n] = c);
   A.items.dust = makeDustIcon();
@@ -4765,14 +5080,18 @@ ctx.drawImage(tmp, x, y);
 /* ---- 풀컬러 보너스 동물 ---- */
 function bonusPick() {
   const forced = QS.get('bonus'); if (forced && A.bonus[forced]) return forced;
-  const r = Math.random(), k = r < .02 ? 'dragon' : r < .06 ? 'unicorn' : pick(['bunny', 'squirrel', 'hamster']);
-  return A.bonus[k] ? k : BONUS_KEYS.find(x => A.bonus[x] && !BONUS[x].rare);
+  const r = Math.random();
+  const rarePool = ['unicorn', 'dragon', 'pegasus', 'phoenix', 'kitsune', 'moonrabbit'].filter(x => A.bonus[x]);
+  const normPool = ['bunny', 'squirrel', 'hamster', 'otter', 'fennec', 'quokka'].filter(x => A.bonus[x]);
+  if (r < 0.14 && rarePool.length) return pick(rarePool);
+  if (normPool.length) return pick(normPool);
+  return BONUS_KEYS.find(x => A.bonus[x]);
 }
 function spawnBonus(k) {
   const img = A.bonus && A.bonus[k]; if (!img) return null;
   const B = BONUS[k], a = rnd(0, TAU), d = rnd(330, 380), lim = MAP_HALF - 40;
   const x = clamp(S.px + Math.cos(a) * d, -lim, lim), y = clamp(S.py + Math.sin(a) * d, -lim, lim);
-  const ang = Math.floor(Math.random() * 4) * Math.PI / 2 + Math.PI / 4 + rnd(-.18, .18), sp = 130 * B.spd;   // 일반 몬스터의 2배 속도 대각선 질주
+  const ang = Math.floor(Math.random() * 4) * Math.PI / 2 + Math.PI / 4 + rnd(-.18, .18), sp = 130 * B.spd;
   const e = { kind: 'bonus_' + k, bonus: k, rare: B.rare, x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: B.r, size: B.size, need: B.need, paint: 0, speed: 0, exp: 0, t: 0, wob: rnd(0, TAU),
     img, flip: 1, flash: 0, dead: false, dyT: 0, cd: 99, st: 'walk', stT: 0, boss: false, kx: 0, ky: 0, orb: 0, od: 1, ang: 0, life: 18, seen: false };
   S.en.push(e); return e;
@@ -4780,21 +5099,21 @@ function spawnBonus(k) {
 function bonusLogic(dt) {
   const s = S; if (s.bossWarn > 0 || s.boss || s.over) return;
   s.bonusT -= dt; if (s.bonusT > 0) return;
-  s.bonusT = rnd(40, 60);
+  s.bonusT = rnd(36, 54);
   if (s.en.some(e => e.bonus && !e.dead)) return;
   spawnBonus(bonusPick());
 }
 function bonusMove(e, dt) {
   e.t += dt; e.flash = Math.max(0, e.flash - dt); e.life -= dt;
   e.x += e.vx * dt; e.y += e.vy * dt;
-  const lim = MAP_HALF - 24;   // 맵 외곽 경계에서 당구공처럼 반사
+  const lim = MAP_HALF - 24;
   if (e.x > lim) { e.x = lim; e.vx = -Math.abs(e.vx); } else if (e.x < -lim) { e.x = -lim; e.vx = Math.abs(e.vx); }
   if (e.y > lim) { e.y = lim; e.vy = -Math.abs(e.vy); } else if (e.y < -lim) { e.y = -lim; e.vy = Math.abs(e.vy); }
   if (Math.abs(e.vx) > 1) e.flip = e.vx > 0 ? 1 : -1;
   if (!e.seen) {
     const z = S.camZ || 1;
     if (Math.abs(e.x - S.px) < W / 2 / z + 10 && Math.abs(e.y - S.py) < H / 2 / z + 10) {
-      e.seen = true; ABC_SAVE.discoveredBonus[e.bonus] = true; saveGame();   // 발견 → 영구 기록
+      e.seen = true; ABC_SAVE.discoveredBonus[e.bonus] = true; saveGame();
       setMood('curious', 1.6);
       if (e.rare) { vib([60, 40, 60]); ambient('rare', true); } else ambient('bonusSeen');
     }
@@ -4808,19 +5127,29 @@ function bonusHit(e, hits) {
 function bonusReward(e) {
   const s = S, k = e.bonus; burst(e.x, e.y, 40);
   switch (k) {
-    case 'bunny':
-      for (let i = 0; i < 22; i++) addItem('exp', e.x + rnd(-60, 60), e.y + rnd(-60, 60), 3);
+    case 'bunny': case 'moonrabbit':
+      for (let i = 0; i < (k === 'moonrabbit' ? 32 : 22); i++) addItem('exp', e.x + rnd(-65, 65), e.y + rnd(-65, 65), k === 'moonrabbit' ? 5 : 3);
+      if (k === 'moonrabbit') for (let i = 0; i < 8; i++) { addItem('dust', e.x + rnd(-35, 35), e.y + rnd(-35, 35), 50); s.it[s.it.length - 1].pull = true; }
       for (const it of s.it) if (it.type === 'exp') it.pull = true; break;
-    case 'squirrel': ABC_SAVE.paint += 60; s.rapidT = 8; markSave(); break;
-    case 'hamster':
-      if (s.hp < s.hpMax) s.hp++;
+    case 'squirrel': case 'otter':
+      ABC_SAVE.paint += 80; s.rapidT = 8; markSave();
+      if (k === 'otter') for (const it of s.it) if (it.type === 'exp') it.pull = true;
+      break;
+    case 'hamster': case 'quokka':
+      if (k === 'quokka') { s.hp = s.hpMax; s.shield = 1; } else if (s.hp < s.hpMax) s.hp++;
       for (let i = 0; i < 3; i++) s.ps.push({ x: e.x, y: e.y, vx: 0, vy: 0, l: .45 + i * .12, m: .45 + i * .12, c: '#ffd0f0', s: 34 + i * 14, k: 'ring' });
       for (const m of s.en.slice()) if (!m.dead && !m.boss && !m.bonus && Math.hypot(m.x - e.x, m.y - e.y) < 260) paintE(m, m.need);
       break;
-    case 'unicorn':
-      for (let i = 0; i < 6; i++) { addItem('dust', e.x + rnd(-30, 30), e.y + rnd(-30, 30), 50); s.it[s.it.length - 1].pull = true; }
+    case 'fennec':
+      for (let i = 0; i < 4; i++) { addItem('dust', e.x + rnd(-25, 25), e.y + rnd(-25, 25), 45); s.it[s.it.length - 1].pull = true; }
+      s.boost = Math.max(s.boost || 0, 10); break;
+    case 'unicorn': case 'pegasus':
+      for (let i = 0; i < 7; i++) { addItem('dust', e.x + rnd(-30, 30), e.y + rnd(-30, 30), 50); s.it[s.it.length - 1].pull = true; }
       s.fogOffT = 15; if (state === 'play') gainExp(Math.max(0, s.need - s.exp)); break;
-    case 'dragon':
+    case 'kitsune':
+      for (let i = 0; i < 7; i++) { addItem('dust', e.x + rnd(-30, 30), e.y + rnd(-30, 30), 50); s.it[s.it.length - 1].pull = true; }
+      s.rapidT = 12; s.sugarT = 12; break;
+    case 'dragon': case 'phoenix':
       for (let i = 0; i < 10; i++) { addItem('dust', e.x + rnd(-40, 40), e.y + rnd(-40, 40), 50); s.it[s.it.length - 1].pull = true; }
       for (const m of s.en.slice()) if (!m.dead && !m.boss && !m.bonus) paintE(m, m.need);
       if (s.boss && !s.boss.dead) paintE(s.boss, s.boss.need * .25); break;
@@ -4843,35 +5172,100 @@ function drawBonusArrows() {
   }
 }
 
-/* ---- 로비 팝업: 물감 머신기 (4x4) / 토끼 인형 동료 도감 ---- */
-function mcell(src, emoji, cls, onclick) {
-  const c = el('div', 'mcell' + (cls ? ' ' + cls : ''));
-  if (src) { const im = new Image(); im.src = U(src); c.appendChild(im); } else c.textContent = emoji || '';
-  if (onclick) c.addEventListener('click', onclick); return c;
-}
+/* ---- 물감 머신기: ① 마법가루 1,000개 → 7색 물감병 추출 / ② 보너스 동물 12종 도감 & 동료 해금 ---- */
+let MACH_PICK_COL = 0;
 function machinePopup(msg) {
-  const t = L().mach, p = panel(t.title, true, 'bg-paint');
-  p.style.cssText += 'width:336px!important;padding:18px 14px 16px!important;';
-  p.classList.add('machine');
-  const st = el('div', 'mstatus', msg || t.hint), grid = el('div', 'mgrid');
-  for (let i = 0; i < 7; i++) {   // 상단 2줄: 물감병 7 + 마법가루 플라스크
-    const on = ABC_SAVE.paint >= BOTTLE_NEED[i];
-    grid.appendChild(mcell(on ? A.ui['bottle_' + BOTTLES[i]] : A.ui.bottle_empty, on ? '🧪' : '⚗️', on ? '' : 'dim', () => { sfx('click'); st.textContent = t.bottles(`${ABC_SAVE.paint}/${BOTTLE_NEED[i]}`); }));
+  const t = L().mach, s = islSave(), p = panel(t.title, true, 'bg-paint');
+  p.style.cssText += 'width:344px!important;max-height:600px!important;padding:15px 12px 13px!important;';
+  const cNames = ['빨강', '주황', '노랑', '초록', '파랑', '남색', '보라'];
+
+  // 1) 상단: 보유 마법가루 & 가루 1,000개 → 물감병 1병 추출 섹션
+  const craftBox = el('div', '');
+  craftBox.style.cssText = 'padding:8px;margin-bottom:8px;border-radius:12px;background:#ffffff;border:2.5px solid #181226;box-shadow:3px 4px 0 #181226;';
+  craftBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:11px;font-weight:bold;color:#181226">`
+    + `<span>🧪 물감병 추출 (가루 1,000 → 1병)</span>`
+    + `<span style="padding:1px 8px;border-radius:8px;background:#181226;color:#ffe066">✨ ${ABC_SAVE.magicDust | 0}</span></div>`;
+
+  const dustTag = craftBox.querySelector('span:last-child');
+  const bRow = el('div', '');
+  bRow.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;';
+  const brewBtn = el('button', '');
+  brewBtn.style.cssText = 'width:100%;padding:7px 8px;border-radius:10px;border:2.5px solid #181226;box-shadow:2px 3px 0 #181226;font-size:11px;font-weight:bold;cursor:pointer;font-family:inherit;transition:background .15s ease;';
+
+  const bCells = BOTTLES.map((bk, idx) => {
+    const cell = el('div', '');
+    const bCv = A.ui['bottle_' + bk];
+    const cntEl = el('div', '');
+    cntEl.style.cssText = 'font-size:8.5px;font-weight:bold;color:#e04885;';
+    cell.innerHTML = (bCv ? `<img src="${U(bCv)}" style="width:22px;height:28px;object-fit:contain">` : `<div style="width:18px;height:18px;margin:2px auto;border-radius:50%;background:${ISL_COL[idx]}"></div>`)
+      + `<div style="font-size:8.5px;font-weight:bold;color:#181226;line-height:1">${cNames[idx]}</div>`;
+    cell.appendChild(cntEl);
+    cell.onclick = () => {
+      if (MACH_PICK_COL === idx) return;
+      sfx('click');
+      MACH_PICK_COL = idx;
+      syncCraft();
+    };
+    bRow.appendChild(cell);
+    return { bk, idx, cell, cntEl };
+  });
+  craftBox.appendChild(bRow);
+
+  function syncCraft() {
+    if (dustTag) dustTag.textContent = `✨ ${ABC_SAVE.magicDust | 0}`;
+    bCells.forEach(({ bk, idx, cell, cntEl }) => {
+      const sel = MACH_PICK_COL === idx;
+      cell.style.cssText = `padding:3px 1px;border-radius:9px;background:${sel ? '#fff0f6' : '#f8fafc'};border:2px solid #181226;box-shadow:${sel ? '0 0 0 2px #ff5ca8, 1px 2px 0 #181226' : '1px 2px 0 #181226'};cursor:pointer;text-align:center;`;
+      cntEl.textContent = `${s.islandPaint[bk] | 0}병`;
+    });
+    const canBrew = (ABC_SAVE.magicDust | 0) >= 1000;
+    brewBtn.textContent = `✨ ${cNames[MACH_PICK_COL]} 물감병 1병 추출하기 (가루 1,000 소모)`;
+    brewBtn.style.background = canBrew ? '#ff7aa8' : '#cbd5e1';
+    brewBtn.style.color = canBrew ? '#fff' : '#475569';
   }
-  const fl = mcell(A.ui.bottle_empty, '🧪', 'flask'); const cnt = el('span', 'cnt', '✨' + ABC_SAVE.magicDust); fl.appendChild(cnt);
-  fl.addEventListener('click', () => { sfx('click'); st.textContent = `${t.dust} ${ABC_SAVE.magicDust}`; }); grid.appendChild(fl);
-  for (const k of BONUS_KEYS) {   // 하단 2줄: 히든 동물 5 + 업데이트 예정 3
+
+  brewBtn.onclick = () => {
+    if ((ABC_SAVE.magicDust | 0) < 1000) { sfx('hit'); st.textContent = `마법가루가 부족해요! (${ABC_SAVE.magicDust | 0} / 1,000)`; return; }
+    const colKey = BOTTLES[MACH_PICK_COL];
+    ABC_SAVE.magicDust -= 1000;
+    s.islandPaint[colKey] = (s.islandPaint[colKey] | 0) + 1;
+    ABC_SAVE.paint += 2;
+    saveGame(); sfx('chest'); vib([25, 35, 60]);
+    syncCraft();
+    st.textContent = `🎉 ${cNames[MACH_PICK_COL]} 물감병 1병 추출 완료!`;
+  };
+  syncCraft();
+  craftBox.appendChild(brewBtn);
+  p.appendChild(craftBox);
+
+  // 2) 하단: 보너스 동물 12종 도감 & 동료 해금 (4열 × 3행)
+  const st = el('div', '', msg || '🐾 발견한 보너스 동물 (터치해 마법가루로 동료 해금)');
+  st.style.cssText = 'font-size:10.5px;font-weight:bold;color:#6e4f3a;margin-bottom:5px;min-height:15px;';
+  p.appendChild(st);
+
+  const grid = el('div', '');
+  grid.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);gap:5px;';
+  for (const k of BONUS_KEYS) {
     const seen = !!ABC_SAVE.discoveredBonus[k], mine = !!ABC_SAVE.unlockedPartners[k], nm = L().bonusNames[k], cost = BONUS_COST[k];
-    grid.appendChild(mcell(seen ? A.bonus[k] : A.bonusLock[k], seen ? BONUS_EMOJI[k] : '🔒', (seen ? '' : 'dim ') + (mine ? 'done' : ''), () => {
+    const card = el('div', '');
+    card.style.cssText = `padding:5px 3px;border-radius:10px;background:${mine ? '#e6fcf5' : seen ? '#fff9db' : '#f1f5f9'};border:2px solid #181226;box-shadow:2px 2px 0 #181226;cursor:pointer;text-align:center;${seen ? '' : 'opacity:.72;'}`;
+    const sp = seen ? A.bonus[k] : A.bonusLock[k];
+    card.innerHTML = (sp ? `<img src="${U(sp)}" style="width:36px;height:36px;object-fit:contain">` : `<div style="font-size:22px">${seen ? BONUS_EMOJI[k] : '🔒'}</div>`)
+      + `<div style="font-size:8.5px;font-weight:bold;color:#181226;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${seen ? nm : '???'}</div>`
+      + `<div style="font-size:8px;font-weight:bold;color:${mine ? '#2b8a3e' : '#c23b75'}">${mine ? '✔ 동료' : seen ? '✨' + cost : '미발견'}</div>`;
+    card.onclick = () => {
       sfx('click');
       if (!seen) { st.textContent = t.unseen; return; }
-      if (mine) { st.textContent = t.done; return; }
-      if (ABC_SAVE.magicDust >= cost) { ABC_SAVE.magicDust -= cost; ABC_SAVE.unlockedPartners[k] = true; saveGame(); sfx('chest'); vib([40, 30, 80]); machinePopup(`${nm} — ${t.got}`); }
-      else st.textContent = `${nm} · ${t.need(ABC_SAVE.magicDust, cost)}`;
-    }));
+      if (mine) { st.textContent = `${nm} — ${t.done}`; return; }
+      if ((ABC_SAVE.magicDust | 0) >= cost) {
+        ABC_SAVE.magicDust -= cost; ABC_SAVE.unlockedPartners[k] = true; saveGame(); sfx('chest'); vib([40, 30, 80]);
+        machinePopup(`${nm} — ${t.got}`);
+      } else st.textContent = `${nm} · ${t.need(ABC_SAVE.magicDust | 0, cost)}`;
+    };
+    grid.appendChild(card);
   }
-  for (let i = 0; i < 3; i++) grid.appendChild(mcell(A.mystery[i], '❔', 'dim', () => { sfx('click'); st.textContent = t.soon; }));
-  p.append(grid, st, closeBtn()); openPop(p);
+  p.append(grid, closeBtn());
+  openPop(p);
 }
 let dollIdx = 0, codexStage = 1;
 
@@ -4997,22 +5391,23 @@ async function animalCodexPopup() {
     codexStage = stNo;
     selCell = null;
     tabs.querySelectorAll('button').forEach((b, idx) => b.classList.toggle('act', idx + 1 === stNo));
-    const st = stageById(stNo);
+    const chFirstSt = (stNo - 1) * 5 + 1;
+    const st = stageById(chFirstSt);
     if (!st.assets) {
       grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;color:#5a3f26;height:auto;background:none;border:none;">불러오는 중…</div>';
       await ensureStage(st);
     }
+    grid.style.cssText = 'display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:5px; margin:2px auto; width:100% !important; max-height:245px !important; overflow-y:auto !important; padding:2px !important; background:none !important; border:none !important; box-sizing:border-box !important;';
     grid.innerHTML = '';
     const kinds = Object.keys(st.animals);
     let found = 0;
 
-    // 일반 동물 8종
     for (const k of kinds) {
       const cnt = ABC_SAVE.codex[k] || 0;
       if (cnt > 0) found++;
       const cell = el('div', '');
       cell.style.cssText = 'display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; height:auto !important; min-height:54px; padding:3px 2px !important; background:#fffdf9 !important; border:2px solid #8c6a56 !important; border-radius:8px !important; box-sizing:border-box !important; opacity:1 !important; cursor:pointer !important; pointer-events:auto !important;';
-      const img = (st.assets && st.assets.animals[k]) || (stNo === 1 && A.animals[k]);
+      const img = (st.assets && st.assets.animals[k]) || A.animals[k];
       if (img) {
         const im = new Image(); im.src = U(img);
         im.style.cssText = 'width:34px !important; height:34px !important; object-fit:contain !important; opacity:1 !important;' + (cnt <= 0 ? ' filter:brightness(0.08) !important;' : ' filter:none !important;');
@@ -5025,8 +5420,28 @@ async function animalCodexPopup() {
       grid.appendChild(cell);
     }
 
-    // 9번째 칸: 해당 스테이지 보스
-    const bossClr = !!(ABC_SAVE.stages[stNo] && ABC_SAVE.stages[stNo].clear) || (OPT.clearedStage || 0) >= stNo;
+    for (let sub = 1; sub <= 4; sub++) {
+      const subSt = (stNo - 1) * 5 + sub;
+      const mbId = 'mb_' + subSt;
+      const mbClr = !!(ABC_SAVE.stages[subSt] && ABC_SAVE.stages[subSt].clear) || (OPT.clearedStage || 0) >= subSt;
+      if (mbClr) found++;
+      const mCell = el('div', '');
+      mCell.style.cssText = 'display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; height:auto !important; min-height:54px; padding:3px 2px !important; background:#f3f0ff !important; border:2px solid #845ef7 !important; border-radius:8px !important; box-sizing:border-box !important; opacity:1 !important; cursor:pointer !important; pointer-events:auto !important;';
+      const mImg = A.animals[mbId];
+      if (mImg) {
+        const im = new Image(); im.src = U(mImg);
+        im.style.cssText = 'width:34px !important; height:34px !important; object-fit:contain !important; opacity:1 !important;' + (mbClr ? '' : ' filter:brightness(0.08) !important;');
+        mCell.appendChild(im);
+      }
+      const mSp = el('span', '', mbClr ? `⚔️ ${stNo}-${sub} 정예` : `⚔️ ${stNo}-${sub} ???`);
+      mSp.style.cssText = 'font-size:9.5px !important; color:#5f3dc4 !important; font-weight:bold !important; margin-top:1px !important; opacity:1 !important;';
+      mCell.appendChild(mSp);
+      mCell.onclick = ev => { ev.stopPropagation(); selectCell(mCell, mbClr, mbId); };
+      grid.appendChild(mCell);
+    }
+
+    const chLastSt = stNo * 5;
+    const bossClr = !!(ABC_SAVE.stages[chLastSt] && ABC_SAVE.stages[chLastSt].clear) || (OPT.clearedStage || 0) >= chLastSt;
     if (bossClr) found++;
     const bName = BOSS_NAMES[stNo - 1];
     const bObj = A.boss && A.boss[bName];
@@ -5044,11 +5459,11 @@ async function animalCodexPopup() {
     bCell.onclick = ev => { ev.stopPropagation(); selectCell(bCell, bossClr, 'boss_' + stNo); };
     grid.appendChild(bCell);
 
-    descBox.innerHTML = `<span style="color:#8c6a56">STAGE ${stNo} · 구출 완료 <b>${found} / ${kinds.length + 1}종</b> (동물을 터치해 보세요!)</span>`;
+    descBox.innerHTML = `<span style="color:#8c6a56">CHAPTER ${stNo} · 구출 완료 <b>${found} / ${kinds.length + 5}종</b> (동물을 터치해 보세요!)</span>`;
   }
 
   for (let s = 1; s <= 5; s++) {
-    const b = el('button', 'codex-tab' + (s === codexStage ? ' act' : ''), `ST.${s}`);
+    const b = el('button', 'codex-tab' + (s === codexStage ? ' act' : ''), `CH.${s}`);
     b.onclick = ev => { ev.stopPropagation(); sfx('click'); renderStageCodex(s); };
     tabs.appendChild(b);
   }
@@ -5256,7 +5671,9 @@ function drawHud() {
   // 2) 상단 중앙: 시간(상시 표시) + 스테이지 구름 명패(구역 전환 시 페이드인 → 페이드아웃)
   const m = Math.floor(s.t / 60), sec = Math.floor(s.t % 60), tx = `${m}:${String(sec).padStart(2, '0')}`;
   const sub = s.subStage || 1;
-  const subLabel = `STAGE ${CUR_STAGE.id}-${sub}` + (sub >= 2 ? ' · 안개' : '');
+  const chNo = CUR_STAGE.ch || Math.ceil((CUR_STAGE.id || 1) / 5);
+  const stNoInCh = CUR_STAGE.sub || (((CUR_STAGE.id || 1) - 1) % 5) + 1;
+  const subLabel = `CH.${chNo}-${stNoInCh} · ${sub}/5구역` + (sub >= 2 ? ' · 안개' : '');
   const wn = weaponTitle();
   const hudFrame = A.ui.stage_hud_frame;
 
