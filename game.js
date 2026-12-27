@@ -969,7 +969,7 @@ function nipTick() {
 /* ================================================================
  * 5. 화면 전환: 타이틀 / 로비 + 3개국어 + 글로벌 색채 동기화
  * ================================================================ */
-const OPT = Object.assign({ lang: 'ko', vib: true, fixedJoy: false, colorLv: 0, bgmVol: .5, sfxVol: .7, bgmCfg: {} }, JSON.parse(localStorage.getItem('ABC_OPT') || '{}'));
+const OPT = Object.assign({ lang: 'ko', vib: true, fixedJoy: false, colorLv: 0, bgmVol: .5, sfxVol: .7, bgmCfg: {}, easyMode: false, godMode: false }, JSON.parse(localStorage.getItem('ABC_OPT') || '{}'));
 OPT.bgmVol = Math.min(1, Math.max(0, +OPT.bgmVol)); if (!isFinite(OPT.bgmVol)) OPT.bgmVol = .5; OPT.sfxVol = Math.min(1, Math.max(0, +OPT.sfxVol)); if (!isFinite(OPT.sfxVol)) OPT.sfxVol = .7; if (!OPT.bgmCfg || typeof OPT.bgmCfg !== 'object') OPT.bgmCfg = {}; BGM_CAT_ORDER.forEach(k => { const c = OPT.bgmCfg[k]; OPT.bgmCfg[k] = { enabled: !c || c.enabled !== false, track: (c && typeof c.track === 'string') ? c.track : 'auto' }; });
 const saveOpt = () => localStorage.setItem('ABC_OPT', JSON.stringify(OPT));
 function applyColorStage() {
@@ -1713,8 +1713,25 @@ function openSettingsPopup() {
   lWrap.append(lList, bLang);
 
   r2.append(bJoy, lWrap);
+  const mRow = el('div', 'row');
+  mRow.style.cssText = 'display:flex;gap:8px;justify-content:center;margin:8px auto 0;max-width:250px;';
+  const ezLbl = () => ({ ko: ['🌸 이지모드 OFF', '🌸 이지모드 ON'], jp: ['🌸 イージー OFF', '🌸 イージー ON'], en: ['🌸 Easy OFF', '🌸 Easy ON'] }[OPT.lang] || ['🌸 이지모드 OFF', '🌸 이지모드 ON'])[OPT.easyMode ? 1 : 0];
+  const gdLbl = () => ({ ko: ['🛡️ 무적모드 OFF', '🛡️ 무적모드 ON'], jp: ['🛡️ 無敵モード OFF', '🛡️ 無敵モード ON'], en: ['🛡️ God OFF', '🛡️ God ON'] }[OPT.lang] || ['🛡️ 무적모드 OFF', '🛡️ 무적모드 ON'])[OPT.godMode ? 1 : 0];
+
+  const bEasy = el('div', 'fbtn', ezLbl());
+  const paintEasy = () => { bEasy.textContent = ezLbl(); bEasy.style.cssText = `flex:1;padding:8px 6px;border-radius:12px;background:${OPT.easyMode ? '#8ce99a' : '#e2e8f0'};color:#181226;font-size:11.5px;font-weight:bold;text-align:center;cursor:pointer;border:2.5px solid #181226;box-shadow:2px 3px 0 #181226;text-shadow:none!important;`; };
+  paintEasy();
+  bEasy.addEventListener('click', () => { sfx('click'); OPT.easyMode = !OPT.easyMode; saveOpt(); paintEasy(); });
+
+  const bGodOpt = el('div', 'fbtn', gdLbl());
+  const paintGod = () => { bGodOpt.textContent = gdLbl(); bGodOpt.style.cssText = `flex:1;padding:8px 6px;border-radius:12px;background:${OPT.godMode ? '#ffd43b' : '#e2e8f0'};color:#181226;font-size:11.5px;font-weight:bold;text-align:center;cursor:pointer;border:2.5px solid #181226;box-shadow:2px 3px 0 #181226;text-shadow:none!important;`; };
+  paintGod();
+  bGodOpt.addEventListener('click', () => { sfx('click'); OPT.godMode = !OPT.godMode; TUNE.godMode = OPT.godMode; saveOpt(); paintGod(); });
+
+  mRow.append(bEasy, bGodOpt);
+
   const bJuke = el('div', 'fbtn', (SNDT[OPT.lang] || SNDT.ko).btn); bJuke.style.cssText = 'margin:8px auto 0;padding:9px 12px;border-radius:14px;background:#ffd9ec;color:#4a2c18;font-weight:bold;text-align:center;cursor:pointer;max-width:240px;border:2px solid #ff9ccb'; bJuke.addEventListener('click', () => { sfx('click'); soundSelectPopup(); });
-  p.append(r1, r2, bJuke, closeBtn());
+  p.append(r1, r2, mRow, bJuke, closeBtn());
   openPop(p);
 }
 
@@ -1961,7 +1978,7 @@ function newSession() {
   S.cafe = ABC_SAVE.cafeBuff || ''; S.shield = 0; S.job = ''; S.evo = ''; S.prism = []; S.sgQ = []; S.cot = []; S.musicT = 0; S.musicCd = 10; S.windCd = 6; S.bandCd = 25; S.cotT = 0;   // 카페 간식: 이번 판에 적용하고 소모
   if (S.cafe) { ABC_SAVE.cafeBuff = ''; markSave(); }
   if (S.cafe === 'tea') { S.hpMax = 4; S.hp = 4; S.shield = 1; }
-  { const hb = atlHpBonus(); S.hpMax += hb; S.hp += hb; }   // 공방 ④ Lv.10: 최대 체력 +1칸
+  { const hb = atlHpBonus() + (OPT.easyMode ? 2 : 0); S.hpMax += hb; S.hp += hb; }   // 공방 ④ + 이지모드 최대 체력 보너스
   if (atlP('move') >= 5) S.shield = 1;   // 공방 ④ Lv.5: 시작 시 비눗방울 보호막
   joy.on = false;
 }
@@ -2050,7 +2067,7 @@ function spawn(kind, x, y, o = {}) {
     img: A.animals[kind], flip: 1, flash: 0, dead: false, dyT: 0, cd: rnd(1, 3), st: 'walk', stT: 0, boss: false, kx: 0, ky: 0, stunT: 0, orb: 0, od: Math.random() < .5 ? 1 : -1, ang: 0 };
   e.stains = []; e.sq = 0;
   Object.assign(e, o);
-  if (!e.bonus) e.need = Math.max(1, Math.round(e.need * (e.boss ? (TUNE.bossHpMul || 1) : (TUNE.enHpMul || 1) * lvHpF() * stageF())));   // 일반 몬스터: 레벨·스테이지 체력 곡선
+  if (!e.bonus) e.need = Math.max(1, Math.round(e.need * (e.boss ? (TUNE.bossHpMul || 1) : (TUNE.enHpMul || 1) * lvHpF() * stageF()) * (OPT.easyMode ? 0.7 : 1)));   // 일반 몬스터: 레벨·스테이지 체력 곡선
   S.en.push(e); return e;
 }
 const tv = k => TUNE[k] ?? DEFAULT_TUNE[k];
@@ -2181,7 +2198,7 @@ function levelUpFx() {   // 레벨업: 무지개 충격파 + 별가루 + 근접 
   for (const e of s.en) { if (e.dead || e.boss || e.bonus) continue; const dx = e.x - s.px, dy = e.y - s.py, d = Math.hypot(dx, dy) || 1; if (d < 140 + e.r) { e.kx += dx / d * 240; e.ky += dy / d * 240; } }
 }
 function gainExp(v) {
-  S.exp += v * (TUNE.expMul || 1) * (1 + .05 * (S.up.expUp | 0)) * (1 + .05 * atlP('luck'));
+  S.exp += v * (TUNE.expMul || 1) * (OPT.easyMode ? 1.25 : 1) * (1 + .05 * (S.up.expUp | 0)) * (1 + .05 * atlP('luck'));
   S.expJelly = 1.0;
   while (S.exp >= S.need) { S.exp -= S.need; S.lvl++; S.need = Math.round(S.need * 1.22 + 2); S.pend++; S.expDisp = 0; S.expLvlPop = 1.0; levelUpFx(); if (S.lvl >= 10 && (S.up.earlyMag | 0) > 0) { S.up.earlyMag = 0; showPlaceBanner('🌠 ' + (OPT.lang === 'en' ? 'Hat spell ended' : OPT.lang === 'jp' ? '見習い帽子の魔法が解けた' : '견습 모자의 마법이 풀렸어요')); } }
   if (S.pend > 0 && state === 'play' && !S.over) openLevelUp();
@@ -2208,9 +2225,9 @@ function capeFx() {   // 💫 별똥별 회피 망토: 무적 연장 + 무지개
   for (const e of S.en) { if (e.dead || e.boss) continue; const dx = e.x - S.px, dy = e.y - S.py, d = Math.hypot(dx, dy) || 1; if (d < R + e.r) { e.kx += dx / d * 280; e.ky += dy / d * 280; e.stunT = Math.max(e.stunT || 0, .6 + .15 * L_); } }
 }
 function hurt() {
-  if (S.inv > 0 || S.boost > 0 || S.over || TUNE.godMode) return;
-  if (S.shield > 0) { S.shield = 0; S.inv = 1.2; S.flash = .2; sfx('hurt'); vib(20); burst(S.px, S.py, 10); capeFx(); return; }   // 카페 허브티 보호막
-  S.hp--; S.inv = 1.4; capeFx();
+  if (S.inv > 0 || S.boost > 0 || S.over || TUNE.godMode || OPT.godMode) return;
+  if (S.shield > 0) { S.shield = 0; S.inv = OPT.easyMode ? 1.8 : 1.2; S.flash = .2; sfx('hurt'); vib(20); burst(S.px, S.py, 10); capeFx(); return; }   // 카페 허브티 보호막
+  S.hp--; S.inv = OPT.easyMode ? 2.1 : 1.4; capeFx();
   for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + rnd(-1.6, 1.6); S.hfx.push({ x: 52 + rnd(-8, 8), y: H - 62 + rnd(-8, 8), vx: Math.cos(a) * rnd(60, 150), vy: Math.sin(a) * rnd(90, 190), l: .8, m: .8, c: i % 2 ? '#ff5a7e' : '#ffb3c7', s: rint(4, 7) }); }
   S.shake = .25; S.hurtF = .35; sfx('hurt'); vib(45); ambient(S.hp <= 1 ? 'danger' : 'hurt');
   if (S.hp <= 0) { S.hp = 0; S.over = 'fail'; S.overT = 0; }
@@ -3859,7 +3876,7 @@ function enemies(dt) {
           break;
       }
     }
-    sp *= TUNE.enSpdMul;
+    sp *= TUNE.enSpdMul * (OPT.easyMode ? 0.85 : 1);
     if (e.drillSlowT > 0) { e.drillSlowT -= dt; sp *= 0.5; }
     if (e.slowT > 0) { e.slowT -= dt; sp *= (e.slowMul || .6); }   // 비눗방울 파열 둔화
     if (e.cotT > 0) { e.cotT -= dt; sp *= .65; }                    // 솜사탕 방석 35% 둔화
