@@ -1001,17 +1001,34 @@ function injectComicPopCSS() {
     }
   `;
   const ns = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
-  const mkSvg = inner => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="${ns}" width="32" height="32" viewBox="0 0 32 32"><g fill="#181226" fill-opacity="0.13">${inner}</g></svg>`)}")`;
-  const pats = {
-    'bg-bunny': `<ellipse cx="7" cy="5" rx="1.3" ry="3.2"/><ellipse cx="11" cy="5" rx="1.3" ry="3.2"/><circle cx="9" cy="10" r="3.3"/><path d="M24 20 C24 20 21.5 23 21.5 24.8 A2.5 2.5 0 0 0 26.5 24.8 C26.5 23 24 20 24 20 Z"/>`,
-    'bg-paint': `<path d="M9 4 L10.3 7.7 L14 9 L10.3 10.3 L9 14 L7.7 10.3 L4 9 L7.7 7.7 Z"/><circle cx="24" cy="24" r="2.8"/><circle cx="20" cy="21" r="1.2"/>`,
-    'bg-crystal': `<polygon points="9,3.5 13,7 13,12.5 9,16 5,12.5 5,7"/><path d="M25 20 A4 4 0 1 0 28 26.5 A3 3 0 1 1 25 20 Z"/>`,
-    'bg-battle': `<polygon points="10,3.5 6,9.5 9,9.5 7.5,14.5 12.5,8.5 9.5,8.5"/><circle cx="24" cy="24" r="3.2"/>`,
-    'bg-cafe': `<circle cx="7.5" cy="7.5" r="2"/><circle cx="10.8" cy="7.5" r="2"/><circle cx="7.5" cy="10.8" r="2"/><circle cx="10.8" cy="10.8" r="2"/><path d="M24 27 C24 27 20.5 24.2 20.5 22 A1.9 1.9 0 0 1 24 21.1 A1.9 1.9 0 0 1 27.5 22 C27.5 24.2 24 27 24 27 Z"/>`
+  const mkSvg = inner => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="${ns}" width="32" height="32" viewBox="0 0 32 32">${inner}</svg>`)}")`;
+  const themes = {
+    'bg-bunny': {
+      bg: '#fffbe8',
+      svg: `<g fill="#6e4f3a" fill-opacity="0.16"><ellipse cx="7" cy="5" rx="1.3" ry="3.2"/><ellipse cx="11" cy="5" rx="1.3" ry="3.2"/><circle cx="9" cy="10" r="3.3"/><path d="M24 20 C24 20 21.5 23 21.5 24.8 A2.5 2.5 0 0 0 26.5 24.8 C26.5 23 24 20 24 20 Z"/></g>`
+    },
+    'bg-crystal': {
+      bg: '#23153c',
+      extra: `box-shadow: 6px 7px 0 #181226, inset 0 0 0 3px #7950f2 !important; color: #fff3bf !important;`,
+      svg: `<g fill="#ffd43b" fill-opacity="0.28"><polygon points="9,3.5 13,7 13,12.5 9,16 5,12.5 5,7"/></g><g fill="#ffe066" fill-opacity="0.34"><path d="M25 18 L26.2 21.8 L30 23 L26.2 24.2 L25 28 L23.8 24.2 L20 23 L23.8 21.8 Z"/><circle cx="17" cy="6" r="1.2"/></g>`
+    },
+    'bg-paint': {
+      bg: '#ffeaf5',
+      svg: `<g fill="#ff6fa8" fill-opacity="0.24"><path d="M9 4 L10.3 7.7 L14 9 L10.3 10.3 L9 14 L7.7 10.3 L4 9 L7.7 7.7 Z"/></g><g fill="#4dabf7" fill-opacity="0.24"><circle cx="24" cy="24" r="3"/></g><g fill="#fcc419" fill-opacity="0.28"><circle cx="20" cy="19" r="1.6"/></g>`
+    },
+    'bg-battle': {
+      bg: '#e7f5ff',
+      svg: `<g fill="#fcc419" fill-opacity="0.32"><polygon points="10,3.5 6,9.5 9,9.5 7.5,14.5 12.5,8.5 9.5,8.5"/></g><g fill="#339af0" fill-opacity="0.22"><circle cx="24" cy="24" r="3.4"/><circle cx="18" cy="18" r="1.3"/></g>`
+    },
+    'bg-cafe': {
+      bg: '#fff0f3',
+      svg: `<g fill="#63e6be" fill-opacity="0.28"><circle cx="7.5" cy="7.5" r="2"/><circle cx="10.8" cy="7.5" r="2"/><circle cx="7.5" cy="10.8" r="2"/><circle cx="10.8" cy="10.8" r="2"/></g><g fill="#ff8787" fill-opacity="0.25"><path d="M24 27 C24 27 20.5 24.2 20.5 22 A1.9 1.9 0 0 1 24 21.1 A1.9 1.9 0 0 1 27.5 22 C27.5 24.2 24 27 24 27 Z"/></g>`
+    }
   };
-  for (const [cls, body] of Object.entries(pats)) {
-    st.textContent += `.panel.comic-pop.${cls} { background-image: ${mkSvg(body)} !important; }\n`;
+  for (const [cls, cfg] of Object.entries(themes)) {
+    st.textContent += `.panel.comic-pop.${cls} { background-color: ${cfg.bg} !important; background-image: ${mkSvg(cfg.svg)} !important; ${cfg.extra || ''} }\n`;
   }
+  st.textContent += `.panel.comic-pop.bg-crystal > div { color: #fff3bf !important; }\n`;
   document.head.appendChild(st);
 }
 function panel(title, boxed, theme) {
@@ -2456,9 +2473,16 @@ function openLevelUp() {
   let ch;
   if (forced) ch = UPG.filter(u => u.jobPick && !!u.br === isBrushRun());
   else {
-    const av = cardPool(); shuffle(av); const eo = evoOffer(); ch = av.slice(0, eo ? 3 : 4); if (eo) ch.unshift(evoCard(eo));   // 최대 4개 선택지 · 합체 진화 카드는 1번 칸
-    if (S.lvl <= 4 && SUB_IDS.every(i => !(S.up[i] > 0)) && !ch.some(c => SUB_IDS.includes(c.id)) && ch.length) {
-      const sv = av.filter(c => SUB_IDS.includes(c.id)); if (sv.length) ch[ch.length - 1] = pick(sv);
+    const av0 = cardPool(); const luck = av0.find(c => c.id === 'beginnerLuck'); const av = av0.filter(c => c.id !== 'beginnerLuck'); shuffle(av);
+    const eo = evoOffer();
+    if (!S.job) {   /* [수정] 전직 전: 기초 훈련 2종 확정 + (Lv.5 이하) 🍀 85% + 보조무기 보장 + 나머지 랜덤 */
+      ch = av.filter(c => c.pre).slice(0, 2);
+      if (luck && S.lvl <= 5 && Math.random() < .85) ch.push(luck);
+      if (S.lvl <= 4 && SUB_IDS.every(i => !(S.up[i] > 0))) { const sv = av.filter(c => SUB_IDS.includes(c.id) && !ch.includes(c)); if (sv.length && ch.length < 4) ch.push(pick(sv)); }
+      for (const c of av) { if (ch.length >= 4) break; if (!ch.includes(c)) ch.push(c); }
+      shuffle(ch);
+    } else {
+      ch = av.slice(0, eo ? 3 : 4); if (eo) ch.unshift(evoCard(eo));   // 최대 4개 선택지 · 합체 진화 카드는 1번 칸
     }
   }
   if (!ch || !ch.length) {
@@ -2620,14 +2644,27 @@ function openLevelUp() {
     `;
     document.head.appendChild(st);
   }
-  // 1) 1박자(0.00s): 아래에서 위로 올라오는 토낑이 코믹 풀 일러스트 배경
-  const bgSlide = el('div', 'lu-stage-bg');
-  if (A.ui.bg_levelup_comic) {
-    bgSlide.style.backgroundImage = `url(${A.ui.bg_levelup_comic.src})`;
-  } else {
-    bgSlide.style.background = 'linear-gradient(180deg, #f276ac 0%, #a874d6 55%, #725cba 100%)';
+  // 1) 레벨업 배경 일러스트 자체가 12x21 둥근 도트 물결로 촤라락 퍼지며 등장
+  const bgWipe = el('div', 'abc-dot-wipe');
+  bgWipe.style.zIndex = '0';
+  const bgUrl = A.ui.bg_levelup_comic ? `url(${A.ui.bg_levelup_comic.src})` : '';
+  const frag = document.createDocumentFragment();
+  for (let r = 0; r < 21; r++) {
+    for (let c = 0; c < 12; c++) {
+      const dot = document.createElement('i');
+      dot.style.transitionDelay = ((r + c) * 9) + 'ms';
+      dot.style.boxShadow = 'none';
+      if (bgUrl) {
+        dot.style.backgroundImage = bgUrl;
+        dot.style.backgroundSize = '1200% 2100%';
+        dot.style.backgroundPosition = `${(c / 11) * 100}% ${(r / 20) * 100}%`;
+      } else {
+        dot.style.background = '#f276ac';
+      }
+      frag.appendChild(dot);
+    }
   }
-
+  bgWipe.appendChild(frag);
   const p = panel('', false);
   p.classList.add('lu-comic-wrap');
 
@@ -2709,23 +2746,23 @@ function openLevelUp() {
         c.appendChild(sp);
       }
 
-      // 미선택 카드 퇴장 & 배경 페이드
+      // 미선택 카드 퇴장 후 레벨업 배경 자체가 둥근 도트로 촤라락 오므라들며 전투 화면 복귀
       cardEls.forEach(other => { if (other !== c) other.classList.add('lu-not-picked'); });
       setTimeout(() => {
-        bgSlide.style.opacity = '0';
-        head.style.opacity = '0';
-      }, 180);
-
-      // 0.36초 뒤 실제 스킬 적용 및 팝업 닫기
-      setTimeout(() => {
-        if (u.evoKey) applyEvo(u.evoKey); else applyUp(u.id);
-      }, 360);
+        p.style.opacity = '0';
+        bgWipe.classList.remove('full');
+        setTimeout(() => {
+          if (u.evoKey) applyEvo(u.evoKey); else applyUp(u.id);
+        }, 460);
+      }, 220);
     });
 
     p.appendChild(c);
   });
 
-  openPop(bgSlide, p);
+  p.style.transition = 'opacity 0.22s ease-out';
+  openPop(bgWipe, p);
+  requestAnimationFrame(() => requestAnimationFrame(() => bgWipe.classList.add('full')));
 }
 
 const PRE_IDS = ['preBrushDmg', 'preBrushSpd', 'heart', 'boots', 'magnet', 'sun', 'music', 'expUp', 'earlyMag', 'flashlight', 'palette', 'macaron', 'cape', 'preReload', 'preFire'];
@@ -2733,6 +2770,7 @@ function preJobSum() { let n = 0; for (const i of PRE_IDS) n += S.up[i] | 0; ret
 function applyUp(id) {
   const prevTitle = weaponTitle();
   S.up[id] = (S.up[id] | 0) + 1;
+  if (id === 'beginnerLuck') { S.pend--; closePop(); openBeginnerLuckSlot(); return; }   /* 🍀 슬롯 룰렛: 완료 버튼에서 남은 pend 처리 */
   if (id === 'jobTwin') S.job = 'twin'; else if (id === 'jobArrow') { S.job = 'arrow'; S.br.pull = 0; } else if (id === 'jobShotgun') S.job = 'shotgun'; else if (id === 'jobRifle') { S.job = 'rifle'; S.ammo = atlAmmoMax(); S.reload = 0; } else if (id === 'rfB') { S.ammo = atlAmmoMax(); S.reload = 0; }
   if (id === 'jobShotgun' || id === 'jobRifle') {   /* 기초 훈련 카드 흡수: 전직 직업에 따라 전용 업글 Lv.1 또는 영구 +10% */
     const sg = id === 'jobShotgun', pr = S.up.preReload | 0, pf = S.up.preFire | 0;
@@ -3666,7 +3704,7 @@ function bossSummonCrystals(e) {
   const n = rint(2, 3), a0 = rnd(0, TAU); e.crystals = e.crystals || [];
   for (let i = 0; i < n; i++) {
     const a = a0 + i / n * TAU + rnd(-.35, .35), d = rnd(120, 150), x = clamp(e.x + Math.cos(a) * d, -MAP_HALF + 20, MAP_HALF - 20), y = clamp(e.y + Math.sin(a) * d, -MAP_HALF + 20, MAP_HALF - 20);
-    const c = { kind: 'crystal', crystal: true, owner: e, x, y, vx: 0, vy: 0, r: 17, size: 46, need: Math.max(1, Math.round(e.need * .15)), paint: 0, speed: 0, exp: 0, t: rnd(0, 6), wob: rnd(0, TAU),
+    const c = { kind: 'crystal', crystal: true, owner: e, x, y, vx: 0, vy: 0, r: 17, size: 46, need: Math.max(1, Math.round(e.need * .15)), paint: 0, speed: 0, exp: 0, t: rnd(0, 6), wob: rnd(0, TAU), orbA: a, orbR: 112,
       img: crystalImg(), flip: 1, flash: 0, dead: false, dyT: 0, cd: 99, st: 'walk', stT: 0, boss: false, kx: 0, ky: 0, stunT: 0, orb: 0, od: 1, ang: 0, stains: [], sq: 0, born: 0 };
     S.en.push(c); e.crystals.push(c);
     S.ps.push({ x, y, vx: 0, vy: 0, l: .45, m: .45, c: '#b36bff', s: 46, k: 'ring' });
@@ -3697,7 +3735,14 @@ function crystalBreak(c) {
 }
 function crystalStep(c, dt) {
   const b = c.owner; c.born += dt; c.kx = c.ky = 0; c.sq = Math.max(0, c.sq - dt * 5);
-  if (!b || b.dead || S.boss !== b) { c.dead = true; c.dyT = .35; c.paint = 100; }
+  if (!b || b.dead || S.boss !== b) { c.dead = true; c.dyT = .35; c.paint = 100; return; }
+  c.orbA = (c.orbA || 0) + 1.05 * dt;
+  const r = c.orbR || 112;
+  const tx = clamp(b.x + Math.cos(c.orbA) * r, -MAP_HALF + 20, MAP_HALF - 20);
+  const ty = clamp(b.y + Math.sin(c.orbA) * r * 0.85, -MAP_HALF + 20, MAP_HALF - 20);
+  const k = clamp(7.5 * dt, 0, 1);
+  c.x += (tx - c.x) * k;
+  c.y += (ty - c.y) * k;
 }
 /* 보스 전용 틱: true 를 돌려주면 이번 프레임의 일반 AI·이동은 건너뛴다 */
 function bossSpecialStep(e, dt) {
@@ -4162,7 +4207,7 @@ function enemies(dt) {
     if (Math.abs(ux) > .2) e.flip = ux > 0 ? -1 : 1;
     if (!isFinite(e.x) || !isFinite(e.y)) { const [x, y] = ringPos(); e.x = x; e.y = y; e.vx = 0; e.vy = 0; e.kx = 0; e.ky = 0; continue; }
     if (d < e.r + 7 && e.st !== 'gone' && !e.hide) hurt();
-    if (!e.boss && d > 950) { const [x, y] = ringPos(); e.x = x; e.y = y; }
+    if (!e.boss && !e.crystal && d > 950) { const [x, y] = ringPos(); e.x = x; e.y = y; }
   }
   // 겹침 완화
   const L = s.en; for (let i = 0; i < L.length; i++) { const a = L[i]; if (a.dead || a.boss || a.crystal) continue;
@@ -8938,6 +8983,7 @@ UPG.forEach(u => { if (Object.getOwnPropertyDescriptor(u, 'name')) return; Objec
  * ================================================================ */
 const SUB_IDS = ['pencil', 'spray', 'cotton'], SUB_CAP = 3;   // 직접 공격·제어형 보조무기는 최대 3종류
 const UP_TXT = {   // id: { ko:[이름, 설명, (레벨업 설명)], jp:[…], en:[…] }
+  beginnerLuck: { ko: ['🍀 초심자의 행운', '[Lv.5 이하 1회 한정] 슬롯을 돌려 무작위 스킬 1종이 즉시 +2레벨 상승해요!'], jp: ['🍀 初心者のラッキー', '[Lv.5以下1回限定] スロットを回してランダムなスキル1つが即+2レベル！'], en: ["🍀 Beginner's Luck", '[Lv.5 or below, once] Spin the slot: a random skill instantly gains +2 levels!'] },
   preReload: { ko: ['🔁 기초 재장전 훈련','재장전 속도 +20% · [Lv.5 전직 전 1회 한정]'], jp: ['🔁 基礎リロード訓練','リロード速度+20%・[Lv.5転職前に1回限定]'], en: ['🔁 Basic Reload Training','Reload speed +20% · [once, before the Lv.5 job change]'] },
   preFire: { ko: ['⚡ 기초 연사 & 탄속 훈련','연사 속도 +15% · 탄속 +20% · [Lv.5 전직 전 1회 한정]'], jp: ['⚡ 基礎連射＆弾速訓練','連射速度+15%・弾速+20%・[Lv.5転職前に1回限定]'], en: ['⚡ Basic Rapid-Fire Training','Fire rate +15% · bullet speed +20% · [once, before the Lv.5 job change]'] },
   expUp: { ko: ['🌟 반짝별 주머니','경험치 별 획득량 +5%/Lv (최대 Lv.5)'], jp: ['🌟 きらきら星のポーチ','経験値の星の獲得量+5%/Lv（最大Lv.5）'], en: ['🌟 Twinkle Star Pouch','Star EXP gain +5%/Lv (max Lv.5)'] },
@@ -8996,6 +9042,7 @@ Object.assign(UP_TXT, {   /* 🖌️ 대왕 붓 */
 });
 for (const lg of ['ko', 'jp', 'en']) for (const [id, t] of Object.entries(UP_TXT)) I18N[lg].upg[id] = t[lg];
 const UP_DETAIL = {
+  beginnerLuck: () => `[Lv.5 이하 1회 한정] 슬롯을 돌려 무작위 스킬 1종이 즉시 +2레벨 상승해요!`,
   preBrushDmg: () => `[전직 전 한정] 붓 공격력 +15% (전직 후에도 영구 계승!)`,
   preBrushSpd: () => `[전직 전 한정] 붓 공격 속도 +15% (전직 후에도 영구 계승!)`,
   jobTwin:    () => `[주무기 전직] 아크릴 쌍검붓! 양옆에 떠 있는 왼붓·오른붓이 번갈아 공중을 가르며 찌르는 근접 콤보형 · 가까울수록 강타`,
@@ -9063,6 +9110,7 @@ UPG.push(...[
   { id: 'sun', max: 4, emoji: '🌻' }, { id: 'music', max: 4, emoji: '🎵' },
   { id: 'expUp', max: 5, emoji: '🌟' }, { id: 'earlyMag', max: 1, emoji: '🌠' }, { id: 'flashlight', max: 4, emoji: '🔦' }, { id: 'palette', max: 4, emoji: '🎨' }, { id: 'macaron', max: 4, emoji: '🧁' }, { id: 'cape', max: 4, emoji: '💫' },
   { id: 'preReload', max: 1, emoji: '🔁', pre: true }, { id: 'preFire', max: 1, emoji: '⚡', pre: true },
+  { id: 'beginnerLuck', max: 1, emoji: '🍀' },
   { id: 'jobShotgun', max: 1, emoji: '🫧', jobPick: true }, { id: 'jobRifle', max: 1, emoji: '🎯', jobPick: true },
   { id: 'sgKnock', max: 4, emoji: '💨', job: 'shotgun' }, { id: 'sgCount', max: 4, emoji: '🔫', job: 'shotgun' }, { id: 'sgReload', max: 4, emoji: '🔁', job: 'shotgun' }, { id: 'sgRange', max: 4, emoji: '📏', job: 'shotgun' },
   { id: 'sgA', max: 3, emoji: '🔵', job: 'shotgun' }, { id: 'sgB', max: 3, emoji: '🏀', job: 'shotgun' }, { id: 'sgC', max: 3, emoji: '🔥', job: 'shotgun' }, { id: 'sgD', max: 3, emoji: '🫧', job: 'shotgun' },
@@ -9081,13 +9129,14 @@ UPG.push(...[
 const GUN_ONLY = new Set(['tank', 'reloadaim', 'preReload', 'preFire', 'jobShotgun', 'jobRifle', 'shotgun', 'rifle', 'grenade', 'tankxl', 'bubble', 'sponge']);
 const isBrushRun = () => !!(S && S.mainWpn === 'brush');
 const JPRE = () => ({ shotgun: 'sg', rifle: 'rf', twin: 'tw', arrow: 'ar' })[S && S.job] || '';
-function cardPool() {   // Lv.5 전직 전엔 서포트 5종만 등장 · 색연필 드릴 잠금 · 보조무기(spray/cotton) Lv.5부터 해금
+function cardPool() {   // 색연필 드릴 잠금 · 보조무기 Lv.2부터 등장 · 🍀 초심자의 행운(Lv.5 이하 1회)
   const own = SUB_IDS.filter(i => S.up[i] > 0).length;
   const hasEvo2 = (S.evo || '').length >= 2;
   return UPG.filter(u => {
     if (u.id === 'pencil' && !isBrushRun()) return false; // 색연필 기가 드릴: 두 번째 주무기 대왕 붓 선택 시에만 해금
     if (isBrushRun() ? GUN_ONLY.has(u.id) || /^(sg|rf)/.test(u.id) && u.job : u.br) return false;   // 무기별 카드 풀 분리
-    if (SUB_IDS.includes(u.id) && (S.lvl < 5 || !S.job)) return false; // 보조무기는 Lv.5 전직 후부터 등장
+    /* [수정] 보조무기(spray/cotton/pencil)는 Lv.2 첫 레벨업부터 등장 (Lv.5 전직 대기 제한 해제) */
+    if (u.id === 'beginnerLuck') return S.lvl <= 5 && !S.job && !(S.up.beginnerLuck | 0);   /* 🍀 단 1회 한정 */
     if (u.pre && S.job) return false;   // 기초 재장전/연사 훈련은 전직 전 1회 한정
     if (u.id === 'earlyMag' && S.lvl >= 9) return false;   // 견습 모자는 Lv.9 미만에서만
     const isPart = /^(sg|rf|tw|ar)[ABCD]$/.test(u.id);
@@ -9162,6 +9211,49 @@ function evoCard(key) {
   const pre = JPRE();
   return { id: 'evo', evoKey: key, max: 1, emoji: '✨', get name() { return JT().evoCard + ' ' + JT()[pre][key]; },
     d() { const T_ = JT(), pr = comboPairs(key); if (key.length === 3 && pre === 'ar' && T_.pd.ar[key]) return T_.pd.ar[key]; return key.length === 2 ? T_.pd[pre][key] : key.length === 4 ? ((pre === 'tw' || pre === 'ar') ? T_.evoAllBr : T_.evoAll) : pr.join('·') + ' ' + T_.evoMore; } };
+}
+/* ---------- 🍀 초심자의 행운: 코믹 슬롯 룰렛 ---------- */
+function openBeginnerLuckSlot() {
+  const cands = cardPool().filter(u => !u.pre && !u.jobPick && !u.evoKey && u.id !== 'beginnerLuck' && (S.up[u.id] | 0) + 2 <= u.max);
+  if (!cands.length) { S.up.beginnerLuck = 1; if (S.pend > 0) openLevelUp(); else state = 'play'; return; }
+  shuffle(cands);
+  const nmOf = u => { const n = String(u.name || u.id); return /^\p{Extended_Pictographic}/u.test(n) ? n : ((u.emoji || upgEmoji(u) || ({ pencil: '✏️', spray: '💨', cotton: '☁️' })[u.id] || '🎁') + ' ' + n); };
+  const p = panel('🍀 초심자의 행운! (+2Lv)', true, 'bg-bunny');
+  const win = el('div', ''); win.style.cssText = 'position:relative;width:290px;height:174px;margin:6px auto;border:4px solid #181226;border-radius:16px;background:#fffbe8;box-shadow:4px 4px 0 #181226;overflow:hidden;cursor:pointer;touch-action:manipulation;';
+  const rows = [0, 1, 2].map(i => { const r = el('div', ''); r.style.cssText = `position:absolute;left:0;right:0;top:${i * 58}px;height:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:${i === 1 ? 19 : 14}px;color:#181226;opacity:${i === 1 ? 1 : .45};white-space:nowrap;padding:0 6px;box-sizing:border-box;`; win.appendChild(r); return r; });
+  const mid = el('div', ''); mid.style.cssText = 'position:absolute;left:0;right:0;top:58px;height:58px;border-top:3px solid #ff5ca8;border-bottom:3px solid #ff5ca8;background:rgba(255,92,168,.12);pointer-events:none;'; win.appendChild(mid);
+  const msg = el('div', '', 'TOUCH! 슬롯을 멈춰요 🎰'); msg.style.cssText = 'text-align:center;font-weight:900;font-size:13px;color:#181226;min-height:36px;margin:2px 0;';
+  const btn = el('button', '', '🛑 STOP!'); btn.style.cssText = 'display:block;margin:6px auto 2px;padding:10px 30px;border-radius:14px;border:3px solid #181226;background:#ff5ca8;color:#fff;font-family:inherit;font-weight:900;font-size:18px;box-shadow:3px 3px 0 #181226;cursor:pointer;';
+  p.append(win, msg, btn);
+  let idx = Math.floor(Math.random() * cands.length), phase = 0, tm = 0, stopReq = false, done = false, spinMs = 0;
+  const at = k => cands[((idx + k) % cands.length + cands.length) % cands.length];
+  const draw = () => { rows[0].textContent = nmOf(at(-1)); rows[1].textContent = nmOf(at(0)); rows[2].textContent = nmOf(at(1)); };
+  const DEC = [90, 130, 190, 270, 380];
+  const tick = () => {
+    if (!p.isConnected || done) return;
+    idx = (idx + 1) % cands.length; draw(); sfx('click');
+    if (!stopReq) { spinMs += 55; if (spinMs > 7000) req(); tm = setTimeout(tick, 55); return; }
+    if (phase < DEC.length) { tm = setTimeout(tick, DEC[phase++]); return; }
+    finish();
+  };
+  const req = () => { if (stopReq || done) return; stopReq = true; btn.disabled = true; btn.style.opacity = '.5'; msg.textContent = '두근두근... 🥁'; };
+  const finish = () => {
+    done = true; const u = at(0);
+    S.up[u.id] = (S.up[u.id] | 0) + 2;
+    if (u.id === 'heart') { const prev = S.hpMax; S.hpMax = Math.min(7 + atlHpBonus(), 3 + S.up.heart + (S.cafe === 'tea' ? 1 : 0) + atlHpBonus()); S.hp = Math.min(S.hpMax, S.hp + 2); if (S.up.heart - 2 === 0) S.bandCd = 25; }
+    sfx('lvl'); vib(40); burst(S.px, S.py, 14, false);
+    const nm = nmOf(u), lv = S.up[u.id];
+    rows[1].style.color = '#d6246e'; win.style.background = '#fff3a8';
+    msg.innerHTML = `🎉 대박! <b>${nm}</b><br>Lv.${lv - 2} → Lv.${lv} 로 껑충!`;
+    btn.disabled = false; btn.style.opacity = '1'; btn.textContent = '✨ 받기 완료!'; btn.style.background = '#35c27a';
+    btn.onclick = () => {
+      sfx('pick'); closePop(); showPlaceBanner(`🍀 ${nm} +2Lv!`);
+      if (S.pend > 0) openLevelUp(); else state = 'play';
+    };
+    win.onclick = null;
+  };
+  win.onclick = req; btn.onclick = req;
+  draw(); openPop(p); tm = setTimeout(tick, 55);
 }
 function applyEvo(key) {   // 플레이어가 직접 선택해야 진화
   S.evo = key; S.pend--; closePop();
