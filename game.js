@@ -3003,7 +3003,7 @@ const stat = () => {
   const a = atlStat(), base = Math.max(.06, (.52 - .07 * S.up.gun) / (TUNE.fireMul || 1)) * (S.rapidT > 0 ? .5 : 1);
   const fi = Math.max(.012, base / (1 + .04 * a.pump) / (1 + .12 * atlP('fire')) / (1 + .04 * (S.up.infFire | 0)) * (a.sg ? 1.15 : 1) / (a.rf ? 3.2 * (1 + .85 * (S.up.rfRate | 0)) : 1) / (S.musicT > 0 ? 1.85 + .15 * S.up.music : 1) / (1 + .15 * (S.up.preFire | 0)) / (1 + .1 * (S.up.permFire | 0)) / (S.sugarT > 0 ? 1.3 + .1 * ((S.up.macaron | 0) - 1) : 1));
   return {
-    dmg: (1 + .25 * S.up.gun) * (1 + .12 * (S.up.palette | 0)) * (1 + .15 * atlP('atk')) * (1 + .05 * (S.up.infDmg | 0)) * (TUNE.dmgMul || 1) * (S.cafe === 'cake' ? 1.25 : 1), fi, a,
+    dmg: (1 + .25 * S.up.gun) * (1 + .12 * (S.up.palette | 0)) * (1 + .15 * atlP('atk')) * (1 + .05 * (S.up.infDmg | 0)) * (1 + .10 * (S.up.preFire | 0)) * (TUNE.dmgMul || 1) * (S.cafe === 'cake' ? 1.25 : 1), fi, a,
     shots: 1 + Math.floor(S.up.gun / 3),
     spd: TUNE.maxSpd * (OPT.easyMode ? 2 : 1) * (1 + .1 * S.up.boots) * (1 + .04 * atlP('move')) * (S.boost > 0 ? 1.6 : 1) * (S.rapidT > 0 ? 1.25 : 1) * (S.cafe === 'carrot' ? 1.2 : 1) * (S.sugarT > 0 ? 1.2 + .05 * ((S.up.macaron | 0) - 1) : 1),
     mag: (78 + 36 * S.up.magnet) * (S.cafe === 'carrot' ? 1.4 : 1) * ((S.up.earlyMag | 0) > 0 && S.lvl < 10 ? 4 : 1)
@@ -3149,7 +3149,7 @@ function sim(dt) {
         (b.hs || (b.hs = new Map())).set(e, s.t + .4);
         b.pl = (b.pl == null ? 1 : b.pl) - 1;
         if (b.pl > 0) { prismSeg(b); continue; }   // 관통: 계속 직진
-        if (b.bn > 0) { if (b.sg) b.dmg *= 0.8; bulletBounce(b, e); b.bn--; b.pl = 1; b.l += .35; onBounce(b, e, st); }   // 통통/도탄 반사
+        if (b.bn > 0) { if (b.sg) b.dmg *= (b.evf && b.evf.acc) ? 1.12 : 0.8; bulletBounce(b, e); b.bn--; b.pl = 1; b.l += .35; onBounce(b, e, st); }   // 통통/도탄 반사
         else b.l = 0;
         break;
       }
@@ -3324,7 +3324,7 @@ function director(dt) {
     s.burstT -= dt;
     if (s.burstT <= 0 && !s.boss) {
       s.burstT = Math.max(12, 26 - sub * 3);
-      const cnt = [0, 0, 0, 18, 30, 46][Math.min(5, sub)];
+      const cnt = [0, 0, 0, 14, 22, 32][Math.min(5, sub)];
       const z = S.camZ || 1, d = Math.max(560, Math.hypot(W / 2, H / 2) / z + tv('spawnDist'));
       for (let i = 0; i < cnt; i++) { const a = i / cnt * TAU; spawn(CUR_STAGE.swarm, s.px + Math.cos(a) * d, s.py + Math.sin(a) * d); }
     }
@@ -3342,7 +3342,7 @@ function director(dt) {
 
   const t = s.t;
   s.spawnT = Math.max(0.02, (1.1 - t * .004) / Math.max(0.3, TUNE.spawnMul || 1) / spF) * (s.boss ? 1.4 : 1);
-  const maxAlive = new Array(0, 12, 35, 85, 160, 260)[Math.min(5, sub)];
+  const maxAlive = new Array(0, 12, 32, 65, 95, 130)[Math.min(5, sub)];
   if (aliveCount >= Math.round(maxAlive * Math.max(1, TUNE.spawnMul || 1))) return;
 
   const pool = CUR_STAGE.poolFn(t, sub);
@@ -4513,7 +4513,8 @@ const shake = e.phaseInv > 0 ? Math.sin(T * 95) * 3.5 : e.st === 'tele' ? Math.s
   { const pRatio = clamp(e.paint / 100, 0, 1);
     const olCol = pRatio <= 0 ? '#1e142e' : pRatio < 0.5 ? '#3b2838' : '#6e4f3a';
     const ol_ = sil(img, olCol), od_ = 1.1, g_ = ctx.globalAlpha;
-    for (const [ox_, oy_] of [[-od_, 0], [od_, 0], [0, -od_], [0, od_], [-.8, -.8], [.8, -.8], [-.8, .8], [.8, .8]]) ctx.drawImage(ol_, -dw / 2 + ox_, -dh / 2 + oy_, dw, dh); ctx.globalAlpha = g_; }
+    const dirs = (S.en.length > 40 || PERF.lod > 0) ? [[-od_, 0], [od_, 0], [0, -od_], [0, od_]] : [[-od_, 0], [od_, 0], [0, -od_], [0, od_], [-.8, -.8], [.8, -.8], [-.8, .8], [.8, .8]];
+    for (const [ox_, oy_] of dirs) ctx.drawImage(ol_, -dw / 2 + ox_, -dh / 2 + oy_, dw, dh); ctx.globalAlpha = g_; }
   ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
   const isSB = !!e.pure;   // 전용 그림자 스프라이트 보스: 정화될수록 컬러 모습이 비치고, 가짜 붉은 눈 점 제거
   if (isSB) {
@@ -9051,7 +9052,7 @@ const SUB_IDS = ['pencil', 'spray', 'cotton'], SUB_CAP = 3;   // 직접 공격·
 const UP_TXT = {   // id: { ko:[이름, 설명, (레벨업 설명)], jp:[…], en:[…] }
   beginnerLuck: { ko: ['🍀 초심자의 행운', '[Lv.5 이하 1회 한정] 슬롯을 돌려 무작위 스킬 1종이 즉시 +2레벨 상승해요!'], jp: ['🍀 初心者のラッキー', '[Lv.5以下1回限定] スロットを回してランダムなスキル1つが即+2レベル！'], en: ["🍀 Beginner's Luck", '[Lv.5 or below, once] Spin the slot: a random skill instantly gains +2 levels!'] },
   preReload: { ko: ['🔁 기초 재장전 훈련','재장전 속도 +20% · [Lv.5 전직 전 1회 한정]'], jp: ['🔁 基礎リロード訓練','リロード速度+20%・[Lv.5転職前に1回限定]'], en: ['🔁 Basic Reload Training','Reload speed +20% · [once, before the Lv.5 job change]'] },
-  preFire: { ko: ['⚡ 기초 연사 & 탄속 훈련','연사 속도 +15% · 탄속 +20% · [Lv.5 전직 전 1회 한정]'], jp: ['⚡ 基礎連射＆弾速訓練','連射速度+15%・弾速+20%・[Lv.5転職前に1回限定]'], en: ['⚡ Basic Rapid-Fire Training','Fire rate +15% · bullet speed +20% · [once, before the Lv.5 job change]'] },
+  preFire: { ko: ['⚡ 기초 연사 & 탄속 훈련','연사 +15% · 탄속 +20% · 데미지 +10% · [전직 전 1회]'], jp: ['⚡ 基礎連射＆弾速訓練','連射+15%・弾速+20%・攻撃+10%・[転職前1回]'], en: ['⚡ Basic Rapid-Fire Training','Fire rate +15% · bullet speed +20% · dmg +10% · [once]'] },
   expUp: { ko: ['🌟 반짝별 주머니','경험치 별 획득량 +5%/Lv (최대 Lv.5)'], jp: ['🌟 きらきら星のポーチ','経験値の星の獲得量+5%/Lv（最大Lv.5）'], en: ['🌟 Twinkle Star Pouch','Star EXP gain +5%/Lv (max Lv.5)'] },
   earlyMag: { ko: ['🌠 반짝별 견습 모자','Lv.10 전까지 별 흡수 범위 +300%(4배)! Lv.10이 되면 마법이 풀려요'], jp: ['🌠 きらきら星の見習い帽子','Lv.10になるまで星の吸収範囲+300%（4倍）！Lv.10で魔法が解ける'], en: ['🌠 Apprentice Star Hat','Star pickup range +300% (x4) until Lv.10 — the spell ends at Lv.10'] },
   flashlight: { ko: ['🔦 토끼 손전등','조준 방향 40° 빛줄기가 어둠을 밝히고 빛 안 몬스터가 채색 +15%/22%/29%/36% (사거리 185+20px/Lv)','빛줄기 사거리·채색 증가'], jp: ['🔦 うさぎ懐中電灯','照準方向40°の光が闇を照らし、光の中の敵への塗り+15%/22%/29%/36%（射程185+20px/Lv）','光の射程・塗り量UP'], en: ['🔦 Bunny Flashlight','A 40° beam toward your aim clears the dark; foes inside take +15/22/29/36% paint (range 185+20px/Lv)','Longer beam, more bonus damage'] },
@@ -9123,7 +9124,7 @@ const UP_DETAIL = {
   twC:        l => `[C] 🍃 숲바람: 바람에 불규칙하게 휘날리는 다채로운 크기의 나뭇잎 검기 ${l + 2}발 · 관통 ${l + 2}마리`,
   twD:        l => `[D] 🍇 포도빛: 왼붓 적중 시 네온 포도빛 스캔 링으로 이속 ${[50, 65, 80][Math.min(l, 2)]}% 둔화${l >= 1 ? ' · 주변 적에게 전염' : ' · Lv.2부터 주변 전염'}`,
   arRate:     l => `붓화살 발사 속도 +${25 * l}% → +${25 * (l + 1)}%`,
-  arSpeed:    l => `화살 비행 속도 +${20 * l}% → +${20 * (l + 1)}%`,
+  arSpeed:    l => `화살 비행 속도 +${20 * l}%→+${20 * (l + 1)}% · 탄속 비례 채색 데미지 +${8 * l}%→+${8 * (l + 1)}%`,
   arRange:    l => `사거리 +${15 * l}% → +${15 * (l + 1)}% (관측거리 = 사거리×1.3)`,
   arCrit:     l => `물감 팡!(치명타) 확률 +${7 * l}% → +${7 * (l + 1)}%`,
   arA:        l => `[A] 🌸 꽃잎 다발 붓살: 부채꼴 붓화살 +${l + 1}발 (총 ${l + 2}발) · 넓은 부채꼴로 여러 적에게 분산`,
@@ -9156,7 +9157,7 @@ const UP_DETAIL = {
   sgC:        l => `[특수파츠 C] 방아쇠 1회당 ${l + 2}연속 점사! 점사마다 직전과 다른 적을 우선 조준하는 분산 사격`,
   sgD:        l => `[특수파츠 D] 적을 1.4초 비눗방울 감옥에 가둬 공중 부양! 터지면 반경 ${[40, 55, 70][l]}px 광역 채색 + ${[30, 45, 60][l]}% 둔화`,
   rfRate:     l => `라이플 기본 연사 속도 +${85 * l}% → +${85 * (l + 1)}% 대폭 상승`,
-  rfSpeed:    l => `라이플 물방울 탄환 비행 속도 +${22 * l}% → +${22 * (l + 1)}% 상승`,
+  rfSpeed:    l => `라이플 탄환 속도 +${22 * l}%→+${22 * (l + 1)}% 상승 · 탄속 비례 채색 데미지 +${8 * l}%→+${8 * (l + 1)}%`,
   rfTurn:     l => `타겟 처치 후 다음 적 조준 선회 속도 +${32 * l}% → +${32 * (l + 1)}% + 새 타겟 첫 발 확정 물감 팡!`,
   rfRange:    l => `라이플 사거리 +${15 * l}% → +${15 * (l + 1)}% 연장 + 멀리 있는 적일수록 채색 위력 추가 증폭`,
   rfA:        l => `[특수파츠 A] 물방울이 적을 뚫고 일직선상의 적 최대 ${l + 2}마리까지 연속 관통 채색`,
@@ -10021,7 +10022,7 @@ const brArSet = () => brFull() ? 'final' : (S.up.arD | 0) > 0 ? 'thunder' : (S.u
 function brArrow(x, y, ang, o = {}) {
   const U = S.up, R = brArR(), lvC = U.arC | 0, lvD = U.arD | 0, pierce = lvC > 0 ? lvC + 1 + (brEv('A', 'C') ? 2 : 0) : 1;
   const spM = (1 + .2 * (U.arSpeed | 0)) * (1 + .12 * lvC) * (1 + .45 * lvD) * (lvD > 0 && brEv('A', 'D') ? 1.35 : 1) * (lvD > 0 && brEv('B', 'D') ? 1.3 : 1);
-  S.br.ar.push(Object.assign({ x, y, ang, sp: 250 * spM, trav: 0, R, hops: lvD > 0 ? 0 : 26, straight: lvD > 0, pierce, hits: new Set(), tg: null, turn: 0, age: 0, dm: 1, stain: false, dmg: brDmg() * 1.7 * (1 + .25 * lvD), col: rint(0, 4), sky: 0, set: brArSet(), cell: 0, pt: 0, lx: x, ly: y }, o));
+  S.br.ar.push(Object.assign({ x, y, ang, sp: 250 * spM, trav: 0, R, hops: lvD > 0 ? 0 : 26, straight: lvD > 0, pierce, hits: new Set(), tg: null, turn: 0, age: 0, dm: 1, stain: false, dmg: brDmg() * 1.7 * (1 + .08 * (U.arSpeed | 0)) * (1 + .35 * lvD), col: rint(0, 4), sky: 0, set: brArSet(), cell: 0, pt: 0, lx: x, ly: y }, o));
 }
 function brArVolley(tg, st) {
   const s = S, U = s.up, b = s.br, A_ = (U.arA | 0), n = 1 + (A_ > 0 ? A_ + (brEv('A', 'B') ? 2 : 0) + (brEv('A', 'D') ? 1 : 0) : 0);
@@ -10741,7 +10742,7 @@ function atlFire(dt, st) {
     const baseSpread = a.sg ? Math.min(0.54, 0.18 + 0.045 * n) / (1 + 0.12 * sgR) : 0;
     const sp = a.sg ? (n > 1 ? baseSpread / (n - 1) : 0) : a.rf ? 0 : .17;
       const life = a.sg ? .30 * (1 + .35 * sgR) : a.rf ? .90 * (1 + .15 * rfR) : 1.1;
-    let dm = st.dmg * (a.sg ? 1.15 : a.rf ? 1.1 : 1); dm *= 1 + .45 * A_;
+    let dm = st.dmg * (a.sg ? 1.15 : a.rf ? 1.1 * (1 + .08 * (U.rfSpeed | 0)) : 1); dm *= 1 + .45 * A_;
     const gold = pD > 0 && stationary; if (gold) dm *= [1.4, 1.75, 2.1][pD - 1];
     const isFirstCrit = a.rf && (U.rfTurn | 0) > 0 && s.firstShot;
     if (isFirstCrit) s.firstShot = false;
