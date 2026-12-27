@@ -2750,7 +2750,7 @@ const stat = () => {
   return {
     dmg: (1 + .25 * S.up.gun) * (1 + .12 * (S.up.palette | 0)) * (1 + .15 * atlP('atk')) * (1 + .05 * (S.up.infDmg | 0)) * (TUNE.dmgMul || 1) * (S.cafe === 'cake' ? 1.25 : 1), fi, a,
     shots: 1 + Math.floor(S.up.gun / 3),
-    spd: TUNE.maxSpd * (1 + .1 * S.up.boots) * (1 + .04 * atlP('move')) * (S.boost > 0 ? 1.6 : 1) * (S.rapidT > 0 ? 1.25 : 1) * (S.cafe === 'carrot' ? 1.2 : 1) * (S.sugarT > 0 ? 1.2 + .05 * ((S.up.macaron | 0) - 1) : 1),
+    spd: TUNE.maxSpd * (OPT.easyMode ? 2 : 1) * (1 + .1 * S.up.boots) * (1 + .04 * atlP('move')) * (S.boost > 0 ? 1.6 : 1) * (S.rapidT > 0 ? 1.25 : 1) * (S.cafe === 'carrot' ? 1.2 : 1) * (S.sugarT > 0 ? 1.2 + .05 * ((S.up.macaron | 0) - 1) : 1),
     mag: (78 + 36 * S.up.magnet) * (S.cafe === 'carrot' ? 1.4 : 1) * ((S.up.earlyMag | 0) > 0 && S.lvl < 10 ? 4 : 1)
   };
 };
