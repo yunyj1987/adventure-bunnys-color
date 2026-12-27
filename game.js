@@ -402,7 +402,7 @@ function buildStages() {
     }
     const baseOrder = Object.keys(pr.animals || {});
     if (ch === 1) baseOrder.unshift(...Object.keys(ANIMAL_FILES));
-    const order = [...baseOrder, ...pr.add];
+    const order = [...new Set([...baseOrder, ...pr.add])];   // 중복(sheep) 제거
     const isMainBoss = sub === 5;
     const mbId = isMainBoss ? pr.boss : ('mb_' + n);
     const boss = { kind: mbId, size: isMainBoss ? 148 : 124, r: 46, need: 80 + n * 12, speed: 26 + ch * 2 };
@@ -425,7 +425,7 @@ function buildStages() {
           order.slice(2, 9),                          // X-2 스테이지: 중초반 7종
           order.slice(5, 12),                         // X-3 스테이지: 중반 7종
           order.slice(8, 15),                         // X-4 스테이지: 중후반 7종
-          order                                       // X-5 스테이지: 전체 16종 총출동
+          order.slice(6).concat(order.slice(0, 6))    // X-5 스테이지: 전체 16종 총출동 (시작 순서를 돌려 X-1 과 다른 조합으로 출발)
         ];
         const curList = stPools[sub - 1] || order;
         const waveCnt = Math.min(curList.length, 2 + s * 2);
@@ -935,9 +935,9 @@ function kc(name, w, onclick, extra) {
   return e;
 }
 function show(id) { document.querySelectorAll('#ui > .screen').forEach(s => s.classList.toggle('on', s.id === id)); }
-function openPop(...els) { const p = $('#pop'); if (!p.classList.contains('on')) sfx('popup'); p.innerHTML = ''; p.appendChild(el('div', 'dim')); els.forEach(e => p.appendChild(e)); p.classList.add('on'); }
+function openPop(...els) { resetInputs(); const p = $('#pop'); if (!p.classList.contains('on')) sfx('popup'); p.innerHTML = ''; p.appendChild(el('div', 'dim')); els.forEach(e => p.appendChild(e)); p.classList.add('on'); }
 
-function closePop() { bgmPreviewEnd(); const p = $('#pop'); p.classList.remove('on'); p.innerHTML = ''; }
+function closePop() { resetInputs(); bgmPreviewEnd(); const p = $('#pop'); p.classList.remove('on'); p.innerHTML = ''; }
 function injectComicPopCSS() {
   if (document.getElementById('abc-comic-pop-css')) return;
   const st = document.createElement('style'); st.id = 'abc-comic-pop-css';
@@ -1059,6 +1059,13 @@ addEventListener('keyup', e => {
   if (k === 'arrowleft' || k === 'a') keys.left = 0; if (k === 'arrowright' || k === 'd') keys.right = 0;
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') pauseGame(); });
+function resetInputs() {   /* [추가] 팝업/일시정지/레벨업/포커스 이탈 후 키·조이스틱 고착(자동 이동) 방지 */
+  try { keys.up = keys.down = keys.left = keys.right = keys.shift = 0; } catch (e) { }
+  try { joy.on = false; joy.id = null; joy.x = joy.y = joy.ox = joy.oy = 0; } catch (e) { }
+  try { NIP.on = false; NIP.x = 0; NIP.y = 0; NIP.m = 0; } catch (e) { }
+}
+window.addEventListener('blur', () => resetInputs());
+document.addEventListener('visibilitychange', () => resetInputs());
 function getMove() {
   if (NIP.on) { const l = Math.hypot(NIP.x, NIP.y); if (l > .001 && NIP.m > .12) return { x: NIP.x / l, y: NIP.y / l, m: NIP.m }; return { x: 0, y: 0, m: 0 }; }
   if (joy.on) { const dx = joy.x - joy.ox, dy = joy.y - joy.oy, l = Math.hypot(dx, dy); if (l > 5) return { x: dx / l, y: dy / l, m: Math.min(1, l / 40) }; return { x: 0, y: 0, m: 0 }; }
@@ -2194,7 +2201,7 @@ function buildHud() {
   }
   fb.style.display = 'block';
 }
-function pauseGame() { if (state !== 'play') return; state = 'paused'; joy.on = false; pausePopup(); }
+function pauseGame() { if (state !== 'play') return; resetInputs(); state = 'paused'; joy.on = false; pausePopup(); }
 function resumeGame() { closePop(); state = 'play'; }
 function toggleBtn(name, key) {
   const b = kc(name, 46, () => { Snd[key] = !Snd[key]; b.classList.toggle('off', !Snd[key]); }); b.classList.toggle('off', !Snd[key]); return b;
@@ -2444,7 +2451,7 @@ function winGame() {
 
 /* ---- 레벨업 (세로 6칸 2열 구조) + 좌하단 얼굴 클릭 무기·조합 상태창 ---- */
 function openLevelUp() {
-  state = 'levelup'; joy.on = false; sfx('lvl'); setMood('wink', 1.2);
+  resetInputs(); state = 'levelup'; joy.on = false; sfx('lvl'); setMood('wink', 1.2);
   const forced = !S.job && S.lvl >= 5 && preJobSum() >= 4;   /* Lv.5 + 전직 전 기본·서포트 합계 Lv 4 이상 */
   let ch;
   if (forced) ch = UPG.filter(u => u.jobPick && !!u.br === isBrushRun());
@@ -3238,13 +3245,8 @@ const DCH = {
 function director(dt) {
   const s = S; if (s.bossWarn > 0) return;
   const sub = s.subStage || 1;
-  // 구역별 총 스폰 한도: 1-1(35마리) → 1-2(85) → 1-3(220) → 1-4(550) → 1-5(무제한 대폭발!)
-  const SUB_CAPS = new Array(0, 35, 85, 220, 550, 9999);
-  const subCap = Math.round(SUB_CAPS[Math.min(5, sub)] * Math.pow(stageF(), 0.35));
-  if ((s.subSpawned || 0) >= subCap) {
-    if (!s.bossSpawned && !s.en.some(e => !e.dead && !e.bonus)) s.t = Math.max(s.t, 999);
-    return;
-  }
+  /* [수정] 구역 스폰 총량 한도(subCap) 대기 조건 제거 → 보스가 살아 있는 동안에만 일반 스폰을 억제 (1-2 무한 대기 버그 해결) */
+  if (s.boss && !s.boss.dead) return;
 
   // 전방 기습 매복 소환: 1-1은 생략, 1-2부터 구역이 깊어질수록 전방 매복 물량 급증!
   if (sub >= 2) {
@@ -3304,7 +3306,8 @@ function director(dt) {
 function bossLogic(dt) {
   const s = S, sub = s.subStage || 1;
   if (s.bpush && s.bpush.t > 0) { const q = s.bpush, k = Math.min(dt, q.t); q.t -= dt; s.px = clamp(s.px + q.vx * k, -MAP_HALF, MAP_HALF); s.py = clamp(s.py + q.vy * k, -MAP_HALF, MAP_HALF); }   /* 페이즈 전환 밀쳐내기 */
-  const subBossTime = QS.has('boss') ? BOSS_T : (45 + sub * 10); // 1-1: 55초 ~ 1-5: 95초마다 보스 출현
+  const SUB_BOSS_T = [0, 40, 45, 50, 55, 60];   /* 고정 시간표: 1/5구역 40초 → 2/5 45초 → 3/5 50초 → 4/5 55초 → 5/5(최종보스) 60초 */
+  const subBossTime = QS.has('boss') ? BOSS_T : SUB_BOSS_T[Math.min(5, Math.max(1, sub))];
   if (!s.bossSpawned && s.t >= subBossTime) { s.bossSpawned = true; s.bossWarn = 2; showWarn(true); sfx('warn'); vib([80, 40, 80, 40, 120]); setMood('shock', 1.8); }   // [복구] 보스 경고 진동
   if (s.bossWarn > 0) {
     s.bossWarn -= dt;
@@ -3319,7 +3322,10 @@ function bossLogic(dt) {
         if (s.boss) s.boss.introPending = true;   /* 낙하 착지 순간에 bossIntro() 실행 */
       } else
       s.boss = kind ? spawn(kind, s.px, s.py - 340, { boss: true, size: 150 + sub * 8, r: 46, need: bossNeed, speed: 28 + sub * 2, exp: 0, bPat: 0 }) : null;
-      if (!s.boss) { winGame(); return; }
+      if (!s.boss) {   /* 보스 스폰 실패(에셋 없음): 5/5구역만 클리어 처리, 1~4구역은 다음 구역으로 안전하게 진행 */
+        if (sub < 5) { s.subStage++; s.t = 0; s.bossSpawned = false; s.bossWarn = 0; s.stageBannerT = 3.0; growDecals(s.subStage); } else winGame();
+        return;
+      }
       bossDropInit(s.boss);
       s.bossShow = true; s.bossPaint = 0;
     }
@@ -4189,12 +4195,13 @@ function drawTiles(cx, cy) {
 }
 /* 바닥 데칼: 일반 오브젝트는 맵 전체에 일정 밀도, 검은 그림자 발자국(footprint)은 소스테이지(S.subStage 1~5)가 오를수록 비중↑ */
 const DECAL_SIZE = { clover: 22, dirt: 30, footprint: 20, 'paint dirt': 38, 'paint foot': 24, paint: 40, rock: 28 };
-const FOOT_FRAC = [0, .15, .30, .50, .75, .92];   // X-1 15% · X-2 30% · X-3 50% · X-4 75% · X-5 거의 바닥 전체
+const FOOT_FRAC = [0, .07, .17, .30, .48, .68];   // [조정] 1/5구역부터 과다 출현하지 않도록 완만하게: 7% → 17% → 30% → 48% → 68%
 const isFoot = n => n.startsWith('footprint') || n.includes('_foot_sheet');
 function mkDecal(n, extra) {
   const g = n.replace(/\d+$/, ''), x = rnd(-MAP_HALF, MAP_HALF), y = rnd(-MAP_HALF, MAP_HALF);
   const foot = isFoot(n) || g === 'paint foot';
-  const sz = foot ? rnd(13, 25) : (DECAL_SIZE[g] || 22) * rnd(0.55, 1.95);
+  const big = Math.random() < .16, sm = Math.random() < .25;   // 크기 다양화: 큼 16% · 작음 25% · 보통
+  const sz = foot ? (big ? rnd(26, 40) : sm ? rnd(9, 15) : rnd(14, 26)) : (DECAL_SIZE[g] || 22) * (big ? rnd(1.9, 2.6) : sm ? rnd(.45, .8) : rnd(.8, 1.7));
   return Object.assign({ n, x, y, s: sz, rot: foot ? rnd(0, TAU) : rnd(-.35, .35), fl: Math.random() < .5, a: foot ? .82 : 1 }, extra);
 }
 function footTarget(sub, nOther) { const f = FOOT_FRAC[clamp(sub || 1, 1, 5)]; return Math.round(nOther * f / (1 - f)); }
