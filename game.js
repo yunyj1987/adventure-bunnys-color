@@ -453,7 +453,40 @@ async function loadAll(setP) {
   jobs.push(T(loadImg(BASE + 'for_UI/bg_forge_comic.png')).then(i => { if (i) A.ui.bg_forge_comic = i; }));
   jobs.push(T(loadSprite('for_UI/banner_forge_comic.png', 'global')).then(c => { if (c) A.ui.banner_forge_comic = islTrim(c); }));
   jobs.push(T(loadSprite('for_UI/forge_alchemy_frame.png', 'global')).then(c => { if (c) A.ui.forge_alchemy_frame = islTrim(c); }));
-  jobs.push(T(loadSprite('upgrade_icon/comic_forge_12.png', 'global')).then(c => {
+   jobs.push(T(loadSprite('for_UI/forge_pills_3.png', 'global')).then(c => {
+    if (!c) return;
+    const cw = Math.floor(c.width / 3), ch = c.height, pills = [];
+    for (let q = 0; q < 3; q++) {
+      const cell = cnv(cw, ch);
+      cell.getContext('2d').drawImage(c, q * cw, 0, cw, ch, 0, 0, cw, ch);
+      pills.push(islTrim(cell));
+    }
+    A.ui.forge_pills = pills;
+  }));
+  jobs.push(T(loadSprite('for_UI/forge_btns_2.png', 'global')).then(c => {
+    if (!c) return;
+    const cw = Math.floor(c.width / 2), ch = c.height, btns = [];
+    for (let q = 0; q < 2; q++) {
+      const cell = cnv(cw, ch);
+      cell.getContext('2d').drawImage(c, q * cw, 0, cw, ch, 0, 0, cw, ch);
+      btns.push(islTrim(cell));
+    }
+    A.ui.forge_btns = btns;
+  }));
+  A.ui.forge_cards = new Array(12).fill(null);
+  for (let idx = 1; idx <= 6; idx++) {
+    jobs.push(T(loadSprite('for_UI/forge_cards_' + idx + '.png', 'global')).then(c => {
+      if (!c) return;
+      const cw = Math.floor(c.width / 2), ch = c.height, off = (idx - 1) * 2;
+      for (let q = 0; q < 2; q++) {
+        const cell = cnv(cw, ch);
+        cell.getContext('2d').drawImage(c, q * cw, 0, cw, ch, 0, 0, cw, ch);
+        A.ui.forge_cards[off + q] = islTrim(cell);
+      }
+    }));
+  }
+
+ jobs.push(T(loadSprite('upgrade_icon/comic_forge_12.png', 'global')).then(c => {
     if (!c) return;
     const rows = 3, cols = 4, cw = c.width / cols, ch = c.height / rows, arr = [];
     for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
@@ -727,6 +760,16 @@ function bgmUpdate() {
   document.addEventListener('selectstart', e => { if (!ok(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (!ok(e.target)) e.preventDefault(); });
   window.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, opt);
+  /* [수정] 스마트폰 스크롤 불가 문제: index.html 의 `*{touch-action:none}` 이 스크롤 컨테이너와 그 자손까지 모두 터치 패닝을 막고 있었음
+     → overflow:auto/scroll 인 요소를 자동 감지해 data-scr 를 붙이고, 그 요소와 자손만 pan-x pan-y 허용 (게임 캔버스·조이스틱 영역은 그대로 none) */
+  try {
+    const stl = document.createElement('style'); stl.textContent = '[data-scr],[data-scr] *{touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'; document.head.appendChild(stl);
+    const mark = r => { if (!r || r.nodeType !== 1) return; const all = [r].concat(Array.from(r.querySelectorAll('*'))); for (const n of all) { if (n.dataset && n.dataset.scr) continue; const cs = getComputedStyle(n); if (/(auto|scroll)/.test(cs.overflowY) || /(auto|scroll)/.test(cs.overflowX)) n.setAttribute('data-scr', '1'); } };
+    let pend = new Set(), raf = 0; const flush = () => { raf = 0; const L = Array.from(pend); pend.clear(); for (const n of L) if (n.isConnected) mark(n); };
+    const q = n => { if (n && n.nodeType === 1) { pend.add(n); if (!raf) raf = setTimeout(flush, 40); } };
+    new MutationObserver(ms => { for (const m of ms) { if (m.type === 'childList') m.addedNodes.forEach(q); else q(m.target); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    mark(document.body);
+  } catch (e) { }
   /* 오디오: 첫 pointerdown/touchstart/touchend/click/keydown 에서 WebAudio + Howler 컨텍스트를 즉시 resume (iOS 는 touchend 가 확실한 제스처) */
   let done = false;
   const unlock = () => {
@@ -1564,6 +1607,7 @@ function drawLobbyChat() {
 
 function goLobby() {
   state = 'lobby'; T = 0; closePop(); show('s-lobby'); applyColorStage();
+  if (!ISL.mapCache && !ISL._pf) { ISL._pf = 1; setTimeout(() => { islLoadMap().then(m => { if (!ISL.mapCache) ISL.mapCache = m; }).catch(() => { }); }, 1500); }   /* 마을 맵 미리 읽기 */
   const hot = $('#hot'); hot.innerHTML = '';
   const cols = ['#ffb3d9', '#b3e0ff', '#c4f5d0', '#fff0a8', '#d9c2ff', '#ffd2b3'], seq = [];
   for (const h of HOT) {
@@ -6530,9 +6574,12 @@ function goIsland(fromStart) {
       if (fromStart || ISL.px == null) { ISL.px = st.x; ISL.py = st.y; ISL.doorCd = 0; } else { ISL.px = hm.x; ISL.py = hm.y; ISL.doorCd = 1.2; }
       ISL.dir = 's'; ISL.cam.x = clamp(ISL.px - W / 2, 0, ISL_SIZE - W); ISL.cam.y = clamp(ISL.py - H / 2 - 30, 0, ISL_SIZE - H);
     };
-    islLoadMap().then(map => {
-      const txt = JSON.stringify(map);
-      if (!ISL.built || txt !== ISL.mapText) { ISL.mapText = txt; islApplyMap(map); }
+    (ISL.mapCache ? Promise.resolve(ISL.mapCache) : islLoadMap().then(m => (ISL.mapCache = m))).then(map => {   /* [최적화] 맵 JSON 은 세션당 1회만 읽고, 재입장 시 재요청·JSON.stringify 비교를 생략 */
+      if (!ISL.built || map !== ISL.mapObj) {
+        const txt = JSON.stringify(map);
+        if (!ISL.built || txt !== ISL.mapText) { ISL.mapText = txt; islApplyMap(map); }
+        ISL.mapObj = map;
+      }
       place();
       return (map.__tmj ? islTmjImage() : islMapImages(map));
     }).then(() => {
@@ -6542,7 +6589,13 @@ function goIsland(fromStart) {
     });
   }, 190);
 }
-function islEnterHome() { ISL.doorCd = 9; joy.on = false; sfx('pure'); vib(30); goLobby(); }
+function islFadeSwap(fn) {   /* [최적화] 마을↔집 이동: 짧은 페이드로 화면 전환 중 끊김을 가림 */
+  let f = document.getElementById('isl-fade');
+  if (!f) { f = el('div', ''); f.id = 'isl-fade'; f.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle,#fff5fa,#ffd6e8);z-index:85;opacity:0;pointer-events:auto;transition:opacity .12s ease-out;display:none'; stage.appendChild(f); }
+  f.style.display = 'block'; void f.offsetWidth; f.style.opacity = '1';
+  setTimeout(() => { fn(); requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = 'opacity .18s ease-in'; f.style.opacity = '0'; setTimeout(() => { f.style.display = 'none'; f.style.transition = 'opacity .12s ease-out'; }, 200); })); }, 130);
+}
+function islEnterHome() { ISL.doorCd = 9; joy.on = false; sfx('pure'); vib(30); islFadeSwap(goLobby); }
 function islLobbyBtn() {   // 실내 로비 좌측 상단 리본 명패 [마을로 나가기]
   islUI(); const sc = document.getElementById('s-lobby'); if (!sc) return;
   let b = document.getElementById('lobby-to-island'); if (b) b.remove();
@@ -8031,6 +8084,20 @@ function islDrawObj(o) {
     } else { ctx.fillStyle = o.apple ? '#4c9a50' : o.carrot ? '#d98a3a' : o.k === 'lamp' ? '#fdd870' : '#8bbf6a'; ctx.fillRect(o.x - 6, o.y - o.h * .8, 12, o.h * .8); }
   }
 }
+/* [추가] 마을 주인공 8방향 중심축·발 기준 정렬: 방향별 전 프레임의 불투명 픽셀 무게중심(X)과 평균 발끝(Y)을 구해 항상 (px,py)에 맞춤 */
+function islAlign(anim, d) {
+  const al = anim._al || (anim._al = []); if (al[d]) return al[d];
+  const fr = anim.dirs[d] || []; let sx = 0, n = 0, by = 0, bn = 0;
+  for (const c of fr) {
+    try {
+      const w = c.width, h = c.height, g = (c.getContext ? c : (() => { const t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').drawImage(c, 0, 0); return t; })()).getContext('2d').getImageData(0, 0, w, h).data;
+      let mx = 0, mc = 0, low = -1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (g[(y * w + x) * 4 + 3] > 40) { mx += x; mc++; if (y > low) low = y; }
+      if (mc) { sx += mx / mc / w; n++; by += (low + 1) / h; bn++; }
+    } catch (e) { }
+  }
+  return (al[d] = { cx: n ? sx / n : .5, by: bn ? by / bn : 1 });
+}
 function islPlayerSet() { const k = ['tokking', 'carrot', 'sailor'][islSave().islandOutfit || 0], c = ISL.A.ch[k]; return (c && c.s) ? c : ISL.A.ch.tokking; }
 function islDrawActors(list) {
   const I = ISL.A;
@@ -8044,7 +8111,8 @@ list.push({ y: ISL.py, d() {
     const dirIdx = di >= 0 ? di : 2;
     const c = baseAnim.get(dirIdx, ISL.moving ? ISL.walkT : T);
     const h = 58, w = Math.round(c.width * (h / c.height));
-    const dx = Math.round(-w / 2), dy = Math.round(-h), dw = w, dh = h;
+    const al = islAlign(baseAnim, dirIdx);   /* 방향별 무게중심/발끝을 캐릭터 위치(px,py)에 정렬 (좌우반전 방향도 동일 기준) */
+    const dx = Math.round(-al.cx * w), dy = Math.round(-al.by * h), dw = w, dh = h;
     ctx.save();
 
     ctx.translate(Math.round(ISL.px), Math.round(ISL.py));
@@ -11023,7 +11091,13 @@ function forgePopup(initMsg) {
     const allLit = FORGE_LIT[0] && FORGE_LIT[1] && FORGE_LIT[2];
 
     gemKeys.forEach((gk, idx) => {
-      gemPills[idx].innerHTML = `<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${gemCols[idx]};border:1.2px solid #181226"></i>${gemNames[idx]} <b>${s.islandPaint[gk] | 0}병</b>`;
+      const pillCv = A.ui.forge_pills && A.ui.forge_pills[idx];
+      if (pillCv) {
+        gemPills[idx].style.cssText = `flex:1;height:30px;background:url(${U(pillCv)}) center/100% 100% no-repeat;border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;padding-left:14px;font-size:10px;font-weight:bold;color:#181226;`;
+        gemPills[idx].innerHTML = `${gemNames[idx]} <b>${s.islandPaint[gk] | 0}병</b>`;
+      } else {
+        gemPills[idx].innerHTML = `<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${gemCols[idx]};border:1.2px solid #181226"></i>${gemNames[idx]} <b>${s.islandPaint[gk] | 0}병</b>`;
+      }
     });
 
     board.classList.toggle('lit', allLit);
@@ -11053,16 +11127,28 @@ function forgePopup(initMsg) {
 
     const renderBottom = () => {
       treeTitle.innerHTML = `<span>${tr.name}</span><span style="padding:1px 8px;border-radius:999px;background:${allLit ? '#fff3bf' : '#f1f5f9'};border:1.5px solid #181226;font-size:9.5px;color:${allLit ? '#d97706' : '#64748b'}">${allLit ? '★ 연성 준비 완료' : '소켓 3곳 터치 주입'}</span>`;
+    
+
       optCards.forEach(({ side, el: c }) => {
         const br = tr[side], unlocked = !!ABC_SAVE.forgeUnlocked[br.id], picked = FORGE_PICK === side;
         const bIc = A.forgeIc && A.forgeIc[br.ic];
-        c.style.background = unlocked ? 'linear-gradient(180deg,#f0fdf4 0%,#dcfce7 100%)' : picked ? 'linear-gradient(180deg,#fff5f9 0%,#ffe4f0 100%)' : '#ffffff';
-        c.style.boxShadow = picked ? '0 0 0 2.5px #ff5ca8, 0 3px 0 #181226' : '0 3px 0 #181226';
-        c.innerHTML = `<div style="display:flex;align-items:center;gap:5px">`
-          + (bIc ? `<img src="${U(bIc)}" style="width:24px;height:24px;object-fit:contain;flex-shrink:0">` : '')
-          + `<b style="font-size:10.5px;color:#181226;line-height:1.15;word-break:keep-all">${br.name}</b></div>`
-          + `<div style="font-size:9px;color:#475569;line-height:1.22;word-break:keep-all">${br.desc}</div>`
-          + `<div style="display:flex;justify-content:flex-end"><span style="font-size:9px;font-weight:bold;padding:1px 8px;border-radius:999px;background:${unlocked ? '#16a34a' : picked ? '#ec4899' : '#94a3b8'};color:#fff">${unlocked ? '✔ 해금됨' : picked ? '선택됨' : '선택'}</span></div>`;
+        const cardCv = A.ui.forge_cards && A.ui.forge_cards[br.ic];
+        c.style.height = '98px';
+        if (cardCv) {
+          c.style.background = `url(${U(cardCv)}) center/100% 100% no-repeat`;
+          c.style.border = 'none';
+          c.style.padding = '11px 19px 10px';
+          c.style.boxShadow = 'none';
+          c.style.filter = picked ? 'drop-shadow(0 0 7px #ff5ca8) brightness(1.03)' : 'none';
+        } else {
+          c.style.background = unlocked ? 'linear-gradient(180deg,#f0fdf4 0%,#dcfce7 100%)' : picked ? 'linear-gradient(180deg,#fff5f9 0%,#ffe4f0 100%)' : '#ffffff';
+          c.style.boxShadow = picked ? '0 0 0 2.5px #ff5ca8, 0 3px 0 #181226' : '0 3px 0 #181226';
+        }
+        c.innerHTML = `<div style="display:flex;align-items:center;gap:3px">`
+          + (bIc ? `<img src="${U(bIc)}" style="width:18px;height:18px;object-fit:contain;flex-shrink:0">` : '')
+          + `<b style="font-size:9.3px;color:#181226;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${br.name}</b></div>`
+          + `<div style="font-size:7.8px;color:#3d2817;line-height:1.18;word-break:keep-all">${br.desc}</div>`
+          + `<div style="display:flex;justify-content:flex-end"><span style="font-size:7.8px;font-weight:bold;padding:1px 7px;border-radius:999px;background:${unlocked ? '#16a34a' : picked ? '#ec4899' : '#64748b'};color:#fff">${unlocked ? '✔ 해금됨' : picked ? '선택됨' : '선택'}</span></div>`;
         c.onclick = () => {
           if (FORGE_PICK === side) return;
           sfx('click');
@@ -11072,9 +11158,22 @@ function forgePopup(initMsg) {
       });
 
       const curBr = tr[FORGE_PICK], curDone = !!ABC_SAVE.forgeUnlocked[curBr.id];
+      const btnCv = A.ui.forge_btns && A.ui.forge_btns[curDone ? 1 : 0];
       actBtn.textContent = curDone ? `✔ ${curBr.name} 연성 완료!` : allLit ? `✨ ${curBr.name} 연성 시작!` : `🔒 3대 보석 소켓을 먼저 주입하세요`;
-      actBtn.style.background = curDone ? 'linear-gradient(180deg,#4ade80 0%,#16a34a 100%)' : allLit ? 'linear-gradient(180deg,#ff85b3 0%,#e04885 100%)' : '#e2e8f0';
-      actBtn.style.color = (curDone || allLit) ? '#ffffff' : '#64748b';
+      if (btnCv) {
+        actBtn.style.background = `url(${U(btnCv)}) center/100% 100% no-repeat`;
+        actBtn.style.border = 'none';
+        actBtn.style.boxShadow = 'none';
+        actBtn.style.height = '44px';
+        actBtn.style.paddingTop = curDone ? '14px' : '9px';
+        actBtn.style.color = '#ffffff';
+        actBtn.style.textShadow = '-1.2px -1.2px 0 #181226, 1.2px -1.2px 0 #181226, -1.2px 1.2px 0 #181226, 1.2px 1.2px 0 #181226';
+        actBtn.style.filter = (!curDone && !allLit) ? 'grayscale(.7) opacity(.75)' : 'none';
+      } else {
+        actBtn.style.background = curDone ? 'linear-gradient(180deg,#4ade80 0%,#16a34a 100%)' : allLit ? 'linear-gradient(180deg,#ff85b3 0%,#e04885 100%)' : '#e2e8f0';
+        actBtn.style.color = (curDone || allLit) ? '#ffffff' : '#64748b';
+      }
+
       actBtn.onclick = () => {
         if (curDone) { sfx('click'); showMsg('이미 연성이 완료된 마법이에요!'); return; }
         if (!allLit) { sfx('hit'); showMsg('먼저 위 파랑·남색·보라 보석 소켓을 주입해 주세요!'); return; }
