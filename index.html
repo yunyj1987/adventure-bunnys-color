@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0a14">
 <title>Adventure Bunny's Color</title>
 <style>
 @font-face {
@@ -166,6 +170,11 @@ body.debug .hot::after{content:attr(data-n);position:absolute;left:2px;top:2px;f
 body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 @supports (height:100dvh){html,body{height:100dvh}}
 body{-webkit-touch-callout:none;overscroll-behavior:none}
+/* ===== [추가] 모바일 실기기: 당겨서 새로고침·바운스·텍스트 선택·더블탭/핀치 확대·롱프레스 메뉴 차단 (카톡/사파리/크롬) ===== */
+html,body{overscroll-behavior:none;overscroll-behavior-y:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{position:fixed;left:0;top:0;width:100%;touch-action:none}
+canvas,img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
 
 /* ===== [추가] 스테이지 선택 줄 (무기 선택 팝업) ===== */
 .stg-wrap{margin:2px 0 6px}
@@ -365,14 +374,6 @@ body{-webkit-touch-callout:none;overscroll-behavior:none}
 .codex-cell img { width: 46px; height: 46px; object-fit: contain; opacity: 1 !important; filter: none; }
 .codex-cell.dim img { filter: brightness(0.08) !important; opacity: 0.85 !important; }
 .codex-cell span { font-size: 10px; color: #3d1e12; font-weight: bold; }
-/* NippleJS 조이스틱 존이 버튼 클릭을 가로채지 않도록 UI 버튼 아래층으로 정렬 */
-#joy-zone {
-  z-index: 4 !important;
-  pointer-events: auto !important;
-}
-#ui > .screen, #ui .kc, #ui .hot, #ui .isl-btn, #pop, #hud-hit {
-  z-index: 12;
-}
 
 </style>
 </head>
@@ -397,12 +398,21 @@ body{-webkit-touch-callout:none;overscroll-behavior:none}
   </div>
 </div>
 <script src="manifest.js"></script>
-<!-- 오픈소스 라이브러리 (CDN 로드 실패 시 game.js 가 기존 코드로 자동 폴백) -->
-<script src="https://cdn.jsdelivr.net/npm/easystarjs@0.4.4/bin/easystar-0.4.4.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nipplejs@0.10.2/dist/nipplejs.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
-<script type="module">import * as DC from 'https://cdn.jsdelivr.net/npm/detect-collisions@9.4.1/+esm'; window.DetectCollisions = DC;</script>
 <script src="game.js"></script>
+<script type="module">
+  const base = ['https:', '', 'esm.sh', 'pixelfx'].join('/');
+  Promise.all([
+    import(base),
+    import(base + '/fx/explosions/implosion')
+  ]).then(([m, imp]) => {
+    window.PixelFX = {
+      createFrame: m.createFrame,
+      createFx: m.createFx,
+      composite: m.composite,
+      implosion: imp
+    };
+  }).catch(() => {});
+</script>
+
 </body>
 </html>
