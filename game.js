@@ -2335,6 +2335,7 @@ function ringPos(dmin = 600, dmax = 700) {
 function paintE(e, hits) {
   if (e.dead) return;
   if (e.dropZ > 0 || e.phaseInv > 0) return;   /* [보스] 낙하 중 / 페이즈 전환 무적 */
+  if (e.jellyT > 0 && S && S.up && (S.up.twD | 0) > 0) hits *= 1 + .10 * (S.up.twD | 0);   /* 🍇 포도빛 둔화 상태 적에게 채색 +10%/Lv */
   if (S && S.up && S.up.sun > 0 && Math.hypot(e.x - S.px, e.y - S.py) < 75 + 16 * S.up.sun + e.r) hits *= 1 + 0.06 * (1 + S.up.sun);   // 해바라기 햇살 오라 안: 채색량 +12/18/24/30%
   if (e.inCone && S.up && (S.up.flashlight | 0) > 0) hits *= 1 + [.15, .22, .29, .36][Math.min(3, S.up.flashlight - 1)];   // 🔦 손전등 빛줄기 안
   if (e.brStainT > 0) hits *= (e.brStainMul || 1.2);   // 붓활 번짐: 받는 피해 증가
@@ -3059,11 +3060,13 @@ const r = el('div', 'row'); r.append(kc('retry', 110, startBattle), kc('home', 1
  * ================================================================ */
 const stat = () => {
   const a = atlStat(), sgLv = (S.sugarT > 0 ? (S.sugarStage | 0) : 0), base = Math.max(.06, (.52 - .07 * S.up.gun) / (TUNE.fireMul || 1)) * (S.rapidT > 0 ? .5 : 1);
-  const fi = Math.max(.012, base / (1 + .04 * a.pump) / (1 + .12 * atlP('fire')) / (1 + .04 * (S.up.infFire | 0)) * (a.sg ? 1.15 : 1) / (a.rf ? 3.2 * (1 + .85 * (S.up.rfRate | 0)) : 1) / (S.musicT > 0 ? 1.25 + .1 * S.up.music : 1) / (1 + .15 * (S.up.preFire | 0)) / (1 + .1 * (S.up.permFire | 0)) / (1 + .14 * sgLv));
+  const fi = Math.max(.012, base / (1 + .04 * a.pump) / (1 + .12 * atlP('fire')) / (1 + .04 * (S.up.infFire | 0)) * (a.sg ? 1.15 : 1) / (a.rf ? 3.2 * (1 + .85 * (S.up.rfRate | 0)) : 1) / (S.musicT > 0 ? 1.25 + .1 * S.up.music : 1) / (1 + .15 * (S.up.preFire | 0)) / (1 + .1 * (S.up.permFire | 0)) / (1 + .14 * sgLv)
+    / (a.sg ? (1 + .08 * (S.up.sgReload | 0) + .06 * (S.up.sgB | 0)) : 1) / (a.rf ? (1 + .10 * (S.up.rfTurn | 0) + .10 * (S.up.rfB | 0)) : 1)
+    / (S.job === 'twin' ? (1 + .06 * (S.up.twA | 0) + .06 * (S.up.twD | 0)) : 1) / (S.job === 'arrow' ? (1 + .06 * (S.up.arCrit | 0) + .08 * (S.up.arA | 0) + .10 * (S.up.arD | 0)) : 1));   /* 보조 시너지: 연사 */
   return {
-    dmg: (1 + .25 * S.up.gun) * (1 + .12 * (S.up.palette | 0)) * (1 + .15 * atlP('atk')) * (1 + .05 * (S.up.infDmg | 0)) * (1 + .10 * (S.up.preFire | 0)) * (1 + .06 * sgLv) * (TUNE.dmgMul || 1) * (S.cafe === 'cake' ? 1.25 : 1) * (S.fever > 0 ? 2 : 1), fi: fi * (S.fever > 0 ? .5 : 1), a,
+    dmg:  1.1 *(1 + .25 * S.up.gun) * (1 + .12 * (S.up.palette | 0)) * (1 + .15 * atlP('atk')) * (1 + .05 * (S.up.infDmg | 0)) * (1 + .10 * (S.up.preFire | 0)) * (1 + .06 * sgLv) * (a.sg ? (1 + .07 * (S.up.sgKnock | 0) + .08 * (S.up.sgD | 0)) : 1) * (a.rf ? (1 + .08 * (S.up.rfA | 0)) : 1) * (S.job === 'twin' ? (1 + .07 * (S.up.twRate | 0) + .08 * (S.up.twSize | 0) + .08 * (S.up.twC | 0)) : 1) * (S.job === 'arrow' ? (1 + .08 * (S.up.arCrit | 0) + .08 * (S.up.arB | 0)) : 1) * (TUNE.dmgMul || 1) * (S.cafe === 'cake' ? 1.25 : 1) * (S.fever > 0 ? 2 : 1), fi: fi * (S.fever > 0 ? .5 : 1), a,
     shots: 1 + Math.floor(S.up.gun / 3),
-    spd: TUNE.maxSpd * (OPT.easyMode ? 2 : 1) * (1 + .1 * S.up.boots) * (1 + .04 * (S.up.cape | 0)) * (1 + .04 * atlP('move')) * (S.boost > 0 ? 1.6 : 1) * (S.rapidT > 0 ? 1.25 : 1) * (S.cafe === 'carrot' ? 1.2 : 1) * (1 + .08 * sgLv) * (S.fever > 0 ? 2 : 1),
+    spd: TUNE.maxSpd * (OPT.easyMode ? 2 : 1) * (1 + .1 * S.up.boots) * (1 + .04 * (S.up.cape | 0)) * (1 + .04 * atlP('move')) * (S.boost > 0 ? 1.6 : 1) * (S.rapidT > 0 ? 1.25 : 1) * (S.cafe === 'carrot' ? 1.2 : 1) * (1 + .08 * sgLv) * (S.job === 'twin' ? (1 + .03 * (S.up.twRate | 0)) : 1) * (S.fever > 0 ? 2 : 1),
     mag: (78 + 36 * S.up.magnet) * (S.cafe === 'carrot' ? 1.4 : 1) * ((S.up.earlyMag | 0) > 0 && S.lvl < 15 ? 4 : 1)
   };
 };
@@ -3246,7 +3249,7 @@ for (let i = 0; i < s.en.length; i++) {
       const lim = e.r + (b.hr || 5);
       if (Math.abs(e.x - b.x) > lim || Math.abs(e.y - b.y) > lim) continue;
       if ((e.x - b.x) ** 2 + (e.y - b.y) ** 2 < lim * lim) {
-     const isCrit = !!b.forceCrit || (Math.random() * 100 < ((TUNE.critRate || 0) + 3 * atlP('luck') + (S.cafe === 'cake' ? 10 : 0) + (s.moving ? 5 * (s.up.boots | 0) : 0)));
+     const isCrit = !!b.forceCrit || (Math.random() * 100 < ((TUNE.critRate || 0) + 3 * atlP('luck') + (S.cafe === 'cake' ? 10 : 0) + (s.moving ? 5 * (s.up.boots | 0) : 0) + (b.rf ? 4 * (s.up.rfRange | 0) : 0)));
      const distMul = (b.rf && b.rfRngLv > 0) ? (1 + Math.min(0.5, (Math.hypot(e.x - b.ox, e.y - b.oy) / 360) * 0.14 * b.rfRngLv)) : 1;
      const hitDmg = b.dmg * distMul * (isCrit ? (TUNE.critMul || 2.0) : 1);
      paintE(e, hitDmg); sfx('hit'); hitFx(e, b.x, b.y, b.rf ? 'rf' : b.sg ? 'sg' : 'gun', Math.atan2(b.vy, b.vx));
@@ -4801,7 +4804,9 @@ function drawPlayer(cx, cy) {
   if (FLIPD.includes(DIRN[s.face])) ctx.scale(-1, 1);
 
   // 1) 1.0px 슬림 검정 외곽선 + 바깥쪽 1.3px 은은한 반투명 페더링 테두리
-  drawBaked(bakedSprite(c, '#18141e', 1.0, dw / c.width, true), c, dx, dy, dw, dh);   /* 슬림 외곽선+페더링+본체를 한 장으로 */
+const bSpr = c.width > 0 ? bakedSprite(c, '#18141e', 1.0, dw / c.width, true) : null;
+if (bSpr && bSpr.width > 0) drawBaked(bSpr, c, dx, dy, dw, dh); else ctx.drawImage(c, dx, dy, dw, dh);
+   /* 슬림 외곽선+페더링+본체를 한 장으로 */
   ctx.restore();
 
   if (A.wpn.gun && s.target && !(s.moving && A.walkGun) && !isBrushRun()) {
@@ -9399,45 +9404,45 @@ const UP_TXT = {   // id: { ko:[이름, 설명, (레벨업 설명)], jp:[…], e
   music: { ko: ['오르골 멜로디 종', '10초마다 음표 파동! 3초간 연사 속도·재장전 속도가 급상승해요', '버프 지속시간·효과 증가'], jp: ['オルゴールのメロディベル', '10秒ごとに音符の波動！3秒間 連射・リロード速度が急上昇', '効果時間・効果UP'], en: ['Music Box Melody Bell', 'Every 10s a note wave: fire & reload speed surge for 3s', 'Longer, stronger buff'] },
   jobShotgun: { ko: ['🫧 산탄 버블', '사거리 -30% · 전방 부채꼴 3발 방사로 시작 · 근접 화력과 밀쳐내기 특화'], jp: ['🫧 ショットバブル', '射程-30%・前方扇状に3発から・近距離火力とノックバック特化'], en: ['🫧 Shotgun Bubble', 'Range -30% · starts with a 3-bubble fan · close-range power & knockback'] },
   jobRifle: { ko: ['🎯 라이플 버블', '사거리 +35% · 탄퍼짐 없는 빠른 직선 정밀 사격 특화'], jp: ['🎯 ライフルバブル', '射程+35%・拡散なしの高速・直線精密射撃'], en: ['🎯 Rifle Bubble', 'Range +35% · no spread · fast, precise straight shots'] },
-  sgKnock: { ko: ['빵빵 넉백', '산탄에 맞은 몬스터가 더 멀리, 더 오래 밀려나요'], jp: ['ドンドンノックバック', '散弾に当たった敵がより遠く・長く吹き飛ぶ'], en: ['Boom Knockback', 'Hit enemies are pushed back farther and stay stunned longer'] },
-  sgCount: { ko: ['산탄 탄환 수 증가', '부채꼴 산탄 줄기 +2발 (3→5→7→9발)'], jp: ['散弾の数UP', '扇状の弾が+2発（3→5→7→9発）'], en: ['More Pellets', 'Fan gains +2 bubbles (3→5→7→9)'] },
-  sgReload: { ko: ['빠른 재장전', '6발 탄창을 다 쓴 뒤 재장전 시간이 짧아져요'], jp: ['高速リロード', 'マガジンを撃ち切った後のリロードが短くなる'], en: ['Quick Reload', 'Shorter reload after the magazine is empty'] },
-  sgRange: { ko: ['산탄 사거리 연장', '산탄 방울이 더 멀리 날아가요'], jp: ['散弾の射程UP', '散弾がより遠くまで飛ぶ'], en: ['Longer Shot Range', 'Bubbles fly farther'] },
-  sgA: { ko: ['왕방울', '방울 지름 +30%/Lv · 일정 주기(3.6/2.9/2.2초)마다 조준 지점에 무지개 왕방울 유탄을 포물선으로 투척! 착지 시 광역 채색 폭발(반경 54+8px/Lv) + 3초 무지개 물감 장판'], jp: ['おおシャボン', 'シャボン径+30%/Lv・一定間隔(3.6/2.9/2.2秒)で照準地点へ虹の巨大シャボン榴弾を放物線で投擲！着地で範囲塗り爆発(半径54+8px/Lv)＋3秒の虹の絵の具床'], en: ['Giant Bubble', 'Bubble size +30%/Lv · every 3.6/2.9/2.2s lobs a giant rainbow bubble grenade to your aim point in an arc: area paint blast (radius 54+8px/Lv) + 3s rainbow paint puddle'] },
-  sgB: { ko: ['통통방울', '땅에서 통통 튀고(30→15→7.5px) 적을 맞히면 다른 적에게 유도 바운스! (Lv당 바운스 +1회, 최대 3회) · 적 바운스마다 데미지 ×0.8'], jp: ['ぽよんシャボン', '地面でぽよんと跳ね(30→15→7.5px)、敵に当たると別の敵へ誘導バウンス！（Lvごとに+1回、最大3回）・敵バウンスごとにダメージ×0.8'], en: ['Bouncy Bubble', 'Hops on the ground (30→15→7.5px) and homing-bounces to other enemies on hit (+1 bounce/Lv, max 3) · damage x0.8 per enemy bounce'] },
-  sgC: { ko: ['연사 산탄', '방아쇠 1회당 연속 점사 2→3→4연발 · 점사마다 직전과 다른 몬스터를 우선 조준(분산 조준)'], jp: ['連射ショット', '1回の引き金で2→3→4連射・連射ごとに直前と別の敵を優先して狙う（分散照準）'], en: ['Burst Fire', 'One trigger = 2 → 3 → 4 volleys · each volley prefers a different target than the last (spread aim)'] },
-  sgD: { ko: ['비눗방울 감옥', '맞힌 일반 몬스터를 100% 비눗방울에 가둬 1.4초 띄워요. 이미 갇힌 몬스터는 관통해서 뒤의 몬스터를 가둬요! 터지면 광역 채색 + 둔화 (보스는 추가 피해)'], jp: ['シャボン玉の牢屋', '当てた敵を必ずシャボンに閉じ込め1.4秒浮かせる。捕獲済みの敵は貫通して後ろの敵を捕まえる！割れると範囲塗り＋スロー（ボスは追加ダメージ）'], en: ['Bubble Prison', 'Always traps normal enemies for 1.4s; bullets pass through already-trapped enemies to cage those behind! Popping = area paint + slow (bosses take bonus damage)'] },
-  rfRate: { ko: ['연사 속도', '라이플 연사 속도 +85% 상승 (최대 4단계)'], jp: ['連射速度', 'ライフルの連射速度 +85% UP（最大3段階）'], en: ['Fire Rate', 'Rifle fire rate +85% per level (Max Lv.3)'] },
-  rfSpeed: { ko: ['탄속 증가', '라이플 방울의 비행 속도가 크게 올라요'], jp: ['弾速UP', 'ライフルの弾の飛行速度が大きく上がる'], en: ['Bullet Speed', 'Rifle bubbles fly much faster'] },
-  rfTurn: { ko: ['조준 선회 속도', '한 마리를 정화한 뒤 다음 타겟으로 총구를 더 빨리 돌려요'], jp: ['照準旋回速度', '次の標的へ銃口をすばやく向ける'], en: ['Aim Turn Speed', 'Swings to the next target faster'] },
-  rfRange: { ko: ['사거리 연장', '화면 끝 멀리 있는 적까지 먼저 조준·사격해요'], jp: ['射程UP', '画面の端の遠い敵まで先に狙い撃つ'], en: ['Longer Range', 'Engages far-away enemies first'] },
-  rfA: { ko: ['관통 (꼬치 관통방울)', '방울이 적을 맞고도 사라지지 않고 일직선상의 적을 꿰뚫어요 (레벨당 +1, 최대 4마리)'], jp: ['貫通（串刺しシャボン）', '当たっても消えず一直線の敵を貫く（Lvごとに+1、最大4体）'], en: ['Piercing', 'Bubbles skewer enemies in a line (+1 per Lv, up to 4)'] },
-  rfB: { ko: ['대용량 탄창', '최대 탄창 수 대폭 확장 (+10발 → +20발 → +30발, 최종 40발)'], jp: ['大容量マガジン', '最大弾数が大幅に増える（+10→+20→+30発、最大40発）'], en: ['Big Magazine', 'Max ammo +10 → +20 → +30 (40 total)'] },
-  rfC: { ko: ['튕김 (도탄 반사)', '화면 테두리나 목표에 맞으면 예리하게 꺾여 다른 적을 노려요 (레벨당 +1회, 최대 3회)'], jp: ['跳弾', '画面の端や標的に当たると鋭く跳ね返る（Lvごとに+1回、最大3回）'], en: ['Ricochet', 'Snaps off screen edges and targets toward new enemies (+1/Lv, max 3)'] },
-  rfD: { ko: ['고정 사격', '토낑이가 멈춰 서서 쏠 때 채색 데미지 폭발 증폭 (+40% → +75% → +110%)'], jp: ['固定射撃', '立ち止まって撃つと塗りダメージが爆発的に増幅（+40%→+75%→+110%）'], en: ['Steady Aim', 'Huge damage boost while standing still (+40% → +75% → +110%)'] }
+  sgKnock: { ko: ['빵빵 넉백', '산탄에 맞은 몬스터가 더 멀리, 더 오래 밀려나요 · 보조: 채색 +7%/Lv'], jp: ['ドンドンノックバック', '散弾に当たった敵がより遠く・長く吹き飛ぶ · 補助: 塗り +7%/Lv'], en: ['Boom Knockback', 'Hit enemies are pushed back farther and stay stunned longer · Synergy: Paint +7%/Lv'] },
+  sgCount: { ko: ['산탄 탄환 수 증가', '부채꼴 산탄 줄기 +2발 (3→5→7→9발) · 보조: 재장전 +8%/Lv'], jp: ['散弾の数UP', '扇状の弾が+2発（3→5→7→9発） · 補助: リロード +8%/Lv'], en: ['More Pellets', 'Fan gains +2 bubbles (3→5→7→9) · Synergy: Reload +8%/Lv'] },
+  sgReload: { ko: ['빠른 재장전', '6발 탄창을 다 쓴 뒤 재장전 시간이 짧아져요 · 보조: 연사 +8%/Lv'], jp: ['高速リロード', 'マガジンを撃ち切った後のリロードが短くなる · 補助: 連射 +8%/Lv'], en: ['Quick Reload', 'Shorter reload after the magazine is empty · Synergy: Fire rate +8%/Lv'] },
+  sgRange: { ko: ['산탄 사거리 연장', '산탄 방울이 더 멀리 날아가요 · 보조: 탄환 속도 +12%/Lv'], jp: ['散弾の射程UP', '散弾がより遠くまで飛ぶ · 補助: 弾速 +12%/Lv'], en: ['Longer Shot Range', 'Bubbles fly farther · Synergy: Bullet speed +12%/Lv'] },
+  sgA: { ko: ['왕방울', '방울 지름 +30%/Lv · 일정 주기(3.6/2.9/2.2초)마다 조준 지점에 무지개 왕방울 유탄을 포물선으로 투척! 착지 시 광역 채색 폭발(반경 54+8px/Lv) + 3초 무지개 물감 장판 · 보조: 유탄 쿨타임 - +8%/Lv, 폭발 넉백 +10%/Lv'], jp: ['おおシャボン', 'シャボン径+30%/Lv・一定間隔(3.6/2.9/2.2秒)で照準地点へ虹の巨大シャボン榴弾を放物線で投擲！着地で範囲塗り爆発(半径54+8px/Lv)＋3秒の虹の絵の具床 · 補助: 榴弾クールタイム - +8%/Lv, 爆発ノックバック +10%/Lv'], en: ['Giant Bubble', 'Bubble size +30%/Lv · every 3.6/2.9/2.2s lobs a giant rainbow bubble grenade to your aim point in an arc: area paint blast (radius 54+8px/Lv) + 3s rainbow paint puddle · Synergy: Grenade cooldown - +8%/Lv, Blast knockback +10%/Lv'] },
+  sgB: { ko: ['통통방울', '땅에서 통통 튀고(30→15→7.5px) 적을 맞히면 다른 적에게 유도 바운스! (Lv당 바운스 +1회, 최대 3회) · 적 바운스마다 데미지 ×0.8 · 보조: 연사 +6%/Lv'], jp: ['ぽよんシャボン', '地面でぽよんと跳ね(30→15→7.5px)、敵に当たると別の敵へ誘導バウンス！（Lvごとに+1回、最大3回）・敵バウンスごとにダメージ×0.8 · 補助: 連射 +6%/Lv'], en: ['Bouncy Bubble', 'Hops on the ground (30→15→7.5px) and homing-bounces to other enemies on hit (+1 bounce/Lv, max 3) · damage x0.8 per enemy bounce · Synergy: Fire rate +6%/Lv'] },
+  sgC: { ko: ['연사 산탄', '방아쇠 1회당 연속 점사 2→3→4연발 · 점사마다 직전과 다른 몬스터를 우선 조준(분산 조준) · 보조: 재장전 +10%/Lv, 탄환 속도 +8%/Lv'], jp: ['連射ショット', '1回の引き金で2→3→4連射・連射ごとに直前と別の敵を優先して狙う（分散照準） · 補助: リロード +10%/Lv, 弾速 +8%/Lv'], en: ['Burst Fire', 'One trigger = 2 → 3 → 4 volleys · each volley prefers a different target than the last (spread aim) · Synergy: Reload +10%/Lv, Bullet speed +8%/Lv'] },
+  sgD: { ko: ['비눗방울 감옥', '맞힌 일반 몬스터를 100% 비눗방울에 가둬 1.4초 띄워요. 이미 갇힌 몬스터는 관통해서 뒤의 몬스터를 가둬요! 터지면 광역 채색 + 둔화 (보스는 추가 피해) · 보조: 채색 +8%/Lv, 감옥 파열 반경 +10%/Lv'], jp: ['シャボン玉の牢屋', '当てた敵を必ずシャボンに閉じ込め1.4秒浮かせる。捕獲済みの敵は貫通して後ろの敵を捕まえる！割れると範囲塗り＋スロー（ボスは追加ダメージ） · 補助: 塗り +8%/Lv, 牢屋の破裂半径 +10%/Lv'], en: ['Bubble Prison', 'Always traps normal enemies for 1.4s; bullets pass through already-trapped enemies to cage those behind! Popping = area paint + slow (bosses take bonus damage) · Synergy: Paint +8%/Lv, Cage burst radius +10%/Lv'] },
+  rfRate: { ko: ['연사 속도', '라이플 연사 속도 +85% 상승 (최대 4단계) · 보조: 탄환 속도 +8%/Lv'], jp: ['連射速度', 'ライフルの連射速度 +85% UP（最大3段階） · 補助: 弾速 +8%/Lv'], en: ['Fire Rate', 'Rifle fire rate +85% per level (Max Lv.3) · Synergy: Bullet speed +8%/Lv'] },
+  rfSpeed: { ko: ['탄속 증가', '라이플 방울의 비행 속도가 크게 올라요 · 보조: 사거리·비행시간 +6%/Lv'], jp: ['弾速UP', 'ライフルの弾の飛行速度が大きく上がる · 補助: 射程・飛行時間 +6%/Lv'], en: ['Bullet Speed', 'Rifle bubbles fly much faster · Synergy: Range & flight time +6%/Lv'] },
+  rfTurn: { ko: ['조준 선회 속도', '한 마리를 정화한 뒤 다음 타겟으로 총구를 더 빨리 돌려요 · 보조: 연사 +10%/Lv'], jp: ['照準旋回速度', '次の標的へ銃口をすばやく向ける · 補助: 連射 +10%/Lv'], en: ['Aim Turn Speed', 'Swings to the next target faster · Synergy: Fire rate +10%/Lv'] },
+  rfRange: { ko: ['사거리 연장', '화면 끝 멀리 있는 적까지 먼저 조준·사격해요 · 보조: 치명타 확률 +4%p/Lv'], jp: ['射程UP', '画面の端の遠い敵まで先に狙い撃つ · 補助: クリティカル率 +4%p/Lv'], en: ['Longer Range', 'Engages far-away enemies first · Synergy: Crit chance +4%p/Lv'] },
+  rfA: { ko: ['관통 (꼬치 관통방울)', '방울이 적을 맞고도 사라지지 않고 일직선상의 적을 꿰뚫어요 (레벨당 +1, 최대 4마리) · 보조: 채색 +8%/Lv, 탄환 속도 +12%/Lv'], jp: ['貫通（串刺しシャボン）', '当たっても消えず一直線の敵を貫く（Lvごとに+1、最大4体） · 補助: 塗り +8%/Lv, 弾速 +12%/Lv'], en: ['Piercing', 'Bubbles skewer enemies in a line (+1 per Lv, up to 4) · Synergy: Paint +8%/Lv, Bullet speed +12%/Lv'] },
+  rfB: { ko: ['대용량 탄창', '최대 탄창 수 대폭 확장 (+10발 → +20발 → +30발, 최종 40발) · 보조: 연사 +10%/Lv'], jp: ['大容量マガジン', '最大弾数が大幅に増える（+10→+20→+30発、最大40発） · 補助: 連射 +10%/Lv'], en: ['Big Magazine', 'Max ammo +10 → +20 → +30 (40 total) · Synergy: Fire rate +10%/Lv'] },
+  rfC: { ko: ['튕김 (도탄 반사)', '화면 테두리나 목표에 맞으면 예리하게 꺾여 다른 적을 노려요 (레벨당 +1회, 최대 3회) · 보조: 탄환 속도 +10%/Lv, 도탄마다 데미지 +10%/Lv'], jp: ['跳弾', '画面の端や標的に当たると鋭く跳ね返る（Lvごとに+1回、最大3回） · 補助: 弾速 +10%/Lv, 跳弾ごとのダメージ +10%/Lv'], en: ['Ricochet', 'Snaps off screen edges and targets toward new enemies (+1/Lv, max 3) · Synergy: Bullet speed +10%/Lv, Damage per ricochet +10%/Lv'] },
+  rfD: { ko: ['고정 사격', '토낑이가 멈춰 서서 쏠 때 채색 데미지 폭발 증폭 (+40% → +75% → +110%) · 보조: 최대 탄창 +2/Lv, 고정 사격 연사 +15%/Lv'], jp: ['固定射撃', '立ち止まって撃つと塗りダメージが爆発的に増幅（+40%→+75%→+110%） · 補助: 最大弾数 +2/Lv, 固定射撃の連射 +15%/Lv'], en: ['Steady Aim', 'Huge damage boost while standing still (+40% → +75% → +110%) · Synergy: Max ammo +2/Lv, Steady-aim fire rate +15%/Lv'] }
 };
 Object.assign(UP_TXT, {   /* 🖌️ 대왕 붓 */
   preBrushDmg: { ko: ['💪 기초 팔힘 훈련', '붓 공격력 +15% · [Lv.5 전직 전 1회 한정] (전직 후에도 계승)'], jp: ['💪 基礎うで力トレーニング', '筆の攻撃力+15%・[転職前1回限定]（転職後も継承）'], en: ['💪 Basic Arm Training', 'Brush damage +15% · [once, before class change] (kept afterwards)'] },
   preBrushSpd: { ko: ['💫 기초 손목 스냅', '붓 공격 속도 +15% · [Lv.5 전직 전 1회 한정] (전직 후에도 계승)'], jp: ['💫 基礎スナップ', '筆の攻撃速度+15%・[転職前1回限定]（転職後も継承）'], en: ['💫 Basic Wrist Snap', 'Brush attack speed +15% · [once, before class change] (kept afterwards)'] },
   jobTwin: { ko: ['⚔️ 아크릴 쌍검붓', '양옆에 떠 있는 왼붓·오른붓이 번갈아 공중을 가르며 찌르는 근접 콤보형 · 가까울수록 강타'], jp: ['⚔️ アクリル双剣筆', '両脇に浮かぶ左右の筆が交互に空を切り裂いて突く近接コンボ型・近いほど強打'], en: ['⚔️ Acrylic Twin Brushes', 'Left & right brushes floating at your sides stab through the air in turn · melee combo · hits harder up close'] },
   jobArrow: { ko: ['🏹 프리즘 붓궁', '머리 위 무지개 장궁에서 포물선 붓화살 발사 · 착지 지점에 다색 수채화 물감 웅덩이 생성'], jp: ['🏹 プリズム筆弓', '頭上の虹の長弓から放物線の筆矢を発射・着地点に多色の水彩絵の具だまりを生成'], en: ['🏹 Prism Brush Bow', 'Fires arcing brush arrows from a rainbow longbow above your head · leaves multicolor watercolor puddles where they land'] },
-  twCombo: { ko: ['연속 4연타 붓질', '2회 왕복 찌르기 후 2배 빠른 속도로 4연속 찌르기! 4연타 피해 +20%/Lv'], jp: ['連続4連打の筆さばき', '2往復の突きの後、2倍速で4連続突き！4連打ダメージ+20%/Lv'], en: ['4-Hit Brush Combo', 'After 2 round-trip stabs, 4 stabs at double speed! Flurry damage +20%/Lv'] },
-  twSize: { ko: ['광폭 붓모', '붓 크기와 실제 찌르기 타격 폭 +18%/Lv'], jp: ['広幅の筆毛', '筆のサイズと実際の突きの判定幅 +18%/Lv'], en: ['Broad Bristles', 'Brush size & actual stab width +18%/Lv'] },
-  twRate: { ko: ['경쾌한 필속', '쌍검붓의 찌르기 공격 속도 +22%/Lv'], jp: ['軽快な筆速', '双剣筆の突き攻撃速度 +22%/Lv'], en: ['Nimble Strokes', 'Twin brush stab speed +22%/Lv'] },
+  twCombo: { ko: ['연속 4연타 붓질', '2회 왕복 찌르기 후 2배 빠른 속도로 4연속 찌르기! 4연타 피해 +20%/Lv · 보조: 공격 쿨타임 단축 +8%/Lv'], jp: ['連続4連打の筆さばき', '2往復の突きの後、2倍速で4連続突き！4連打ダメージ+20%/Lv · 補助: 攻撃クール短縮 +8%/Lv'], en: ['4-Hit Brush Combo', 'After 2 round-trip stabs, 4 stabs at double speed! Flurry damage +20%/Lv · Synergy: Attack cooldown cut +8%/Lv'] },
+  twSize: { ko: ['광폭 붓모', '붓 크기와 실제 찌르기 타격 폭 +18%/Lv · 보조: 채색 +8%/Lv, 넉백 +12%/Lv'], jp: ['広幅の筆毛', '筆のサイズと実際の突きの判定幅 +18%/Lv · 補助: 塗り +8%/Lv, ノックバック +12%/Lv'], en: ['Broad Bristles', 'Brush size & actual stab width +18%/Lv · Synergy: Paint +8%/Lv, Knockback +12%/Lv'] },
+  twRate: { ko: ['경쾌한 필속', '쌍검붓의 찌르기 공격 속도 +22%/Lv · 보조: 채색 +7%/Lv, 이동 속도 +3%/Lv, 붓 사거리 +8%/Lv'], jp: ['軽快な筆速', '双剣筆の突き攻撃速度 +22%/Lv · 補助: 塗り +7%/Lv, 移動速度 +3%/Lv, 筆の射程 +8%/Lv'], en: ['Nimble Strokes', 'Twin brush stab speed +22%/Lv · Synergy: Paint +7%/Lv, Move speed +3%/Lv, Brush reach +8%/Lv'] },
 
-  twRange: { ko: ['유려한 비행 거리', '붓이 날아가 찌르는 최대 사거리 +15%/Lv (가까울수록 최대 150% 강타 · 끝 50%)'], jp: ['流麗な飛行距離', '筆が飛んで突く最大射程 +15%/Lv（近いほど最大150%強打・端は50%）'], en: ['Graceful Flight Range', 'Max stab reach +15%/Lv (up to 150% when close · 50% at the edge)'] },
-  twA: { ko: ['🌸 로즈 수채화', '오른붓 적중 시 실제 타격 범위(반경 56+14px/Lv) 전체에 은은한 로즈 수채화 연무 폭발 (+35%/Lv)'], jp: ['🌸 ローズ水彩', '右の筆が当たると実際の打撃範囲（半径56+14px/Lv）全体にほのかなローズ水彩の霧が爆発（+35%/Lv）'], en: ['🌸 Rose Watercolor', 'Right-brush hits burst a soft rose watercolor mist across the whole hit area (radius 56+14px/Lv, +35%/Lv)'] },
-  twB: { ko: ['⚡ 레몬 스파크', '찌르기 적중 시 불규칙하게 가지 치는 리얼 레몬 전격 아크가 주변 적 2→3→4마리에게 연쇄 방전'], jp: ['⚡ レモンスパーク', '突きが当たると不規則に枝分かれするレモン色の電撃アークが周囲2→3→4体に連鎖放電'], en: ['⚡ Lemon Spark', 'Stab hits discharge irregularly forking lemon lightning arcs into 2→3→4 nearby enemies'] },
-  twC: { ko: ['🍃 숲바람', '휘두르는 방향으로 바람에 불규칙하게 휘날리는 다채로운 크기의 나뭇잎 검기 발사 (2→3→4발 · 관통 2→3→4마리)'], jp: ['🍃 森の風', '振る方向へ風に不規則に舞う大小さまざまな木の葉の剣気を発射（2→3→4発・貫通2→3→4体）'], en: ['🍃 Forest Wind', 'Fires leaf waves of varied sizes fluttering irregularly in the wind (2→3→4 leaves · pierce 2→3→4)'] },
-  twD: { ko: ['🍇 포도빛', '왼붓 적중 시 적에게 네온 포도빛 입체 스캔 링을 입혀 이속 50%→65%→80% 대폭 둔화 + Lv.2부터 주변 적에게도 전염'], jp: ['🍇 ぶどう色', '左の筆が当たると敵にネオンぶどう色の立体スキャンリングをまとわせ移動速度を50%→65%→80%大幅減速＋Lv.2から周囲の敵にも伝染'], en: ['🍇 Grape Glow', 'Left-brush hits wrap enemies in a neon grape 3D scan ring: slow 50%→65%→80%, spreads to nearby enemies from Lv.2'] },
-  arRate: { ko: ['발사 속도', '붓화살 발사 속도 +25%/Lv'], jp: ['発射速度', '筆矢の発射速度 +25%/Lv'], en: ['Fire Rate', 'Arrow fire rate +25%/Lv'] },
-  arSpeed: { ko: ['화살 속도', '붓화살 비행 속도 +20%/Lv'], jp: ['矢の速度', '矢の飛行速度 +20%/Lv'], en: ['Arrow Speed', 'Arrow speed +20%/Lv'] },
-  arRange: { ko: ['화살 사거리', '붓화살 사거리 +15%/Lv (적이 사거리×1.3 안이면 미리 시위를 당겨요)'], jp: ['矢の射程', '射程 +15%/Lv'], en: ['Arrow Range', 'Range +15%/Lv (the bow pre-draws at 1.3x range)'] },
-  arCrit: { ko: ['붓활 치명타', '물감 팡!(치명타) 확률 +7%/Lv'], jp: ['筆弓クリティカル', 'クリティカル率 +7%/Lv'], en: ['Bow Crit', 'SPLASH! (crit) chance +7%/Lv'] },
-  arA: { ko: ['🌸 꽃잎 다발 붓살', '부채꼴로 동시에 날아가는 붓화살 +1→+2→+3발 · 넓은 부채꼴로 여러 적에게 분산'], jp: ['🌸 花びら多連筆矢', '扇状に同時発射する筆矢 +1→+2→+3本・広い扇で複数の敵に分散'], en: ['🌸 Petal Fan Arrows', '+1→+2→+3 brush arrows in a wide fan, spreading across multiple enemies'] },
-  arB: { ko: ['⭐ 별빛 유도 붓살', '화살이 공중에서 우아하게 휘어지며 각기 다른 적을 추적 (선회력 +40%/Lv · 최대 1.4초) · 황금빛 별가루 궤적'], jp: ['⭐ 星明かり誘導筆矢', '矢が空中で優雅に曲がり別々の敵を追尾（旋回力+40%/Lv・最大1.4秒）・金色の星屑の軌跡'], en: ['⭐ Starlight Homing Arrows', 'Arrows curve gracefully to chase different enemies (turn +40%/Lv, up to 1.4s) · golden stardust trail'] },
-  arC: { ko: ['💎 수정 관통 붓창', '화살이 더 빨라지고 일직선상의 적 2→3→4마리 연속 관통 (관통할 때마다 다음 적 피해 85%) · 시안빛 프리즘 링'], jp: ['💎 水晶貫通筆槍', '矢が加速し直線上の敵を2→3→4体連続貫通（貫通ごとに次の敵へのダメージ85%）・シアンのプリズムリング'], en: ['💎 Crystal Piercing Lance', 'Faster arrows pierce 2→3→4 enemies in a line (next target takes 85% each pierce) · cyan prism rings'] },
-  arD: { ko: ['⚡ 섬광 직선 화살', '포물선 없이 시위를 떠나자마자 레이저처럼 일직선 초고속 비행 · 탄속 +45%/Lv · 사거리 +25%/Lv · 채색 위력 +25%/Lv · 적중 시 무지개 소닉붐 고리'], jp: ['⚡ 閃光直線矢', '放物線なしで弦を離れた瞬間からレーザーのように一直線に超高速飛行・弾速+45%/Lv・射程+25%/Lv・塗り威力+25%/Lv・命中時に虹のソニックブーム'], en: ['⚡ Flash Straight Arrow', 'No arc: flies like a laser the moment it leaves the string · speed +45%/Lv · range +25%/Lv · paint power +25%/Lv · rainbow sonic-boom ring on hit'] },
+  twRange: { ko: ['유려한 비행 거리', '붓이 날아가 찌르는 최대 사거리 +15%/Lv (가까울수록 최대 150% 강타 · 끝 50%) · 보조: 공격 쿨타임 단축 +8%/Lv, 치명타 확률 +3%p/Lv'], jp: ['流麗な飛行距離', '筆が飛んで突く最大射程 +15%/Lv（近いほど最大150%強打・端は50%） · 補助: 攻撃クール短縮 +8%/Lv, クリティカル率 +3%p/Lv'], en: ['Graceful Flight Range', 'Max stab reach +15%/Lv (up to 150% when close · 50% at the edge) · Synergy: Attack cooldown cut +8%/Lv, Crit chance +3%p/Lv'] },
+  twA: { ko: ['🌸 로즈 수채화', '오른붓 적중 시 실제 타격 범위(반경 56+18px/Lv) 전체에 은은한 로즈 수채화 연무 폭발 (+35%/Lv) · 보조: 연사 +6%/Lv'], jp: ['🌸 ローズ水彩', '右の筆が当たると実際の打撃範囲（半径56+18px/Lv）全体にほのかなローズ水彩の霧が爆発（+35%/Lv） · 補助: 連射 +6%/Lv'], en: ['🌸 Rose Watercolor', 'Right-brush hits burst a soft rose watercolor mist across the whole hit area (radius 56+18px/Lv, +35%/Lv) · Synergy: Fire rate +6%/Lv'] },
+  twB: { ko: ['⚡ 레몬 스파크', '찌르기 적중 시 불규칙하게 가지 치는 리얼 레몬 전격 아크가 주변 적 2→3→4마리에게 연쇄 방전 · 보조: 치명타 확률 +4%p/Lv, 연쇄 사거리 +15%/Lv'], jp: ['⚡ レモンスパーク', '突きが当たると不規則に枝分かれするレモン色の電撃アークが周囲2→3→4体に連鎖放電 · 補助: クリティカル率 +4%p/Lv, 連鎖射程 +15%/Lv'], en: ['⚡ Lemon Spark', 'Stab hits discharge irregularly forking lemon lightning arcs into 2→3→4 nearby enemies · Synergy: Crit chance +4%p/Lv, Chain range +15%/Lv'] },
+  twC: { ko: ['🍃 숲바람', '휘두르는 방향으로 바람에 불규칙하게 휘날리는 다채로운 크기의 나뭇잎 검기 발사 (2→3→4발 · 관통 2→3→4마리) · 보조: 채색 +8%/Lv, 검기 속도 +12%/Lv'], jp: ['🍃 森の風', '振る方向へ風に不規則に舞う大小さまざまな木の葉の剣気を発射（2→3→4発・貫通2→3→4体） · 補助: 塗り +8%/Lv, 剣気の速度 +12%/Lv'], en: ['🍃 Forest Wind', 'Fires leaf waves of varied sizes fluttering irregularly in the wind (2→3→4 leaves · pierce 2→3→4) · Synergy: Paint +8%/Lv, Leaf-wave speed +12%/Lv'] },
+  twD: { ko: ['🍇 포도빛', '왼붓 적중 시 적에게 네온 포도빛 입체 스캔 링을 입혀 이속 50%→65%→80% 대폭 둔화 + Lv.2부터 주변 적에게도 전염 · 보조: 연사 +6%/Lv, 둔화 적 채색 +10%/Lv'], jp: ['🍇 ぶどう色', '左の筆が当たると敵にネオンぶどう色の立体スキャンリングをまとわせ移動速度を50%→65%→80%大幅減速＋Lv.2から周囲の敵にも伝染 · 補助: 連射 +6%/Lv, スロー中の敵への塗り +10%/Lv'], en: ['🍇 Grape Glow', 'Left-brush hits wrap enemies in a neon grape 3D scan ring: slow 50%→65%→80%, spreads to nearby enemies from Lv.2 · Synergy: Fire rate +6%/Lv, Paint vs slowed +10%/Lv'] },
+  arRate: { ko: ['발사 속도', '붓화살 발사 속도 +25%/Lv · 보조: 화살 속도 +8%/Lv'], jp: ['発射速度', '筆矢の発射速度 +25%/Lv · 補助: 矢の速度 +8%/Lv'], en: ['Fire Rate', 'Arrow fire rate +25%/Lv · Synergy: Arrow speed +8%/Lv'] },
+  arSpeed: { ko: ['화살 속도', '붓화살 비행 속도 +20%/Lv · 보조: 사거리 +6%/Lv'], jp: ['矢の速度', '矢の飛行速度 +20%/Lv · 補助: 射程 +6%/Lv'], en: ['Arrow Speed', 'Arrow speed +20%/Lv · Synergy: Range +6%/Lv'] },
+  arRange: { ko: ['화살 사거리', '붓화살 사거리 +15%/Lv (적이 사거리×1.3 안이면 미리 시위를 당겨요) · 보조: 물감 장판 반경 +10%/Lv'], jp: ['矢の射程', '射程 +15%/Lv · 補助: 絵の具床の半径 +10%/Lv'], en: ['Arrow Range', 'Range +15%/Lv (the bow pre-draws at 1.3x range) · Synergy: Puddle radius +10%/Lv'] },
+  arCrit: { ko: ['붓활 치명타', '물감 팡!(치명타) 확률 +7%/Lv · 보조: 연사 +6%/Lv, 채색 +8%/Lv'], jp: ['筆弓クリティカル', 'クリティカル率 +7%/Lv · 補助: 連射 +6%/Lv, 塗り +8%/Lv'], en: ['Bow Crit', 'SPLASH! (crit) chance +7%/Lv · Synergy: Fire rate +6%/Lv, Paint +8%/Lv'] },
+  arA: { ko: ['🌸 꽃잎 다발 붓살', '부채꼴로 동시에 날아가는 붓화살 +1→+2→+3발 · 넓은 부채꼴로 여러 적에게 분산 · 보조: 연사 +8%/Lv, 물감 장판 지속 +15%/Lv'], jp: ['🌸 花びら多連筆矢', '扇状に同時発射する筆矢 +1→+2→+3本・広い扇で複数の敵に分散 · 補助: 連射 +8%/Lv, 絵の具床の持続 +15%/Lv'], en: ['🌸 Petal Fan Arrows', '+1→+2→+3 brush arrows in a wide fan, spreading across multiple enemies · Synergy: Fire rate +8%/Lv, Puddle duration +15%/Lv'] },
+  arB: { ko: ['⭐ 별빛 유도 붓살', '화살이 공중에서 우아하게 휘어지며 각기 다른 적을 추적 (선회력 +40%/Lv · 최대 1.4초) · 황금빛 별가루 궤적 · 보조: 채색 +8%/Lv, 화살 속도 +10%/Lv'], jp: ['⭐ 星明かり誘導筆矢', '矢が空中で優雅に曲がり別々の敵を追尾（旋回力+40%/Lv・最大1.4秒）・金色の星屑の軌跡 · 補助: 塗り +8%/Lv, 矢の速度 +10%/Lv'], en: ['⭐ Starlight Homing Arrows', 'Arrows curve gracefully to chase different enemies (turn +40%/Lv, up to 1.4s) · golden stardust trail · Synergy: Paint +8%/Lv, Arrow speed +10%/Lv'] },
+  arC: { ko: ['💎 수정 관통 붓창', '화살이 더 빨라지고 일직선상의 적 2→3→4마리 연속 관통 (관통할 때마다 다음 적 피해 85%) · 시안빛 프리즘 링 · 보조: 화살 속도 +12%/Lv, 치명타 확률 +4%p/Lv'], jp: ['💎 水晶貫通筆槍', '矢が加速し直線上の敵を2→3→4体連続貫通（貫通ごとに次の敵へのダメージ85%）・シアンのプリズムリング · 補助: 矢の速度 +12%/Lv, クリティカル率 +4%p/Lv'], en: ['💎 Crystal Piercing Lance', 'Faster arrows pierce 2→3→4 enemies in a line (next target takes 85% each pierce) · cyan prism rings · Synergy: Arrow speed +12%/Lv, Crit chance +4%p/Lv'] },
+  arD: { ko: ['⚡ 섬광 직선 화살', '포물선 없이 시위를 떠나자마자 레이저처럼 일직선 초고속 비행 · 탄속 +45%/Lv · 사거리 +25%/Lv · 채색 위력 +25%/Lv · 적중 시 무지개 소닉붐 고리 · 보조: 연사 +10%/Lv'], jp: ['⚡ 閃光直線矢', '放物線なしで弦を離れた瞬間からレーザーのように一直線に超高速飛行・弾速+45%/Lv・射程+25%/Lv・塗り威力+25%/Lv・命中時に虹のソニックブーム · 補助: 連射 +10%/Lv'], en: ['⚡ Flash Straight Arrow', 'No arc: flies like a laser the moment it leaves the string · speed +45%/Lv · range +25%/Lv · paint power +25%/Lv · rainbow sonic-boom ring on hit · Synergy: Fire rate +10%/Lv'] },
 });
 for (const lg of ['ko', 'jp', 'en']) for (const [id, t] of Object.entries(UP_TXT)) I18N[lg].upg[id] = t[lg];
 const UP_DETAIL = {
@@ -9446,23 +9451,23 @@ const UP_DETAIL = {
   preBrushSpd: () => `[전직 전 한정] 붓 공격 속도 +15% (전직 후에도 영구 계승!)`,
   jobTwin:    () => `[주무기 전직] 아크릴 쌍검붓! 양옆에 떠 있는 왼붓·오른붓이 번갈아 공중을 가르며 찌르는 근접 콤보형 · 가까울수록 강타`,
   jobArrow:   () => `[주무기 전직] 프리즘 붓궁! 머리 위 무지개 장궁에서 포물선 붓화살 발사 · 착지 지점에 다색 수채화 물감 웅덩이 생성`,
-  twCombo:    l => `2회 왕복 찌르기 후 2배 빠른 속도로 4연속 찌르기! 4연타 피해 +${20 * l}% → +${20 * (l + 1)}%`,
-  twSize:     l => `붓 크기와 실제 찌르기 타격 폭 +${18 * l}% → +${18 * (l + 1)}%`,
-  twRate:     l => `쌍검붓의 찌르기 공격 속도 +${22 * l}% → +${22 * (l + 1)}%`,
+  twCombo:    l => `2회 왕복 찌르기 후 2배 빠른 속도로 4연속 찌르기! 4연타 피해 +${20 * l}% → +${20 * (l + 1)}% · 보조: 공격 쿨타임 단축 +${8*l}%→+${8*(l+1)}%`,
+  twSize:     l => `붓 크기와 실제 찌르기 타격 폭 +${18 * l}% → +${18 * (l + 1)}% · 보조: 채색 +${8*l}%→+${8*(l+1)}% · 넉백 +${12*l}%→+${12*(l+1)}%`,
+  twRate:     l => `쌍검붓의 찌르기 공격 속도 +${22 * l}% → +${22 * (l + 1)}% · 보조: 채색 +${7*l}%→+${7*(l+1)}% · 이동 속도 +${3*l}%→+${3*(l+1)}% · 붓 사거리 +${8*l}%→+${8*(l+1)}%`,
 
-  twRange:    l => `붓이 날아가 찌르는 최대 사거리 +${15 * l}% → +${15 * (l + 1)}% (가까울수록 최대 150% 강타 · 끝 50%)`,
-  twA:        l => `[A] 🌸 로즈 수채화: 오른붓 적중 시 실제 타격 범위(반경 ${56 + 14 * (l + 1)}px) 전체에 은은한 로즈 수채화 연무 폭발 · 위력 +${35 * l}%→+${35 * (l + 1)}%`,
-  twB:        l => `[B] ⚡ 레몬 스파크: 찌르기 적중 시 불규칙하게 가지 치는 레몬 전격 아크가 주변 적 ${l + 2}마리에게 연쇄 방전`,
-  twC:        l => `[C] 🍃 숲바람: 바람에 불규칙하게 휘날리는 다채로운 크기의 나뭇잎 검기 ${l + 2}발 · 관통 ${l + 2}마리`,
-  twD:        l => `[D] 🍇 포도빛: 왼붓 적중 시 네온 포도빛 스캔 링으로 이속 ${[50, 65, 80][Math.min(l, 2)]}% 둔화${l >= 1 ? ' · 주변 적에게 전염' : ' · Lv.2부터 주변 전염'}`,
-  arRate:     l => `붓화살 발사 속도 +${25 * l}% → +${25 * (l + 1)}%`,
-  arSpeed:    l => `화살 비행 속도 +${20 * l}%→+${20 * (l + 1)}% · 탄속 비례 채색 데미지 +${8 * l}%→+${8 * (l + 1)}%`,
-  arRange:    l => `사거리 +${15 * l}% → +${15 * (l + 1)}% (관측거리 = 사거리×1.3)`,
-  arCrit:     l => `물감 팡!(치명타) 확률 +${7 * l}% → +${7 * (l + 1)}%`,
-  arA:        l => `[A] 🌸 꽃잎 다발 붓살: 부채꼴 붓화살 +${l + 1}발 (총 ${l + 2}발) · 넓은 부채꼴로 여러 적에게 분산`,
-  arB:        l => `[B] ⭐ 별빛 유도 붓살: 각기 다른 적을 휘어지며 추적 · 선회력 +${40 * l}% → +${40 * (l + 1)}% · 최대 1.4초 추적 후 착지 · 황금 별가루 궤적`,
-  arC:        l => `[C] 💎 수정 관통 붓창: 비행 속도 증가 · 일직선상 ${l + 2}마리 관통 (관통할 때마다 다음 적 피해 85%)`,
-  arD:        l => `[D] ⚡ 섬광 직선 화살: 포물선 없는 초고속 직선 · 탄속 +${45 * l}%→+${45 * (l + 1)}% · 사거리 +${25 * l}%→+${25 * (l + 1)}% · 채색 위력 +${25 * l}%→+${25 * (l + 1)}%`,
+  twRange:    l => `붓이 날아가 찌르는 최대 사거리 +${15 * l}% → +${15 * (l + 1)}% (가까울수록 최대 150% 강타 · 끝 50%) · 보조: 공격 쿨타임 단축 +${8*l}%→+${8*(l+1)}% · 치명타 확률 +${3*l}%p→+${3*(l+1)}%p`,
+  twA:        l => `[A] 🌸 로즈 수채화: 오른붓 적중 시 실제 타격 범위(반경 ${56 + 18 * (l + 1)}px) 전체에 은은한 로즈 수채화 연무 폭발 · 위력 +${35 * l}%→+${35 * (l + 1)}% · 보조: 연사 +${6*l}%→+${6*(l+1)}%`,
+  twB:        l => `[B] ⚡ 레몬 스파크: 찌르기 적중 시 불규칙하게 가지 치는 레몬 전격 아크가 주변 적 ${l + 2}마리에게 연쇄 방전 · 보조: 치명타 확률 +${4*l}%p→+${4*(l+1)}%p · 연쇄 사거리 +${15*l}%→+${15*(l+1)}%`,
+  twC:        l => `[C] 🍃 숲바람: 바람에 불규칙하게 휘날리는 다채로운 크기의 나뭇잎 검기 ${l + 2}발 · 관통 ${l + 2}마리 · 보조: 채색 +${8*l}%→+${8*(l+1)}% · 검기 속도 +${12*l}%→+${12*(l+1)}%`,
+  twD:        l => `[D] 🍇 포도빛: 왼붓 적중 시 네온 포도빛 스캔 링으로 이속 ${[50, 65, 80][Math.min(l, 2)]}% 둔화${l >= 1 ? ' · 주변 적에게 전염' : ' · Lv.2부터 주변 전염'} · 보조: 연사 +${6*l}%→+${6*(l+1)}% · 둔화 적 채색 +${10*l}%→+${10*(l+1)}%`,
+  arRate:     l => `붓화살 발사 속도 +${25 * l}% → +${25 * (l + 1)}% · 보조: 화살 속도 +${8*l}%→+${8*(l+1)}%`,
+  arSpeed:    l => `화살 비행 속도 +${20 * l}%→+${20 * (l + 1)}% · 탄속 비례 채색 데미지 +${8 * l}%→+${8 * (l + 1)}% · 보조: 사거리 +${6*l}%→+${6*(l+1)}%`,
+  arRange:    l => `사거리 +${15 * l}% → +${15 * (l + 1)}% (관측거리 = 사거리×1.3) · 보조: 물감 장판 반경 +${10*l}%→+${10*(l+1)}%`,
+  arCrit:     l => `물감 팡!(치명타) 확률 +${7 * l}% → +${7 * (l + 1)}% · 보조: 연사 +${6*l}%→+${6*(l+1)}% · 채색 +${8*l}%→+${8*(l+1)}%`,
+  arA:        l => `[A] 🌸 꽃잎 다발 붓살: 부채꼴 붓화살 +${l + 1}발 (총 ${l + 2}발) · 넓은 부채꼴로 여러 적에게 분산 · 보조: 연사 +${8*l}%→+${8*(l+1)}% · 물감 장판 지속 +${15*l}%→+${15*(l+1)}%`,
+  arB:        l => `[B] ⭐ 별빛 유도 붓살: 각기 다른 적을 휘어지며 추적 · 선회력 +${40 * l}% → +${40 * (l + 1)}% · 최대 1.4초 추적 후 착지 · 황금 별가루 궤적 · 보조: 채색 +${8*l}%→+${8*(l+1)}% · 화살 속도 +${10*l}%→+${10*(l+1)}%`,
+  arC:        l => `[C] 💎 수정 관통 붓창: 비행 속도 증가 · 일직선상 ${l + 2}마리 관통 (관통할 때마다 다음 적 피해 85%) · 보조: 화살 속도 +${12*l}%→+${12*(l+1)}% · 치명타 확률 +${4*l}%p→+${4*(l+1)}%p`,
+  arD:        l => `[D] ⚡ 섬광 직선 화살: 포물선 없는 초고속 직선 · 탄속 +${45 * l}%→+${45 * (l + 1)}% · 사거리 +${25 * l}%→+${25 * (l + 1)}% · 채색 위력 +${25 * l}%→+${25 * (l + 1)}% · 보조: 연사 +${10*l}%→+${10*(l+1)}%`,
   spray:      l => `전방 광각 부채꼴 안개 분사! 가까울수록 최대 145% 강타(끝 55%) · 사거리 ${105 + 18 * l}→${105 + 18 * (l + 1)}px, 지속 ${(0.9 + 0.1 * l).toFixed(1)}→${(0.9 + 0.1 * (l + 1)).toFixed(1)}초, 위력 +${25 * l}%→+${25 * (l + 1)}%`,
   cotton:     l => `이동 경로에 35% 둔화+채색 솜사탕 구름 생성! 반경 ${20 + 3 * l}→${20 + 3 * (l + 1)}px, 지속 ${(3 + 0.5 * l).toFixed(1)}→${(3 + 0.5 * (l + 1)).toFixed(1)}초, 채색 +${20 * l}%→+${20 * (l + 1)}%`,
   heart:      l => `최대 체력 +1칸 & 1칸 즉시 회복! 비눗방울 보호막 자동 재생 주기 ${l ? (25 - 2 * (l - 1)) + '초' : '없음'} → ${25 - 2 * l}초`,
@@ -9480,22 +9485,22 @@ const UP_DETAIL = {
   preFire:    () => `[전직 전 한정] 연사 속도 +15% · 탄속 +20% (전직 후에도 선택한 직업에 맞춰 영구 계승!)`,
   jobShotgun: () => `[주무기 전직] 초근접 부채꼴 3발 산탄! 강력한 밀쳐내기(넉백)와 근접 광역 제압에 특화`,
   jobRifle:   () => `[주무기 전직] 기본 10발 탄창 고속 연사 라이플! 정밀 사격과 원거리 제압에 특화`,
-  sgKnock:    l => `산탄 밀쳐내기(넉백) 위력 +${45 * l}%→+${45 * (l + 1)}%, 경직 시간 증가 + 피격 지점 공기 파동 추가`,
-  sgCount:    l => `산탄 부채꼴 동시 발사 수 ${3 + 2 * l}발 → ${3 + 2 * (l + 1)}발로 증가`,
-  sgReload:   l => `6발 탄창 소진 후 재장전 속도 +${35 * l}% → +${35 * (l + 1)}% 단축`,
-  sgRange:    l => `초근접 산탄 사거리 & 유탄 투척 사거리 +${35 * l}% → +${35 * (l + 1)}% 연장`,
-  sgA:        l => `[특수파츠 A] 방울 크기 +${30 * (l + 1)}%, 채색 +${45 * (l + 1)}% · ${[3.6, 2.9, 2.2][l]}초마다 광역 폭발+3초 장판 왕방울 유탄 투척`,
-  sgB:        l => `[특수파츠 B] 산탄 사거리 +${15 * (l + 1)}% · 땅에서 통통 튀며 적 명중 시 다른 적에게 최대 ${l + 1}회 유도 바운스 연쇄 타격 (바운스당 80% 위력)`,
-  sgC:        l => `[특수파츠 C] 방아쇠 1회당 ${l + 2}연속 점사! 점사마다 직전과 다른 적을 우선 조준하는 분산 사격`,
-  sgD:        l => `[특수파츠 D] 적을 1.4초 비눗방울 감옥에 가둬 공중 부양! 터지면 반경 ${[40, 55, 70][l]}px 광역 채색 + ${[30, 45, 60][l]}% 둔화`,
-  rfRate:     l => `라이플 기본 연사 +${85 * l}%→+${85 * (l + 1)}% · 재장전 속도 +${12 * l}%→+${12 * (l + 1)}% 상승`,
-  rfSpeed:    l => `라이플 탄환 속도 +${22 * l}%→+${22 * (l + 1)}% 상승 · 탄속 비례 채색 데미지 +${8 * l}%→+${8 * (l + 1)}%`,
-  rfTurn:     l => `조준 선회 +${32 * l}%→+${32 * (l + 1)}% · 재장전 +${10 * l}%→+${10 * (l + 1)}% + 새 타겟 첫 발 확정 물감 팡!`,
-  rfRange:    l => `라이플 사거리 +${15 * l}% → +${15 * (l + 1)}% 연장 + 멀리 있는 적일수록 채색 위력 추가 증폭`,
-  rfA:        l => `[특수파츠 A] 물방울이 적을 뚫고 일직선상의 적 최대 ${l + 2}마리까지 연속 관통 채색`,
-  rfB:        l => `[특수파츠 B] 최대 탄창 ${10 + 10 * l}발→${10 + 10 * (l + 1)}발 확장 · 재장전 속도 +${15 * (l + 1)}% 빨라짐`,
-  rfC:        l => `[특수파츠 C] 적이나 화면 끝에 맞으면 예리하게 꺾여 다른 적을 노리는 도탄 반사 최대 ${l + 1}회`,
-  rfD:        l => `[특수파츠 D] 멈춰 서서 사격 시 발밑 금빛 마법진 발동! 채색 데미지 +${[40, 75, 110][l]}% 폭발 증폭`
+  sgKnock:    l => `산탄 밀쳐내기(넉백) 위력 +${45 * l}%→+${45 * (l + 1)}%, 경직 시간 증가 + 피격 지점 공기 파동 추가 · 보조: 채색 +${7*l}%→+${7*(l+1)}%`,
+  sgCount:    l => `산탄 부채꼴 동시 발사 수 ${3 + 2 * l}발 → ${3 + 2 * (l + 1)}발로 증가 · 보조: 재장전 +${8*l}%→+${8*(l+1)}%`,
+  sgReload:   l => `6발 탄창 소진 후 재장전 속도 +${35 * l}% → +${35 * (l + 1)}% 단축 · 보조: 연사 +${8*l}%→+${8*(l+1)}%`,
+  sgRange:    l => `초근접 산탄 사거리 & 유탄 투척 사거리 +${35 * l}% → +${35 * (l + 1)}% 연장 · 보조: 탄환 속도 +${12*l}%→+${12*(l+1)}%`,
+  sgA:        l => `[특수파츠 A] 방울 크기 +${30 * (l + 1)}%, 채색 +${45 * (l + 1)}% · ${[3.6, 2.9, 2.2][l]}초마다 광역 폭발+3초 장판 왕방울 유탄 투척 · 보조: 유탄 쿨타임 - +${8*l}%→+${8*(l+1)}% · 폭발 넉백 +${10*l}%→+${10*(l+1)}%`,
+  sgB:        l => `[특수파츠 B] 산탄 사거리 +${15 * (l + 1)}% · 땅에서 통통 튀며 적 명중 시 다른 적에게 최대 ${l + 1}회 유도 바운스 연쇄 타격 (바운스당 80% 위력) · 보조: 연사 +${6*l}%→+${6*(l+1)}%`,
+  sgC:        l => `[특수파츠 C] 방아쇠 1회당 ${l + 2}연속 점사! 점사마다 직전과 다른 적을 우선 조준하는 분산 사격 · 보조: 재장전 +${10*l}%→+${10*(l+1)}% · 탄환 속도 +${8*l}%→+${8*(l+1)}%`,
+  sgD:        l => `[특수파츠 D] 적을 1.4초 비눗방울 감옥에 가둬 공중 부양! 터지면 반경 ${[40, 55, 70][l]}px 광역 채색 + ${[30, 45, 60][l]}% 둔화 · 보조: 채색 +${8*l}%→+${8*(l+1)}% · 감옥 파열 반경 +${10*l}%→+${10*(l+1)}%`,
+  rfRate:     l => `라이플 기본 연사 +${85 * l}%→+${85 * (l + 1)}% · 재장전 속도 +${12 * l}%→+${12 * (l + 1)}% 상승 · 보조: 탄환 속도 +${8*l}%→+${8*(l+1)}%`,
+  rfSpeed:    l => `라이플 탄환 속도 +${22 * l}%→+${22 * (l + 1)}% 상승 · 탄속 비례 채색 데미지 +${8 * l}%→+${8 * (l + 1)}% · 보조: 사거리·비행시간 +${6*l}%→+${6*(l+1)}%`,
+  rfTurn:     l => `조준 선회 +${32 * l}%→+${32 * (l + 1)}% · 재장전 +${10 * l}%→+${10 * (l + 1)}% + 새 타겟 첫 발 확정 물감 팡! · 보조: 연사 +${10*l}%→+${10*(l+1)}%`,
+  rfRange:    l => `라이플 사거리 +${15 * l}% → +${15 * (l + 1)}% 연장 + 멀리 있는 적일수록 채색 위력 추가 증폭 · 보조: 치명타 확률 +${4*l}%p→+${4*(l+1)}%p`,
+  rfA:        l => `[특수파츠 A] 물방울이 적을 뚫고 일직선상의 적 최대 ${l + 2}마리까지 연속 관통 채색 · 보조: 채색 +${8*l}%→+${8*(l+1)}% · 탄환 속도 +${12*l}%→+${12*(l+1)}%`,
+  rfB:        l => `[특수파츠 B] 최대 탄창 ${10 + 10 * l}발→${10 + 10 * (l + 1)}발 확장 · 재장전 속도 +${15 * (l + 1)}% 빨라짐 · 보조: 연사 +${10*l}%→+${10*(l+1)}%`,
+  rfC:        l => `[특수파츠 C] 적이나 화면 끝에 맞으면 예리하게 꺾여 다른 적을 노리는 도탄 반사 최대 ${l + 1}회 · 보조: 탄환 속도 +${10*l}%→+${10*(l+1)}% · 도탄마다 데미지 +${10*l}%→+${10*(l+1)}%`,
+  rfD:        l => `[특수파츠 D] 멈춰 서서 사격 시 발밑 금빛 마법진 발동! 채색 데미지 +${[40, 75, 110][l]}% 폭발 증폭 · 보조: 최대 탄창 +${2*l}→${2*(l+1)} · 고정 사격 연사 +${15*l}%→+${15*(l+1)}%`
 };
 const mkU = o => {
   Object.defineProperty(o, 'name', { get: () => L().upg[o.id][0] });
@@ -9711,7 +9716,7 @@ function atlStat() {   // 주무기 계열은 레벨업 전직 트리(S.job) 기
   return { sg: S.job === 'shotgun' ? 1 : 0, rf: S.job === 'rifle' ? 1 : 0, gr: 0, xl: atlLv('tankxl'), bb: 0, boot: atlLv('sponge'),
     pump: atlLv('pump'), grip: atlLv('grip'), spring: atlLv('reload') };
 }
-function atlAmmoMax() { const a = atlStat(); return 6 + (S.job === 'rifle' ? 4 : 0) + 6 * a.xl + 3 * S.up.tank + (S.job === 'rifle' && S.up.rfB ? 10 * S.up.rfB : 0); }
+function atlAmmoMax() { const a = atlStat(); return 6 + (S.job === 'rifle' ? 4 : 0) + 6 * a.xl + 3 * S.up.tank + (S.job === 'rifle' && S.up.rfB ? 10 * S.up.rfB : 0) + (S.job === 'rifle' && (S.up.rfD | 0) > 0 ? 2 * (S.up.rfD | 0) : 0); }
 // 자동 사격: 선회 → 조준각 일치 → 발사(탄창 소모) → 탄창이 비면 재장전
 
 /* ================================================================
@@ -9775,7 +9780,7 @@ function brPoseFn(an, i, n, c, home, from) {
     return mix(se.e, home, brEase(Math.min(1, (u - .44) / .56)));
   };
 }
-function brReach() { const U = S.up; return 148 * (1 + .15 * (U.twRange | 0)) * (TUNE.rangeMul || 1); }
+function brReach() { const U = S.up; return 148 * (1 + .15 * (U.twRange | 0)) * (1 + .08 * (U.twRate | 0)) * (TUNE.rangeMul || 1); }
 function brNextKind() {
   const U = S.up, b = S.br, st = ++b.step; if (S.job !== 'twin') return 'N';
   const cdC = brEv('C', 'D') ? 4 : 5;
@@ -9820,10 +9825,10 @@ function brHitEnemy(e, an, mult, x, y) {
   const hitDist = Math.max(0, Math.hypot(e.x - s.px, e.y - s.py) - e.r * 0.5);
   const distRatio = clamp((hitDist - 40) / Math.max(20, maxR - 40), 0, 1);
   const distMul = 1.5 - 1.0 * distRatio; // 초근접(40px 이하) 150% ~ 최대 사거리 끝 50%
-  const dmg = brDmg() * 2.2 * mult * an.mult * distMul, crit = brCrit();
+  const dmg = brDmg() * 2.2 * mult * an.mult * distMul, crit = brCrit(3 * (U.twRange | 0) + 4 * (U.twB | 0));
   paintE(e, crit ? dmg * 2 : dmg);
   if (crit) { burst(e.x, e.y, 8, true); addSplat(e.x, e.y, 18, 2); }
-  const dx = e.x - s.px, dy = e.y - s.py, d = Math.hypot(dx, dy) || 1, kn = 200 * (1 + .35 * (U.twKnock | 0)) * (an.k === 'D' ? 1.3 : 1);
+  const dx = e.x - s.px, dy = e.y - s.py, d = Math.hypot(dx, dy) || 1, kn = 200 * (1 + .35 * (U.twKnock | 0)) * (1 + .12 * (U.twSize | 0)) * (an.k === 'D' ? 1.3 : 1);
   if (!e.boss) { e.kx += dx / d * kn; e.ky += dy / d * kn; }
   if (an.stun && !e.boss) e.stunT = Math.max(e.stunT || 0, an.stun);
   brSplash(x, y, 4, 100); addSplat(x, y, 10, 1);
@@ -9914,7 +9919,7 @@ function brJellyCoat(centerE, lv, x, y) {   /* 🟣 보라 젤리 코팅: 적 �
   }
 }
 function brChain(x, y, from, cnt, via) {
-  const list = S.en.filter(e => !e.dead && !e.bonus && e !== from && Math.hypot(e.x - x, e.y - y) < 145).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y)).slice(0, cnt);
+  const list = S.en.filter(e => !e.dead && !e.bonus && e !== from && Math.hypot(e.x - x, e.y - y) < 145 * (1 + .15 * (S.up.twB | 0))).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y)).slice(0, cnt);
   for (const e of list) { brZig(x, y, e.x, e.y); brZigHit(e, 1, via); }
   return list.length;
 }
@@ -9946,7 +9951,7 @@ function brWave(x, y, ang, pr, dm, o = {}) {   /* 🟢 바람에 불규칙하게
   const leafSz = rnd(0.68, 1.38);
   const leafCol = pick(['#69db7c', '#8ce99a', '#51cf66', '#96f2d7', '#a9e34b']);
   b.pd.push(Object.assign({
-    k: 'leafWave', x, y, ang, v: rnd(235, 315), l: rnd(.72, .92), m: .85, dmg: dm,
+    k: 'leafWave', x, y, ang, v: rnd(235, 315) * (1 + .12 * (S.up.twC | 0)), l: rnd(.72, .92), m: .85, dmg: dm,
     hit: new Set(), r: 16 * leafSz, pierce: pr, zt: 0,
     leafSz, leafCol, rot: rnd(0, TAU), rotSpd: rnd(-9, 9),
     swayFreq: rnd(7, 13), swayAmp: rnd(28, 56), swayPh: rnd(0, TAU)
@@ -9975,7 +9980,7 @@ function brImpact(w, side) {
   const lvA = U.twA | 0, lvB = U.twB | 0, lvC = U.twC | 0, lvD = U.twD | 0;
   if (lvA > 0 && side === 1 && hitL.length) {
     /* 🔴 [A] 오른붓: 실제 타격 범위(R)와 1:1로 일치하는 수채화 물감 폭발 */
-    const bx = hitL[0].x, by = hitL[0].y, R = 56 + lvA * 14, dm = brDmg() * 1.85 * (1 + .35 * (lvA - 1));
+    const bx = hitL[0].x, by = hitL[0].y, R = 56 + lvA * 18, dm = brDmg() * 1.85 * (1 + .35 * (lvA - 1));
     for (const o of s.en) if (!o.dead && !o.bonus && Math.hypot(o.x - bx, o.y - by) < R + o.r) paintE(o, dm);
     const P_ROSE = ['#ff7597', '#ff9ebb', '#ffb3c6', '#ffc8dd', '#ffe5ec'];
     // 1) 중심부 + 실제 판정 반경(R) 외곽 전체를 채우는 수채화 연무 구름 (총 13개)
@@ -10117,7 +10122,7 @@ function brThrStep(dt, st) {
       b.tc = idx + 1;
       b.side = 1 - (b.side == null ? 1 : b.side);
       brThrust(b.side, tg, { mult: fl ? 1 + .2 * lvCb : 1, flurry: fl });
-      const base = Math.max(.14, st.fi * .95 / (1 + .15 * (U.preBrushSpd | 0)) / (1 + .22 * (U.twRate | 0)));
+      const base = Math.max(.14, st.fi * .95 / (1 + .15 * (U.preBrushSpd | 0)) / (1 + .22 * (U.twRate | 0)) / (1 + .08 * (U.twCombo | 0) + .08 * (U.twRange | 0)));
       b.cd = fl ? Math.max(.065, base * .45) : base;
     }
   }
@@ -10349,11 +10354,11 @@ function twinStep(dt, st) {
   else if (n === 5) for (const q of poses) brKillEbu(q.x + Math.cos(q.tip) * 18, q.y + Math.sin(q.tip) * 18, 14);   // 오색 부유붓: 공전 방어
 }
 /* ---------- 붓활 ---------- */
-const brArR = () => 220 * (1 + .15 * (S.up.arRange | 0)) * (1 + .25 * (S.up.arD | 0)) * (TUNE.rangeMul || 1);
+const brArR = () => 220 * (1 + .15 * (S.up.arRange | 0)) * (1 + .25 * (S.up.arD | 0)) * (1 + .06 * (S.up.arSpeed | 0)) * (TUNE.rangeMul || 1);
 const brArSet = () => brFull() ? 'final' : (S.up.arD | 0) > 0 ? 'thunder' : (S.up.arC | 0) > 0 ? 'crystal' : (S.up.arB | 0) > 0 ? 'star' : (S.up.arA | 0) > 0 ? 'flower' : 'basic';
 function brArrow(x, y, ang, o = {}) {
   const U = S.up, R = brArR(), lvC = U.arC | 0, lvD = U.arD | 0, pierce = lvC > 0 ? lvC + 1 + (brEv('A', 'C') ? 2 : 0) : 1;
-  const spM = (1 + .2 * (U.arSpeed | 0)) * (1 + .12 * lvC) * (1 + .45 * lvD) * (lvD > 0 && brEv('A', 'D') ? 1.35 : 1) * (lvD > 0 && brEv('B', 'D') ? 1.3 : 1);
+  const spM = (1 + .2 * (U.arSpeed | 0)) * (1 + .08 * (U.arRate | 0) + .10 * (U.arB | 0) + .12 * lvC) * (1 + .12 * lvC) * (1 + .45 * lvD) * (lvD > 0 && brEv('A', 'D') ? 1.35 : 1) * (lvD > 0 && brEv('B', 'D') ? 1.3 : 1);
   S.br.ar.push(Object.assign({ x, y, ang, sp: 250 * spM, trav: 0, R, hops: lvD > 0 ? 0 : 26, straight: lvD > 0, pierce, hits: new Set(), tg: null, turn: 0, age: 0, dm: 1, stain: false, dmg: brDmg() * 1.7 * (1 + .08 * (U.arSpeed | 0)) * (1 + .35 * lvD), col: rint(0, 4), sky: 0, set: brArSet(), cell: 0, pt: 0, lx: x, ly: y }, o));
 }
 function brArVolley(tg, st) {
@@ -10374,7 +10379,7 @@ function brArVolley(tg, st) {
 }
 function brLand(a, x, y) {
   if (brTri() === 'ACD' && !a.sky) brTriFx(['boom'], x, y, null, a.dmg, a.ang);   /* ACD: 소멸 지점 소닉붐 */
-  const b = S.br, r = 24 + (a.big || 0);
+  const b = S.br, r = (24 + (a.big || 0)) * (1 + .10 * (S.up.arRange | 0));
   const blobs = [];
   for (let i = 0; i < 5; i++) {
     const ang = (i / 5) * TAU + rnd(-0.4, 0.4), dist = i === 0 ? 0 : rnd(0.25, 0.85) * r;
@@ -10384,7 +10389,8 @@ function brLand(a, x, y) {
       rot: rnd(0, TAU), col: PASTEL[(a.col + i * 2) % PASTEL.length]
     });
   }
-  b.drops.push({ x, y, r, l: 1.8, m: 1.8, col: a.col, dmg: a.dmg * .11, tk: 0, ang: a.ang, blobs, set: a.set, cell: a.cell, myth: a.myth });
+  const dl = 1.8 * (1 + .15 * (S.up.arA | 0));   /* 수채화 장판 지속 +15%/Lv */
+  b.drops.push({ x, y, r, l: dl, m: dl, col: a.col, dmg: a.dmg * .11, tk: 0, ang: a.ang, blobs, set: a.set, cell: a.cell, myth: a.myth });
   brSplash(x, y, 4, 65);
   if (Math.random() < 0.55) addSplat(x, y, 16, 1);
   sfx('hit');
@@ -10398,7 +10404,7 @@ function arrowStep(dt, st) {
   b.cd -= dt;
   b.pull = tg ? clamp(1 - Math.max(0, b.cd) / iv, 0, 1) : Math.max(0, (b.pull || 0) - dt * 3);
   if (tg && b.cd <= 0) { brArVolley(tg, st); b.cd = iv; b.pull = 0; }
-  const crit0 = 7 * (U.arCrit | 0);
+  const crit0 = 7 * (U.arCrit | 0) + 4 * (U.arC | 0);
   for (const a of b.ar) {
     if (a.sky > 0) {
       a.skyT += dt;
@@ -11053,7 +11059,7 @@ function atlFire(dt, st) {
   const sgR = U.sgRange | 0, rfR = U.rfRange | 0;
   const ev = (a.sg || a.rf) ? (s.evo || '') : '', E = (x, y) => ev.includes(x) && ev.includes(y);
   const sgBMul = a.sg ? (1 + .15 * (U.sgB | 0)) : 1;
-  const rngMul = (TUNE.rangeMul || 1) * (a.sg ? .363 * (1 + .35 * sgR) * sgBMul : a.rf ? .81 * (1 + .15 * rfR) : 1);
+  const rngMul = (TUNE.rangeMul || 1) * (a.sg ? .363 * (1 + .35 * sgR) * sgBMul : a.rf ? .81 * (1 + .15 * rfR) * (1 + .06 * (U.rfSpeed | 0)) : 1);
   const scanMul = a.sg ? rngMul * 1.5 : rngMul;
   const prevTg = s.target;
   s.target = nearest(300 * scanMul);
@@ -11063,10 +11069,10 @@ function atlFire(dt, st) {
   const amax = atlAmmoMax(); if (s.ammo == null) { s.ammo = amax; s.ammoMax = amax; }
   if (amax > s.ammoMax) { s.ammo += amax - s.ammoMax; } s.ammoMax = amax; s.ammo = Math.min(s.ammo, amax);
   const rfRelBonus = a.rf ? (1 + .12 * (U.rfRate | 0) + .10 * (U.rfTurn | 0) + .15 * (U.rfB | 0)) : 1;
-  const relSpd = (1 + .05 * a.spring + .12 * atlP('fire') + .04 * (U.infFire | 0) + .1 * s.up.reloadaim + .35 * (U.sgReload | 0)) * rfRelBonus * (s.musicT > 0 ? 1.25 + .1 * U.music : 1) * (a.rf && E('A', 'B') ? 2 : 1) * (1 + .2 * (U.preReload | 0)) * (1 + .1 * (U.permReload | 0));
+  const relSpd = (1 + .05 * a.spring + .12 * atlP('fire') + .04 * (U.infFire | 0) + .1 * s.up.reloadaim + .35 * (U.sgReload | 0)) * rfRelBonus * (s.musicT > 0 ? 1.25 + .1 * U.music : 1) * (a.rf && E('A', 'B') ? 2 : 1) * (1 + .2 * (U.preReload | 0)) * (1 + .1 * (U.permReload | 0)) * (a.sg ? (1 + .08 * (U.sgCount | 0) + .10 * (U.sgC | 0)) : 1);
   if (s.reload > 0) { s.reload -= dt * relSpd; if (s.reload <= 0) { s.reload = 0; s.ammo = amax; sfx('pick'); } }
   s.fireT -= dt;
-  const bspd = 200 * (TUNE.buSpdMul || 1) * (1 + .2 * (U.preFire | 0)) * (a.sg ? 1.5 : a.rf ? 2.0 * (1 + .22 * (U.rfSpeed | 0)) : 1);
+  const bspd = 200 * (TUNE.buSpdMul || 1) * (1 + .2 * (U.preFire | 0)) * (a.sg ? 1.5 * (1 + .12 * sgR + .08 * (U.sgC | 0)) : a.rf ? 2.0 * (1 + .22 * (U.rfSpeed | 0)) * (1 + .08 * (U.rfRate | 0) + .12 * (U.rfA | 0) + .10 * (U.rfC | 0)) : 1);
   const stationary = !s.moving && Math.hypot(s.pvx, s.pvy) < 12;
   const volley = (tg) => {
     const base0 = tg ? Math.atan2(tg.y - s.py, tg.x - s.px) : s.aim;
@@ -11075,7 +11081,7 @@ function atlFire(dt, st) {
     // 산탄: 3→5→7→9발로 늘어나도 부채꼴이 너무 벌어지지 않게(최대 약 30도) 압축
     const baseSpread = a.sg ? Math.min(0.54, 0.18 + 0.045 * n) / (1 + 0.12 * sgR) : 0;
     const sp = a.sg ? (n > 1 ? baseSpread / (n - 1) : 0) : a.rf ? 0 : .17;
-    const life = a.sg ? .363 * (1 + .35 * sgR) * sgBMul : a.rf ? .90 * (1 + .15 * rfR) : 1.1;
+    const life = a.sg ? .363 * (1 + .35 * sgR) * sgBMul : a.rf ? .90 * (1 + .15 * rfR) * (1 + .06 * (U.rfSpeed | 0)) : 1.1;
     let dm = st.dmg * (a.sg ? 1.15 : a.rf ? 1.1 * (1 + .08 * (U.rfSpeed | 0)) : 1); dm *= 1 + .45 * A_;
     const gold = pD > 0 && stationary; if (gold) dm *= [1.4, 1.75, 2.1][pD - 1];
     const isFirstCrit = a.rf && (U.rfTurn | 0) > 0 && s.firstShot;
@@ -11105,7 +11111,7 @@ function atlFire(dt, st) {
   const sprayFire = a.rf && stationary && (U.rfD | 0) > 0;
   if ((s.target || sprayFire) && s.fireT <= 0 && !(s.reload > 0) && s.ammo > 0 && (sprayFire || Math.abs(diff) < .14)) {
     const evBD = a.rf && stationary && E('B', 'D');
-    s.fireT = st.fi / (a.rf && E('A', 'B') ? 1.4 : 1) / (evBD ? 1.5 : 1); s.muzzle = .08; sfx('shoot'); if (!(evBD && Math.random() < .5)) s.ammo--;
+    s.fireT = st.fi / (a.rf && E('A', 'B') ? 1.4 : 1) / (evBD ? 1.5 : 1) / (a.rf && stationary && (U.rfD | 0) > 0 ? 1 + .15 * (U.rfD | 0) : 1); s.muzzle = .08; sfx('shoot'); if (!(evBD && Math.random() < .5)) s.ammo--;
     s.lastTg = s.target; volley();
     if (a.sg && E('A', 'C')) { const fx_ = s.px + Math.cos(s.aim) * 34, fy_ = s.py + Math.sin(s.aim) * 34; s.ps.push({ x: fx_, y: fy_, vx: 0, vy: 0, l: .35, m: .35, c: '#ffd0ea', s: 40, k: 'ring' }, { x: fx_, y: fy_, vx: 0, vy: 0, l: .5, m: .5, c: '#c8e7ff', s: 62, k: 'ring' }); }
     const nb = a.sg ? (U.sgC | 0) : 0; for (let i = 1; i <= nb; i++) s.sgQ.push({ t: .09 * i }); s.fireT += nb * .09;
@@ -11130,6 +11136,7 @@ function grenBoom(g, st) {   // 유탄 착지 폭발 (+장판, AB 연쇄 바운�
   else s.ps.push({ x: g.tx, y: g.ty, vx: 0, vy: 0, l: .4, m: .4, c: '#ffd27a', s: r, k: 'ring' });
   for (const e of s.en) if (!e.dead && Math.hypot(e.x - g.tx, e.y - g.ty) < r + e.r) {
     hit.add(e); paintE(e, dm);
+    if (!e.boss) { const gx = e.x - g.tx, gy = e.y - g.ty, gd = Math.hypot(gx, gy) || 1, gk = 110 * (1 + .10 * L); e.kx += gx / gd * gk; e.ky += gy / gd * gk; }   /* 왕방울 폭발 넉백 (+10%/Lv) */
     if (g.trapAll && !e.boss && !(e.trapT > 0)) { e.trapT = 1.4; e.trapLv = Math.max(1, s.up.sgD | 0); e.trapEvf = g.evf || null; e.trapGen = 0; e.stunT = Math.max(e.stunT || 0, 1.4); }
   }
   s.pu.push({ x: g.tx, y: g.ty, l: g.pl || 3 + .4 * L, m: g.pl || 3 + .4 * L, r: (g.pr || 34 + 3 * L) * (g.pm || 1), tick: 0, L, rb: g.rb, slow: g.slowPud });
@@ -11165,7 +11172,7 @@ function bulletBounce(b, e) {   // 산탄 통통방울(다음 적을 향해 유�
 }
 function cagePop(e, lv, st) {   // 비눗방울 파열: 광역 물감 피해 + 주변 모두 이동속도 둔화 (+ 합체 효과: 범위 1.5배 / 새끼 방울)
   const s = S, evf = e.trapEvf || null, gen = e.trapGen || 0, mem = e.trapMem || null, sl = [.30, .45, .60][lv - 1] || .3;
-  let r = [40, 55, 70][lv - 1] || 40; if (evf && evf.pop15) r *= 1.5; if (mem && mem.length) r = Math.max(r, 64);
+  let r = ([40, 55, 70][lv - 1] || 40) * (1 + .10 * lv); if (evf && evf.pop15) r *= 1.5; if (mem && mem.length) r = Math.max(r, 64);
   sfx('hit');
   for (let i = 0; i < 20; i++) { const a = rnd(0, TAU), v = rnd(50, 150); s.ps.push({ x: e.x, y: e.y - 4, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, l: rnd(.4, .7), m: .7, c: `hsl(${rint(160, 300)},90%,82%)`, s: rnd(2, 4), k: 'sq' }); }
   s.ps.push({ x: e.x, y: e.y, vx: 0, vy: 0, l: .4, m: .4, c: '#bfe9ff', s: r, k: 'ring' });
@@ -11199,7 +11206,10 @@ function prismSeg(b) {   // 프리즘 굴절 레이저: 은은하고 날렵한 �
   b.sx = b.x; b.sy = b.y;
 }
 function onBounce(b, e, st) {   // 튕김 시점 합체 효과 모음
-  const f = b.evf, s = S; prismSeg(b); if (!f) return;
+  const f = b.evf, s = S; prismSeg(b);
+  if (b.sg && b.bn > 0 && !(f && f.acc)) { const an0 = Math.atan2(b.vy, b.vx), sp0 = Math.min(760, Math.hypot(b.vx, b.vy) * 1.10); b.vx = Math.cos(an0) * sp0; b.vy = Math.sin(an0) * sp0; }   /* 기본 통통방울도 바운스마다 탄속 +10% (BC 합체는 아래 x1.25 유지) */
+  if (b.rf && (s.up.rfC | 0) > 0 && !(f && f.stack)) b.dmg *= 1 + .10 * (s.up.rfC | 0);   /* 라이플 도탄마다 데미지 증폭 (CD 합체는 x1.35 유지) */
+  if (!f) return;
   if (f.stack) {   // 당구왕: 반사마다 데미지 +35% 중첩 + 황금 스파크
     b.dmg *= 1.35; s.ps.push({ x: b.x, y: b.y, vx: 0, vy: 0, l: .3, m: .3, c: '#ffd24a', s: 24, k: 'ring' });
     for (let i = 0; i < 10; i++) s.ps.push({ x: b.x, y: b.y, vx: rnd(-90, 90), vy: rnd(-90, 90), l: .4, m: .4, c: Math.random() < .5 ? '#ffd24a' : '#fff2b0', s: 3, k: 'sq' });
@@ -11295,7 +11305,7 @@ function atlTick(dt, st) {
   }
   s.gr = s.gr.filter(g => !g.gone);
   { const gA = a.sg ? (s.up.sgA | 0) : 0;   /* 🔵 왕방울: 주기적 무지개 유탄 (AC 합체는 점사마다 투척) */
-    if (gA > 0 && s.target && !sgEv('A', 'C')) { s.sgGrT = (s.sgGrT ?? 1.2) - dt; if (s.sgGrT <= 0) { s.sgGrT = [3.6, 2.9, 2.2][gA - 1]; lobSg(s.target, gA); } } }
+    if (gA > 0 && s.target && !sgEv('A', 'C')) { s.sgGrT = (s.sgGrT ?? 1.2) - dt; if (s.sgGrT <= 0) { s.sgGrT = [3.6, 2.9, 2.2][gA - 1] * (1 - .08 * gA); lobSg(s.target, gA); } } }
   for (const p of s.pu) {
     p.l -= dt; p.tick -= dt;
     if (p.slow) for (const e of s.en) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) < p.r + e.r) { e.slowT = Math.max(e.slowT || 0, .5); e.slowMul = .5; }
