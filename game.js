@@ -482,6 +482,8 @@ function useStage(st) {
   for (const k of Object.keys(TYPES)) delete TYPES[k];
   for (const [k, v] of Object.entries(TYPES_BASE)) TYPES[k] = Object.assign({}, v);
   for (const [k, v] of Object.entries(st.types)) TYPES[k] = Object.assign({}, v);
+  /* [버그수정] 중간보스(mb_N)·챕터 보스 종류가 TYPES 에 등록되지 않아 spawn() 이 null 을 돌려줘 스테이지2~ 의 소스테이지 보스가 안 나오던 문제 */
+  for (const k of [...(st.subBoss || []), st.boss && st.boss.kind]) if (k && !TYPES[k]) TYPES[k] = { size: (st.boss && st.boss.size) || 124, r: 46, need: (st.boss && st.boss.need) || 80, speed: (st.boss && st.boss.speed) || 30, exp: 0, ai: 'cat' };
   if (a) { A.floor = a.floor || A.floor; A.decals = a.decals; A.animals = Object.assign({}, A.animals, a.animals); }
   DECAL_NAMES.length = 0; DECAL_NAMES.push(...Object.keys(A.decals));
   stage.style.setProperty('--stage-color', st.theme.color);
@@ -3549,6 +3551,8 @@ function bossLogic(dt) {
       if (s.boss) s.boss.introPending = true;   /* 낙하 착지 순간에 bossIntro() 실행 */
     } else
     s.boss = kind ? spawn(kind, s.px, s.py - 340, { boss: true, size: 150 + sub * 8, r: 46, need: bossNeed, speed: 28 + sub * 2, exp: 0, bPat: 0 }) : null;
+    if (!s.boss) { const fk = ['cat', 'bee', 'dog', 'pig', 'cow'].find(k => TYPES[k] && A.animals[k]) || Object.keys(TYPES).find(k => A.animals[k]);   /* 그래도 실패하면 아무 동물 스프라이트로 보스 생성 (보스가 통째로 사라지는 일 방지) */
+      if (fk) s.boss = spawn(fk, s.px, s.py - 340, { boss: true, size: 150 + sub * 8, r: 46, need: bossNeed, speed: 28 + sub * 2, exp: 0, bPat: 0 }); }
       if (!s.boss) {   /* 보스 스폰 실패(에셋 없음): 5/5구역만 클리어 처리, 1~4구역은 다음 구역으로 안전하게 진행 */
         if (sub < 5) { s.subStage++; s.t = 0; s.bossSpawned = false; s.bossWarn = 0; s.stageBannerT = 3.0; growDecals(s.subStage); s.fever = 0; s.feverDone = false; s.feverClearT = 0; s.feverCombo = 0; s.feverFadeT = 0; } else winGame();
         return;
