@@ -232,10 +232,22 @@ const DECAL_NAMES = ['clover1', 'clover2', 'dirt1', 'dirt2', 'dirt3', 'dirt4', '
 const stageDecalNames = n => [...Array.from({ length: 8 }, (_, i) => 'footprint' + (i + 1)), ...Array.from({ length: 8 }, (_, i) => `st${n} obj${i + 1}`)];
 for (const nm of stageDecalNames(1)) if (!DECAL_NAMES.includes(nm)) DECAL_NAMES.push(nm);
 /* [추가] 스테이지 동물 로더: character/st.N/ 우선, 없으면 animals/st.N/ (animal-xxx.png · xxx.png 등 파일명 후보 자동 탐색) */
+/* 그림이 이미지 가장자리(2px)에 닿아 있으면 chroma 가 테두리 2px 를 지워 잘리므로, 그 경우에만 초록 여백 4px 를 덧댄다 */
+function edgePad(c) {
+  const w = c.width, h = c.height, d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  let touch = false;
+  for (let y = 0; y < h && !touch; y++) for (let x = 0; x < w; x++) {
+    if (!(x < 2 || y < 2 || x >= w - 2 || y >= h - 2)) { x = Math.max(x, w - 3); continue; }
+    const o = (y * w + x) * 4; if (d[o + 3] > 40 && !gLoose(d[o], d[o + 1], d[o + 2])) { touch = true; break; }
+  }
+  if (!touch) return c;
+  const P = 4, o = cnv(w + P * 2, h + P * 2), g = o.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#00ff00'; g.fillRect(0, 0, o.width, o.height); g.drawImage(c, P, P); return o;
+}
 async function loadAnimalSprite(n, kind, hint) {
   const dirs = ['animals/chapter.' + n, 'animals/st.' + n];
   const names = [hint, 'animal-' + kind + '.png', kind + '.png'].filter((v, i, a) => v && a.indexOf(v) === i);
-  for (const d of dirs) for (const nm of names) { const i = await loadImg(BASE + d + '/' + nm); if (i) { LOG.ok.push(d + '/' + nm); return chroma(fromImg(i), 'flood'); } }
+  for (const d of dirs) for (const nm of names) { const i = await loadImg(BASE + d + '/' + nm); if (i) { LOG.ok.push(d + '/' + nm); return chroma(edgePad(fromImg(i)), 'flood'); } }
   LOG.miss.push('animals/st.' + n + '/' + kind); return null;
 }
 
@@ -256,7 +268,7 @@ function buildDirAnim(frames, fps = 8) {
   const dirs = Array.from({ length: 8 }, () => null);
   if (frames.length === 1 && frames[0].width / frames[0].height > 1.4) {          // 4x2 시트
     const f = frames[0], cw = f.width / 4, ch = f.height / 2; let cells = [];
-    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { const o = cnv(Math.round(cw), Math.round(ch)); o.getContext('2d').drawImage(f, c * cw, r * ch, cw, ch, 0, 0, o.width, o.height); cells.push(o); }
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { const o = cnv(Math.round(cw), Math.round(ch)); o.getContext('2d').drawImage(f, c * cw, r * ch, cw, ch, 0, 0, o.width, o.height); cells.push(cellClean(o)); }
     cells = trimUnion(cells);
     cells.forEach((c, i) => { const di = DIRN.indexOf(DIRCELL[i]); if (di >= 0) dirs[di] = [c]; });
   } else if (frames.length >= 8 && frames.length % 8 === 0) {                      // 방향별 k프레임
@@ -568,7 +580,7 @@ async function loadAll(setP) {
         const cell = cnv(cw, chH);
         cell.getContext('2d').drawImage(c, q * cw, r * chH, cw, chH, 0, 0, cw, chH);
         const k = CH_ADD_KEYS[ch][r * 4 + q];
-        if (k) A.animals[k] = islTrim(cell);
+        if (k) A.animals[k] = islTrim(cellClean(cell));
       }
     }));
   }
@@ -585,7 +597,7 @@ async function loadAll(setP) {
         const cell = cnv(cw, chH);
         cell.getContext('2d').drawImage(c, q * cw, r * chH, cw, chH, 0, 0, cw, chH);
         const id = ids[r * cols + q];
-        if (id) A.animals[id] = islTrim(cell);
+        if (id) A.animals[id] = islTrim(cellClean(cell));
       }
     }));
   }
@@ -1142,6 +1154,8 @@ function nipTick() {
 const OPT = Object.assign({ lang: 'ko', vib: true, fixedJoy: false, colorLv: 0, bgmVol: .5, sfxVol: .7, bgmCfg: {}, easyMode: false, godMode: false }, JSON.parse(localStorage.getItem('ABC_OPT') || '{}'));
 OPT.bgmVol = Math.min(1, Math.max(0, +OPT.bgmVol)); if (!isFinite(OPT.bgmVol)) OPT.bgmVol = .5; OPT.sfxVol = Math.min(1, Math.max(0, +OPT.sfxVol)); if (!isFinite(OPT.sfxVol)) OPT.sfxVol = .7; if (!OPT.bgmCfg || typeof OPT.bgmCfg !== 'object') OPT.bgmCfg = {}; BGM_CAT_ORDER.forEach(k => { const c = OPT.bgmCfg[k]; OPT.bgmCfg[k] = { enabled: !c || c.enabled !== false, track: (c && typeof c.track === 'string') ? c.track : 'auto' }; });
 const saveOpt = () => localStorage.setItem('ABC_OPT', JSON.stringify(OPT));
+/* [수정] 챕터1 클리어 진행도(1-1~1-5)마다 색이 단계적으로 살아나고 1-5 클리어 시 풀컬러: 클리어 0~5 → 이미지 단계 [0,1,2,3,3(+절반 블렌드),4] */
+const colorLvOf = cl => [0, 1, 2, 3, 3, 4][clamp(Math.floor(cl || 0), 0, 5)];
 function applyColorStage() {
   if (!document.getElementById('abc-soft-retro')) {
     const st = document.createElement('style'); st.id = 'abc-soft-retro';
@@ -1150,12 +1164,13 @@ function applyColorStage() {
       #stage.c-1 { filter: grayscale(1) brightness(1.01) contrast(0.98) !important; }
       #stage.c-2 { filter: saturate(0.55) brightness(1.01) contrast(0.97) !important; }
       #stage.c-3 { filter: saturate(0.80) brightness(1.00) contrast(0.99) !important; }
+      #stage.c-35 { filter: saturate(0.92) brightness(1.00) contrast(1) !important; }
       #stage.c-4 { filter: none !important; }
     `;
     document.head.appendChild(st);
   }
   const lv = clamp(OPT.colorLv || 0, 0, 4);
-  stage.className = (state === 'play' || state === 'paused' || state === 'levelup') ? ('c-' + lv) : '';
+  stage.className = (state === 'play' || state === 'paused' || state === 'levelup') ? ('c-' + ((OPT.clearedStage | 0) === 4 && lv === 3 ? '35' : lv)) : '';
   if (A.lobbies && A.lobbies[lv] && A.lobbies[lv].length) A.lobby = A.lobbies[lv];
 }
 
@@ -2188,7 +2203,7 @@ const DEFAULT_TUNE = {
   dropBomb: 0.3,
   lvSpawnMul: 5,
   lvHpMul: 4,
-  stScaleMul: 1.25,
+  stScaleMul: 1.10,   /* 스테이지당 몬스터 체력 +10% 복리 (구 1.25 는 25스테이지에서 ×211 로 폭주) */
   ambushCd: 8,
   ambushCnt: 5,
   spawnDist: 150,
@@ -2196,6 +2211,7 @@ const DEFAULT_TUNE = {
   reloadSec: 1.7
 };
 const TUNE = Object.assign({}, DEFAULT_TUNE, JSON.parse(localStorage.getItem('ABC_TUNE') || '{}'));
+if (Math.abs((TUNE.stScaleMul || 0) - 1.25) < 1e-6) TUNE.stScaleMul = DEFAULT_TUNE.stScaleMul;   /* 구버전 저장값(1.25) 자동 보정 */
 if (TUNE.accel < 20) TUNE.accel = 22; if (TUNE.friction < 12) TUNE.friction = 14;   /* 구버전 저장 수치 자동 상향 */
 
 const SUB_FOG = new Array(0, 0, 260, 210, 170, 135);
@@ -2228,6 +2244,16 @@ function startBattle() {   // [변경] 선택 스테이지 에셋 준비(2~5는 
 }
 function launchBattle(st) { useStage(st); closePop(); newSession(); state = 'play'; applyColorStage(); show('s-hud'); buildHud(); startBgm(); }
 
+/* 레벨업·진화·행운 슬롯 등 팝업이 닫히고 전투로 복귀할 때: 상태 + 인게임 DOM UI(일시정지 버튼 등)를 항상 복구 */
+function backToPlay() {
+  state = 'play';
+  try {
+    show('s-hud');
+    const ps = $('#pause-slot');
+    if (ps) { if (!ps.firstChild) buildHud(); ps.style.display = ''; ps.style.visibility = 'visible'; }
+    const fb = document.getElementById('hud-face-btn'); if (fb) { fb.style.display = ''; fb.style.visibility = 'visible'; }
+  } catch (e) { console.warn('[ABC backToPlay]', e); }
+}
 function buildHud() {
   const s = $('#pause-slot'); s.innerHTML = '';
   s.style.cssText = 'position:absolute;right:8px;top:64px;z-index:35;pointer-events:auto;';
@@ -2243,7 +2269,7 @@ function buildHud() {
   fb.style.display = 'block';
 }
 function pauseGame() { if (state !== 'play') return; resetInputs(); state = 'paused'; joy.on = false; pausePopup(); }
-function resumeGame() { closePop(); state = 'play'; }
+function resumeGame() { closePop(); backToPlay(); }
 function toggleBtn(name, key) {
   const b = kc(name, 46, () => { Snd[key] = !Snd[key]; b.classList.toggle('off', !Snd[key]); }); b.classList.toggle('off', !Snd[key]); return b;
 }
@@ -2312,6 +2338,7 @@ function spawn(kind, x, y, o = {}) {
   if (!e.bonus) {
     const m = e.boss ? (TUNE.bossHpMul || 1) : (TUNE.enHpMul || 1) * lvHpF() * stageF();
     e.need = Math.max(1, Math.round(e.need * m * (OPT.easyMode ? 0.7 : 1)));
+    if (!e.boss && !o.speed) e.speed *= 1 + .006 * Math.max(0, ((CUR_STAGE && CUR_STAGE.id) || 1) - 1);   /* 스테이지당 이동속도 +0.6% (25스테이지 +14%) */
   }
   S.en.push(e); return e;
 }
@@ -2340,7 +2367,7 @@ function paintE(e, hits) {
   if (e.jellyT > 0 && S && S.up && (S.up.twD | 0) > 0) hits *= 1 + .10 * (S.up.twD | 0);   /* 🍇 포도빛 둔화 상태 적에게 채색 +10%/Lv */
   if (S && S.up && S.up.sun > 0 && Math.hypot(e.x - S.px, e.y - S.py) < 75 + 16 * S.up.sun + e.r) hits *= 1 + 0.06 * (1 + S.up.sun);   // 해바라기 햇살 오라 안: 채색량 +12/18/24/30%
   if (e.inCone && S.up && (S.up.flashlight | 0) > 0) hits *= 1 + [.15, .22, .29, .36][Math.min(3, S.up.flashlight - 1)];   // 🔦 손전등 빛줄기 안
-  if (e.brStainT > 0) hits *= (e.brStainMul || 1.2);   // 붓활 번짐: 받는 피해 증가
+  if (e.mistT > 0) hits *= (e.mistMul || 1.25);        // 💨 안개 스프레이 취약: 받는 채색 +25~45%
   if (e.st === 'guard') hits *= .4;   // 거북 등껍질 방어: 채색량 60% 감소
   if (e.bonus) bonusHit(e, hits);   // [추가] 보너스 동물: 맞을 때마다 마법가루
   if (e.boss) {   /* [보스 특별 룰] 0.5초 순간 폭딜 소프트 캡(need 18% 초과분 20%만 반영) → 어둠 결정체 -40% → 그로기 +50% */
@@ -2522,7 +2549,7 @@ function hurt() {
 function winGame() {
   const curSt = (CUR_STAGE && CUR_STAGE.id) || SEL_STAGE || 1;
   OPT.clearedStage = Math.max(OPT.clearedStage || 0, curSt);
-  OPT.colorLv = Math.min(4, Math.max(OPT.colorLv || 0, ABC_SAVE.colorLv || 0, Math.ceil(OPT.clearedStage / 5)));
+  OPT.colorLv = Math.min(4, Math.max(OPT.colorLv || 0, ABC_SAVE.colorLv || 0, colorLvOf(OPT.clearedStage)));
   saveOpt(); applyColorStage();
 if (typeof ABC_SAVE !== 'undefined' && typeof CUR_STAGE !== 'undefined') {
   const id = CUR_STAGE.id, rec = ABC_SAVE.stages[id] || (ABC_SAVE.stages[id] = { clear: false, clears: 0, best: 0 });
@@ -2544,7 +2571,8 @@ function openLevelUp() {
   let ch;
   if (forced) ch = UPG.filter(u => u.jobPick && !!u.br === isBrushRun());
   else {
-    const av0 = cardPool(); const luck = av0.find(c => c.id === 'beginnerLuck'); const av = av0.filter(c => c.id !== 'beginnerLuck'); shuffle(av);
+    const av0 = cardPool(); const luck = av0.find(c => c.id === 'beginnerLuck'); const cross = av0.find(c => c.id === 'crossUpgrade');
+    const av = av0.filter(c => c.id !== 'beginnerLuck' && c.id !== 'crossUpgrade'); shuffle(av);
     const eo = evoOffer();
     if (!S.job) {   /* [수정] 전직 전: 기초 훈련 2종 확정 + (Lv.5 이하) 🍀 85% + 보조무기 보장 + 나머지 랜덤 */
       ch = av.filter(c => c.pre).slice(0, 2);
@@ -2553,7 +2581,11 @@ function openLevelUp() {
       for (const c of av) { if (ch.length >= 4) break; if (!ch.includes(c)) ch.push(c); }
       shuffle(ch);
     } else {
-      ch = av.slice(0, eo ? 3 : 4); if (eo) ch.unshift(evoCard(eo));   // 최대 4개 선택지 · 합체 진화 카드는 1번 칸
+      const hitCross = cross && Math.random() < 0.05;   /* Lv.10 이상 5% 확률 특수업그레이드! 출현 */
+      const needCnt = (eo ? 3 : 4) - (hitCross ? 1 : 0);
+      ch = av.slice(0, Math.max(0, needCnt));
+      if (hitCross) ch.unshift(cross);
+      if (eo) ch.unshift(evoCard(eo));
     }
   }
   if (!ch || !ch.length) {
@@ -2842,6 +2874,7 @@ function applyUp(id) {
   const prevTitle = weaponTitle();
   S.up[id] = (S.up[id] | 0) + 1;
   if (id === 'beginnerLuck') { S.pend--; closePop(); openBeginnerLuckSlot(); return; }   /* 🍀 슬롯 룰렛: 완료 버튼에서 남은 pend 처리 */
+  if (id === 'crossUpgrade') { S.pend--; closePop(); openCrossSkillPicker(); return; }   /* 🌟 교차 기본강화 선택 팝업 */
   if (id === 'jobTwin') S.job = 'twin'; else if (id === 'jobArrow') { S.job = 'arrow'; S.br.pull = 0; } else if (id === 'jobShotgun') S.job = 'shotgun'; else if (id === 'jobRifle') { S.job = 'rifle'; S.ammo = atlAmmoMax(); S.reload = 0; } else if (id === 'rfB') { S.ammo = atlAmmoMax(); S.reload = 0; }
   if (id === 'jobShotgun' || id === 'jobRifle') {   /* 기초 훈련 카드 흡수: 전직 직업에 따라 전용 업글 Lv.1 또는 영구 +10% */
     const sg = id === 'jobShotgun', pr = S.up.preReload | 0, pf = S.up.preFire | 0;
@@ -2861,7 +2894,7 @@ function applyUp(id) {
     S.bomb = 0.7; S.flash = 0.35; sfx('rescue');
     showPlaceBanner('✨ ' + nextTitle);
   }
-  if (S.pend > 0) openLevelUp(); else state = 'play';
+  if (S.pend > 0) openLevelUp(); else backToPlay();
 }
 
 function openEquipStatusPopup() {
@@ -2926,7 +2959,7 @@ function openEquipStatusPopup() {
         body.appendChild(card);
       });
 
-      const baseIds = ({ shotgun: ['sgKnock', 'sgCount', 'sgReload', 'sgRange'], rifle: ['rfRate', 'rfSpeed', 'rfTurn', 'rfRange'], twin: ['twCombo', 'twRate', 'twSize', 'twRange'], arrow: ['arRate', 'arSpeed', 'arRange', 'arCrit'] })[S.job];
+      const baseIds = [...({ shotgun: ['sgKnock', 'sgCount', 'sgReload', 'sgRange'], rifle: ['rfRate', 'rfSpeed', 'rfTurn', 'rfRange'], twin: ['twCombo', 'twRate', 'twSize', 'twRange'], arrow: ['arRate', 'arSpeed', 'arRange', 'arCrit'] })[S.job], ...(S.crossSkill ? [S.crossSkill] : [])];
       body.appendChild(el('div', '', '<div style="font-size:11px;font-weight:bold;color:#4a2c18;margin:6px 0 4px">◆ 전용 기본 업그레이드 (최대 Lv.4)</div>'));
       const grid = el('div', '');
       grid.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:4px;';
@@ -3063,10 +3096,10 @@ const r = el('div', 'row'); r.append(kc('retry', 110, startBattle), kc('home', 1
 const stat = () => {
   const a = atlStat(), sgLv = (S.sugarT > 0 ? (S.sugarStage | 0) : 0), base = Math.max(.06, (.52 - .07 * S.up.gun) / (TUNE.fireMul || 1)) * (S.rapidT > 0 ? .5 : 1);
   const fi = Math.max(.012, base / (1 + .04 * a.pump) / (1 + .12 * atlP('fire')) / (1 + .04 * (S.up.infFire | 0)) * (a.sg ? 1.15 : 1) / (a.rf ? 3.2 * (1 + .85 * (S.up.rfRate | 0)) : 1) / (S.musicT > 0 ? 1.25 + .1 * S.up.music : 1) / (1 + .15 * (S.up.preFire | 0)) / (1 + .1 * (S.up.permFire | 0)) / (1 + .14 * sgLv)
-    / (a.sg ? (1 + .08 * (S.up.sgReload | 0) + .06 * (S.up.sgB | 0)) : 1) / (a.rf ? (1 + .10 * (S.up.rfTurn | 0) + .10 * (S.up.rfB | 0)) : 1)
-    / (S.job === 'twin' ? (1 + .06 * (S.up.twA | 0) + .06 * (S.up.twD | 0)) : 1) / (S.job === 'arrow' ? (1 + .06 * (S.up.arCrit | 0) + .08 * (S.up.arA | 0) + .10 * (S.up.arD | 0)) : 1));   /* 보조 시너지: 연사 */
+    / (1 + .08 * (S.up.sgReload | 0) + (a.sg ? .06 * (S.up.sgB | 0) : 0)) / (1 + .10 * (S.up.rfTurn | 0) + (a.rf ? .10 * (S.up.rfB | 0) : 0)) / (a.sg ? (1 + .85 * (S.up.rfRate | 0)) : 1)
+    / (S.job === 'twin' ? (1 + .06 * (S.up.twA | 0) + .06 * (S.up.twD | 0)) : 1) / (S.job === 'arrow' ? (1 + .06 * (S.up.arCrit | 0) + .08 * (S.up.arA | 0) + .10 * (S.up.arD | 0)) : 1));   /* 교차 기본강화 포함 */
   return {
-    dmg:  1.1 *(1 + .25 * S.up.gun) * (1 + .12 * (S.up.palette | 0)) * (1 + .15 * atlP('atk')) * (1 + .05 * (S.up.infDmg | 0)) * (1 + .10 * (S.up.preFire | 0)) * (1 + .06 * sgLv) * (a.sg ? (1 + .07 * (S.up.sgKnock | 0) + .08 * (S.up.sgD | 0)) : 1) * (a.rf ? (1 + .08 * (S.up.rfA | 0)) : 1) * (S.job === 'twin' ? (1 + .07 * (S.up.twRate | 0) + .08 * (S.up.twSize | 0) + .08 * (S.up.twC | 0)) : 1) * (S.job === 'arrow' ? (1 + .08 * (S.up.arCrit | 0) + .08 * (S.up.arB | 0)) : 1) * (TUNE.dmgMul || 1) * (S.cafe === 'cake' ? 1.25 : 1) * (S.fever > 0 ? 2 : 1), fi: fi * (S.fever > 0 ? .5 : 1), a,
+    dmg:  1.1 *(1 + .25 * S.up.gun) * (1 + .12 * (S.up.palette | 0)) * (1 + .15 * atlP('atk')) * (1 + .05 * (S.up.infDmg | 0)) * (1 + .10 * (S.up.preFire | 0)) * (1 + .06 * sgLv) * (1 + .07 * (S.up.sgKnock | 0) + (a.sg ? .08 * (S.up.sgD | 0) : 0)) * (a.rf ? (1 + .08 * (S.up.rfA | 0)) : 1) * (S.job === 'twin' ? (1 + .07 * (S.up.twRate | 0) + .08 * (S.up.twSize | 0) + .08 * (S.up.twC | 0)) : 1) * (S.job === 'arrow' ? (1 + .08 * (S.up.arCrit | 0) + .08 * (S.up.arB | 0)) : 1) * (TUNE.dmgMul || 1) * (S.cafe === 'cake' ? 1.25 : 1) * (S.fever > 0 ? 2 : 1), fi: fi * (S.fever > 0 ? .5 : 1), a,
     shots: 1 + Math.floor(S.up.gun / 3),
     spd: TUNE.maxSpd * (OPT.easyMode ? 2 : 1) * (1 + .1 * S.up.boots) * (1 + .04 * (S.up.cape | 0)) * (1 + .04 * atlP('move')) * (S.boost > 0 ? 1.6 : 1) * (S.rapidT > 0 ? 1.25 : 1) * (S.cafe === 'carrot' ? 1.2 : 1) * (1 + .08 * sgLv) * (S.job === 'twin' ? (1 + .03 * (S.up.twRate | 0)) : 1) * (S.fever > 0 ? 2 : 1),
     mag: (78 + 36 * S.up.magnet) * (S.cafe === 'carrot' ? 1.4 : 1) * ((S.up.earlyMag | 0) > 0 && S.lvl < 15 ? 4 : 1)
@@ -3395,19 +3428,28 @@ function subweapons(dt, st) {
   }
   s.pc = s.pc.filter(p => !p.gone);
   // 안개 스프레이: 전방 광각 부채꼴 범위 채색 + 거리 비례 위력 (가까울수록 강타)
+  for (const e of s.en) if (e.mistT > 0) e.mistT -= dt;   // 💨 안개 취약 지속시간 감소
   if (s.up.spray > 0) {
     s.sprayT -= dt;
     if (s.sprayT <= 0) {
       const L = s.up.spray, tg = nearest(280), ang = tg ? Math.atan2(tg.y - s.py, tg.x - s.px) : s.mvAng;
-      s.sp.push({ ang, t: 0, dur: .9 + .1 * L, tick: 0, range: 105 + 18 * L, half: .76 + .06 * L });
+      s.sp.push({ ang, t: 0, dur: .9 + .1 * L, tick: 0, range: 125 + 22 * L, half: .76 + .06 * L, L, cloud: false });
       sfx('spray');
-      s.sprayT = Math.max(1.6, 3.4 - .3 * L);
+      s.sprayT = Math.max(1.4, 3.1 - .28 * L);
     }
   }
   for (const p of s.sp) {
     p.t += dt; p.tick -= dt;
+    const pL = p.L || s.up.spray || 1;
     for (let i = 0; i < 4; i++) { const a = p.ang + rnd(-p.half, p.half), v = rnd(60, p.range * 2.2);
       s.ps.push({ x: s.px + Math.cos(p.ang) * 10, y: s.py + Math.sin(p.ang) * 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: rnd(.25, .5), m: .5, c: `hsl(${rint(0, 360)},85%,78%)`, s: rnd(5, 11), k: 'mist' }); }
+    if (!p.cloud && p.t >= p.dur * .65) {   // 분사 65% 시점: 분사 끝 부근에 1.4초 잔류 무지개 구름 (최대 10개)
+      p.cloud = true;
+      if (s.pu && s.pu.reduce((n, u) => n + (u.spr ? 1 : 0), 0) < 10) {
+        const dd = p.range * .85;
+        s.pu.push({ x: s.px + Math.cos(p.ang) * dd, y: s.py + Math.sin(p.ang) * dd, l: 1.4, m: 1.4, r: 34 + 4 * pL, tick: 0, L: 0, rb: true, spr: true, dm: .3 });
+      }
+    }
     if (p.tick <= 0) {
       p.tick = .1;
       const cone = DCH.cone(s.px, s.py, p.ang, p.range, Math.min(1.5, p.half + .12));
@@ -3416,12 +3458,19 @@ function subweapons(dt, st) {
         if (d < p.range + e.r) {
           let hit; if (cone) hit = DCH.circleHitsCone(cone, e.x, e.y, e.r); else { let da = Math.atan2(dy, dx) - p.ang; da = Math.atan2(Math.sin(da), Math.cos(da)); hit = Math.abs(da) < p.half + .12; }
           if (hit) {
-            const falloff = 1.45 - 0.90 * clamp(d / p.range, 0, 1); // 가까울수록 1.45배, 사거리 끝은 0.55배
-            paintE(e, .1 * (1 + .25 * s.up.spray) * st.dmg * falloff); hitFx(e, e.x, e.y - e.r * .3, 'sp', 0);
+            const falloff = 1.80 - 0.95 * clamp(d / p.range, 0, 1); // 가까울수록 1.80배, 사거리 끝은 0.85배
+            paintE(e, .25 * (1 + .30 * pL) * st.dmg * falloff); hitFx(e, e.x, e.y - e.r * .3, 'sp', 0);
+            e.mistT = 2.5; e.mistMul = 1.20 + .05 * pL;   // 💨 맞은 적: 2.5초간 받는 채색 +(20+5L)%
           }
         }
       }
       DCH.free(cone);
+      if (s.ebu && s.ebu.length) for (const q of s.ebu) {   // 부채꼴 안의 적 어둠 투사체 → 즉시 소거 + 파스텔 물방울
+        if (!(q.l > 0)) continue; const dx = q.x - s.px, dy = q.y - s.py, d = Math.hypot(dx, dy);
+        if (d > p.range + (q.r || 0)) continue;
+        let da = Math.atan2(dy, dx) - p.ang; da = Math.atan2(Math.sin(da), Math.cos(da));
+        if (Math.abs(da) < p.half + .12) { q.l = 0; brSplash(q.x, q.y, 4, 100); }
+      }
     }
   }
   s.sp = s.sp.filter(p => p.t < p.dur);
@@ -3445,9 +3494,12 @@ const DCH = {
   circleHitsCone(cone, x, y, r) { const c = this.circle(x, y, r), h = this.hit(cone, c); this.free(c); return h; }
 };
 
+/* 3번째 중간보스 이후(4·5구역): 몬스터 체력은 그대로, 등장 수만 2배 (손맛) / 보스 체력 ×2.2 (시너지 폭발 구간 대응) */
+const LATE_SPAWN_MUL = 2, LATE_BOSS_HP_MUL = 2.2;
 function director(dt) {
   const s = S; if (s.bossWarn > 0) return;
   const sub = s.subStage || 1;
+  const late = sub >= 4 ? LATE_SPAWN_MUL : 1;
   if (s.feverDone && !s.bossSpawned) return;   /* 피버 종료 후 퇴장 대기 동안 신규 스폰 중지 */
   /* [수정] 구역 스폰 총량 한도(subCap) 대기 조건 제거 → 보스가 살아 있는 동안에만 일반 스폰을 억제 (1-2 무한 대기 버그 해결) */
   if (s.boss && !s.boss.dead) return;
@@ -3461,7 +3513,7 @@ function director(dt) {
       if (pool.length) {
         const z = s.camZ || 1, dist = Math.max(460, Math.hypot(W / 2, H / 2) / z + tv('spawnDist') - 80);
         const frontAng = s.moving ? s.mvAng : s.aim;
-        const cnt = Math.round(tv('ambushCnt') * [0, 0, 0.8, 1.4, 2.2, 3.2][Math.min(5, sub)]);
+        const cnt = Math.round(tv('ambushCnt') * [0, 0, 0.8, 1.4, 2.2, 3.2][Math.min(5, sub)] * late);
         for (let i = 0; i < cnt; i++) {
           const a = frontAng + rnd(-0.65, 0.65);
           spawn(pick(pool)[0], s.px + Math.cos(a) * (dist + rnd(-20, 45)), s.py + Math.sin(a) * (dist + rnd(-20, 45)));
@@ -3475,7 +3527,7 @@ function director(dt) {
     s.burstT -= dt;
     if (s.burstT <= 0 && !s.boss) {
       s.burstT = Math.max(12, 26 - sub * 3);
-      const cnt = [0, 0, 0, 14, 22, 32][Math.min(5, sub)];
+      const cnt = [0, 0, 0, 14, 22, 32][Math.min(5, sub)] * late;
       const z = S.camZ || 1, d = Math.max(560, Math.hypot(W / 2, H / 2) / z + tv('spawnDist'));
       for (let i = 0; i < cnt; i++) { const a = i / cnt * TAU; spawn(CUR_STAGE.swarm, s.px + Math.cos(a) * d, s.py + Math.sin(a) * d); }
     }
@@ -3485,8 +3537,8 @@ function director(dt) {
   let aliveCount = 0; for (let i = 0; i < s.en.length; i++) if (!s.en[i].dead) aliveCount++;
   const subMul = new Array(0, 0.45, 0.9, 1.8, 3.0, 4.8)[Math.min(5, sub)];
   const postLv = Math.max(0, s.lvl - 5);
-  const spF = (1 + tv('lvSpawnMul') / 100 * postLv) * subMul * Math.pow(stageF(), .5);
-  const minTarget = new Array(0, 8, 22, 55, 110, 190)[Math.min(5, sub)];
+  const spF = (1 + tv('lvSpawnMul') / 100 * postLv) * subMul * Math.pow(stageF(), .5) * late;
+  const minTarget = Math.min(200, new Array(0, 8, 22, 55, 110, 190)[Math.min(5, sub)] * late);
   const cdMin = new Array(0, 0.55, 0.25, 0.08, 0.04, 0.02)[Math.min(5, sub)];
   if (aliveCount < minTarget && s.spawnT > cdMin) s.spawnT = cdMin;
   if (s.spawnT > 0) return;
@@ -3494,7 +3546,7 @@ function director(dt) {
   const t = s.t;
   s.spawnT = Math.max(0.02, (1.1 - t * .004) / Math.max(0.3, TUNE.spawnMul || 1) / spF) * (s.boss ? 1.4 : 1) * (s.fever > 0 ? .5 : 1);
   const maxAlive = new Array(0, 12, 30, 55, 80, 100)[Math.min(5, sub)];
-  const capAlive = Math.min(110, Math.round(maxAlive * Math.max(1, TUNE.spawnMul || 1) * (s.fever > 0 ? 1.5 : 1)));
+  const capAlive = Math.min(late > 1 ? 200 : 110, Math.round(maxAlive * Math.max(1, TUNE.spawnMul || 1) * (s.fever > 0 ? 1.5 : 1) * late));
   if (aliveCount >= capAlive) return;
 
   const pool = CUR_STAGE.poolFn(t, sub);
@@ -3542,17 +3594,19 @@ function bossLogic(dt) {
     if (s.bossWarn <= 0) {
       showWarn(false);
       const kind = bossKindFor(sub);   // [변경] X-5 = 스테이지 보스(1:cat 2:fox 3:parrot 4:giraffe 5:tiger), X-1~4 = 중간보스
-      const bossNeed = [0, 42, 68, 105, 155, 190][Math.min(5, sub)]; // 초반 1-1~1-3 중간보스 체력 대폭 완화
+      const bossStF = Math.pow(1.11, Math.max(0, ((CUR_STAGE && CUR_STAGE.id) || 1) - 1)) * ((sub >= 5 && CUR_STAGE.isMainBoss && CUR_STAGE.id >= 10) ? 1.25 : 1);   /* 스테이지 진행에 따라 보스 체력 +11% 복리 (챕터 최종보스 ×1.25) — 기존엔 25스테이지도 190 고정 */
+      const bossNeed = Math.round([0, 42, 68, 105, 155, 190][Math.min(5, sub)] * bossStF * (sub >= 4 ? LATE_BOSS_HP_MUL : 1)); // 초반 1-1~1-3 중간보스 체력 대폭 완화
+      const bossSpd = 28 + sub * 2 + 2 * (chIdxB(CUR_STAGE));   /* 챕터마다 보스 이동속도 +2 */
     const chIdx = (CUR_STAGE.ch || Math.ceil((CUR_STAGE.id || 1) / 5)) - 1;
     const bn = BOSS_NAMES[chIdx], bd = (sub >= 5 && CUR_STAGE.isMainBoss) && A.boss && A.boss[bn];   // 오직 각 챕터 X-5(FINAL)의 5/5구역에서만 동료 보스 출현!
     if (bd && bd.shadow) {
       TYPES.boss_x = TYPES.boss_x || { size: 190, r: 46, need: 100, speed: 30, exp: 0 };
-      s.boss = spawn('boss_x', s.px, s.py - 340, { boss: true, img: bd.shadow, pure: bd.pure || null, bossName: bn, size: 150 + sub * 8, r: 46, need: bossNeed, speed: 28 + sub * 2, exp: 0, bPat: 0 });
+      s.boss = spawn('boss_x', s.px, s.py - 340, { boss: true, img: bd.shadow, pure: bd.pure || null, bossName: bn, size: 150 + sub * 8, r: 46, need: bossNeed, speed: bossSpd, exp: 0, bPat: 0 });
       if (s.boss) s.boss.introPending = true;   /* 낙하 착지 순간에 bossIntro() 실행 */
     } else
-    s.boss = kind ? spawn(kind, s.px, s.py - 340, { boss: true, size: 150 + sub * 8, r: 46, need: bossNeed, speed: 28 + sub * 2, exp: 0, bPat: 0 }) : null;
+    s.boss = kind ? spawn(kind, s.px, s.py - 340, { boss: true, size: 150 + sub * 8, r: 46, need: bossNeed, speed: bossSpd, exp: 0, bPat: 0 }) : null;
     if (!s.boss) { const fk = ['cat', 'bee', 'dog', 'pig', 'cow'].find(k => TYPES[k] && A.animals[k]) || Object.keys(TYPES).find(k => A.animals[k]);   /* 그래도 실패하면 아무 동물 스프라이트로 보스 생성 (보스가 통째로 사라지는 일 방지) */
-      if (fk) s.boss = spawn(fk, s.px, s.py - 340, { boss: true, size: 150 + sub * 8, r: 46, need: bossNeed, speed: 28 + sub * 2, exp: 0, bPat: 0 }); }
+      if (fk) s.boss = spawn(fk, s.px, s.py - 340, { boss: true, size: 150 + sub * 8, r: 46, need: bossNeed, speed: bossSpd, exp: 0, bPat: 0 }); }
       if (!s.boss) {   /* 보스 스폰 실패(에셋 없음): 5/5구역만 클리어 처리, 1~4구역은 다음 구역으로 안전하게 진행 */
         if (sub < 5) { s.subStage++; s.t = 0; s.bossSpawned = false; s.bossWarn = 0; s.stageBannerT = 3.0; growDecals(s.subStage); s.fever = 0; s.feverDone = false; s.feverClearT = 0; s.feverCombo = 0; s.feverFadeT = 0; } else winGame();
         return;
@@ -3563,6 +3617,7 @@ function bossLogic(dt) {
   }
 }
 
+const chIdxB = st => ((st && (st.ch || Math.ceil((st.id || 1) / 5))) || 1) - 1;
 function bossKindFor(sub) {
   const st = CUR_STAGE;
   let k = sub >= 5 ? st.boss.kind : (st.id === 1 ? SUB_BOSS_KIND[sub] : st.subBoss[sub - 1]);
@@ -3796,6 +3851,9 @@ function drawEbu(cx, cy) {
 const BOSS_SIGST = new Set(['claw', 'yarn', 'wisp', 'rhythm', 'beam', 'blizzard', 'hyper_dash', 'void_lance', 'shadow_tentacles']);
 const BOSS_NEWPAT = ['hyper_dash', 'void_lance', 'shadow_tentacles'];   /* 모든 보스 공용 신규 패턴 3종 (보스 스킬 3번째마다 순환) */
 const BOSS_SIG = { 1: ['claw', 'yarn'], 2: ['wisp'], 3: ['rhythm'], 4: ['beam'], 5: ['blizzard'] };
+/* 6~25 스테이지에도 고유 패턴 부여 (기존엔 1~5 스테이지만 있어 후반 보스가 공용 돌진/링/소환만 반복). 챕터 최종보스(X-5)는 3종, 나머지는 2종 */
+{ const pool = ['claw', 'yarn', 'wisp', 'rhythm', 'beam', 'blizzard'];
+  for (let n = 6; n <= 25; n++) BOSS_SIG[n] = n % 5 === 0 ? [pool[(n / 5) % 6], pool[(n / 5 + 2) % 6], pool[(n / 5 + 4) % 6]] : [pool[n % 6], pool[(n + 3) % 6]]; }
 const BSK = {
   ko: { claw: '🐾 2연속 할퀴기!', yarn: '🧶 어둠 털실 공!', wisp: '🔥 여우불 6연발!', rhythm: '🎵 리듬 장판 폭발!', beam: '⚡ 그림자 초장거리 빔!', blizzard: '❄️ 눈보라 기습 빙결창!', dash: '💢 돌진!', ring: '🌀 충격파!', summon: '👥 부하 소환!' },
   jp: { claw: '🐾 2連続ひっかき！', yarn: '🧶 やみの毛糸玉！', wisp: '🔥 きつね火6連！', rhythm: '🎵 リズム爆発！', beam: '⚡ 影の超ロングビーム！', blizzard: '❄️ 吹雪の奇襲氷槍！', dash: '💢 突進！', ring: '🌀 衝撃波！', summon: '👥 手下召喚！' },
@@ -4220,7 +4278,8 @@ function enemies(dt) {
      if (e.boss) {
       const subCur = s.subStage || 1;
       const earlyEase = subCur <= 2 ? 1.45 : subCur === 3 ? 1.25 : 1.0;
-      const bcd = (TUNE.bossCdMul || 1) * (e.cdMul || 1) * earlyEase; e.telA = null;
+      const stCd = Math.max(.78, 1 - .009 * (((CUR_STAGE && CUR_STAGE.id) || 1) - 1));   /* 후반 스테이지일수록 패턴 주기 단축 */
+      const bcd = (TUNE.bossCdMul || 1) * (e.cdMul || 1) * earlyEase * stCd; e.telA = null;
       if (e.cd <= 0 && !BOSS_SIGST.has(e.st) && e.st !== 'dash' && !(e.groggyT > 0)) {
         e.bN = (e.bN || 0) + 1;
         const sg = BOSS_SIG[CUR_STAGE.id];
@@ -5221,7 +5280,7 @@ function loadExtraAssets(T, jobs) {
       const cw = Math.floor(c.width / keys.length), ch = c.height;
       keys.forEach((k, idx) => {
         const cell = cnv(cw, ch); cell.getContext('2d').drawImage(c, idx * cw, 0, cw, ch, 0, 0, cw, ch);
-        dst[k] = islTrim(cell);
+        dst[k] = islTrim(cellClean(cell));
       });
     });
   };
@@ -6172,58 +6231,84 @@ function drawHud() {
   }
 }
 
-let _fogCv = null, _fogCache = null, _fogKey = '';
-function getBakedFog(sub, fogR, z) {
-  const rOut = Math.round(fogR * z), maxDim = sub === 5 ? 0.96 : (0.45 + (sub - 2) * 0.16);
+const SUB_FOG_RAD = new Array(0, 0, 270, 225, 185, 155);
+const SUB_FOG_DIM = new Array(0, 0, 0.22, 0.30, 0.38, 0.48);
+let _fogCache = null, _fogKey = null, _fogCv = null;   /* 안개 오버레이 캐시 (선언 누락으로 2구역 이상에서 매 프레임 ReferenceError → HUD 소실) */
+function getBakedFog(sub, fogR) {
+  const rOut = Math.max(60, Math.round(isFinite(fogR) && fogR > 0 ? fogR : 270));
+  sub = clamp(Math.floor(sub) || 1, 1, 5);
+  const maxDim = Math.min(1, Math.max(0, Number(SUB_FOG_DIM[sub]) || 0));
   const key = `${sub}_${rOut}`;
-  if (_fogCache && _fogKey === key) return _fogCache;
-  _fogKey = key;
-  const fw = W * 2, fh = H * 2;
+  if (_fogCache && _fogKey === key && _fogCache.width === W * 2) return _fogCache;
+  _fogKey = null;   /* 그리는 도중 예외가 나도 깨진 캐시를 재사용하지 않도록 완성 후에 키 기록 */
+  const fw = W * 2, fh = H * 2, cx = fw / 2, cy = fh / 2;
   const c = _fogCache || (_fogCache = cnv(fw, fh));
   c.width = fw; c.height = fh;
   const g = c.getContext('2d');
-  const gr = g.createRadialGradient(W, H, rOut * 0.55, W, H, rOut);
-  gr.addColorStop(0, 'rgba(10, 6, 20, 0)');
-  gr.addColorStop(0.7, `rgba(10, 6, 20, ${maxDim * 0.65})`);
-  gr.addColorStop(1, `rgba(10, 6, 20, ${maxDim})`);
+  const gr = g.createRadialGradient(cx, cy, rOut * 0.52, cx, cy, rOut);
+  gr.addColorStop(0, 'rgba(12, 8, 26, 0)');
+  gr.addColorStop(0.68, `rgba(12, 8, 26, ${maxDim * 0.62})`);
+  gr.addColorStop(1, `rgba(12, 8, 26, ${maxDim})`);
   g.fillStyle = gr;
   g.fillRect(0, 0, fw, fh);
+  _fogKey = key;
   return c;
 }
-function drawFogLayer(oc, fogImg, px, py) {
-  oc.drawImage(fogImg, Math.round(px - W), Math.round(py - H));
+function drawFogLayer(oc, fogImg, px, py, alpha) {
+  if (alpha <= 0.01) return;
+  const z = (S && S.camZ) || 1, dw = Math.round(fogImg.width * z), dh = Math.round(fogImg.height * z);
+  oc.save();
+  oc.globalAlpha = clamp(alpha, 0, 1);
+  oc.drawImage(fogImg, Math.round(px - dw / 2), Math.round(py - dh / 2), dw, dh);
+  oc.restore();
 }
 function drawShadowFog(cx, cy) {
-  const sub = S.subStage || 1, fogR = SUB_FOG[sub] ? SUB_FOG[sub] + 22 * (S.up.sun | 0) : 0;
-  const z = S.camZ || 1, px = (S.px - cx) * z, py = (S.py - cy) * z;
-  const fl = (S.up.flashlight | 0) > 0, R = fl ? flashR() * z : 0, half = 20 * Math.PI / 180;
-  const trails = (S.lightTrails && S.lightTrails.length) ? S.lightTrails : null;
-  const conePath = c => { c.beginPath(); c.moveTo(px, py); c.arc(px, py, R, S.aim - half, S.aim + half); c.closePath(); };
+  try { drawShadowFog0(cx, cy); } catch (e) { console.warn('[ABC fog]', e); try { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; } catch (e2) { } }
+}
+function drawShadowFog0(cx, cy) {
+  const s = S; if (!s) return;
+  const sub = clamp(Math.floor(s.subStage || 1), 1, 5);
+  const active = sub >= 2 && !(s.fogOffT > 0) && s.over !== 'clear';
+  const targetAlpha = active ? 1 : 0;
+  if (s.fogAlpha == null) s.fogAlpha = targetAlpha;
+  s.fogAlpha += (targetAlpha - s.fogAlpha) * 0.06;   /* 구역 전환·정화 시 어둠 농도 부드럽게 전환 */
+
+  const baseR = SUB_FOG_RAD[sub] || SUB_FOG_RAD[2];
+  const fogR = baseR + 22 * (s.up.sun | 0);
+  const z = s.camZ || 1, px = (s.px - cx) * z, py = (s.py - cy) * z;
+  if (!isFinite(px) || !isFinite(py) || !isFinite(fogR)) return;
+  let R = (s.up.flashlight | 0) > 0 ? flashR() * z : 0; if (!isFinite(R) || R < 0) R = 0;
+  const fl = (s.up.flashlight | 0) > 0 && R > 0, half = 20 * Math.PI / 180, aim = isFinite(s.aim) ? s.aim : 0;
+  const trails = (s.lightTrails && s.lightTrails.length) ? s.lightTrails.filter(lt => lt && isFinite(lt.x0 + lt.y0 + lt.x1 + lt.y1 + lt.r) && lt.m > 0) : null;
+  const conePath = c => { c.beginPath(); c.moveTo(px, py); c.arc(px, py, R, aim - half, aim + half); c.closePath(); };
 
   const drawGoldenGlow = () => {
-    if (!trails) return;
-    ctx.save(); ctx.lineCap = 'round';
-    for (const lt of trails) {
-      const f = clamp(lt.l / lt.m, 0, 1);
-      ctx.globalAlpha = 0.22 * f; ctx.strokeStyle = '#ffe066'; ctx.lineWidth = lt.r * 1.1 * z * f;
-      ctx.beginPath(); ctx.moveTo((lt.x0 - cx) * z, (lt.y0 - cy - 8) * z); ctx.lineTo((lt.x1 - cx) * z, (lt.y1 - cy - 8) * z); ctx.stroke();
-    }
-    ctx.restore();
+    if (!trails || !trails.length) return;
+    ctx.save();
+    try {
+      ctx.lineCap = 'round';
+      for (const lt of trails) {
+        const f = clamp(lt.l / lt.m, 0, 1);
+        ctx.globalAlpha = 0.22 * f; ctx.strokeStyle = '#ffe066'; ctx.lineWidth = Math.max(.1, lt.r * 1.1 * z * f);
+        ctx.beginPath(); ctx.moveTo((lt.x0 - cx) * z, (lt.y0 - cy - 8) * z); ctx.lineTo((lt.x1 - cx) * z, (lt.y1 - cy - 8) * z); ctx.stroke();
+      }
+    } finally { ctx.restore(); }
   };
 
-  if (!fogR || S.fogOffT > 0) {
-    if (fl) { ctx.save(); conePath(ctx); ctx.fillStyle = 'rgba(255,244,200,.10)'; ctx.fill(); ctx.restore(); }
+  if (s.fogAlpha <= 0.01) {
+    if (fl) { ctx.save(); try { conePath(ctx); ctx.fillStyle = 'rgba(255,244,200,.10)'; ctx.fill(); } finally { ctx.restore(); } }
     drawGoldenGlow();
     return;
   }
 
-  const fogImg = getBakedFog(sub, fogR, z);
-  if ((fl || trails) && ctx.canvas) {
+  const fogImg = getBakedFog(sub, fogR);
+  if ((fl || (trails && trails.length)) && ctx.canvas) {
     const cv = _fogCv || (_fogCv = cnv(W, H));
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const oc = cv.getContext('2d');
-    oc.clearRect(0, 0, W, H);
-    drawFogLayer(oc, fogImg, px, py);
+    oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalAlpha = 1; oc.globalCompositeOperation = 'source-over'; oc.clearRect(0, 0, W, H);
+    try {
+    drawFogLayer(oc, fogImg, px, py, s.fogAlpha);
     oc.globalCompositeOperation = 'destination-out';
     if (fl) { conePath(oc); oc.fillStyle = 'rgba(255,255,255,0.85)'; oc.fill(); }
     if (trails) {
@@ -6235,13 +6320,13 @@ function drawShadowFog(cx, cy) {
       }
       oc.globalAlpha = 1;
     }
-    oc.globalCompositeOperation = 'source-over';
+    } finally { oc.globalAlpha = 1; oc.globalCompositeOperation = 'source-over'; }
     ctx.drawImage(cv, 0, 0, W, H);
-    if (fl) { ctx.save(); conePath(ctx); ctx.fillStyle = 'rgba(255,244,200,.09)'; ctx.fill(); ctx.restore(); }
+    if (fl) { ctx.save(); try { conePath(ctx); ctx.fillStyle = 'rgba(255,244,200,.09)'; ctx.fill(); } finally { ctx.restore(); } }
     drawGoldenGlow();
     return;
   }
-  drawFogLayer(ctx, fogImg, px, py);
+  drawFogLayer(ctx, fogImg, px, py, s.fogAlpha);
 }
 
 // 렌더링용 몬스터 배열 재사용
@@ -6266,7 +6351,7 @@ function renderPlay() {
   if (!pDrawn) drawPlayer(cx, cy);
   drawAtlWorld(cx, cy, false); drawSlashes(cx, cy); drawBrushWorld(cx, cy); drawBullets(cx, cy); drawEbu(cx, cy); drawBossFx(cx, cy); drawPencils(cx, cy); drawFx(cx, cy);
   ctx.restore();
-  drawShadowFog(cx, cy); // 그림자 안개 시야 제한 오버레이
+  try { drawShadowFog(cx, cy); } catch (e) { console.warn('[ABC fog]', e); }   // 그림자 안개 시야 제한 오버레이 (예외가 나도 HUD는 계속 그린다)
   drawHpShadow();
   drawBombFx(); drawAmbientAir(); drawHud(); drawBonusArrows(); drawBossArrow(); drawChat();
 }
@@ -6349,7 +6434,7 @@ function renderPlay() {
     const stOps = el('div', ''); stOps.style.cssText = 'display:flex;gap:3px;';
     for (let lv = 0; lv <= 5; lv++) {
       const bt = el('button', '', String(lv)); bt.style.cssText = btnCss + ((OPT.clearedStage || 0) === lv ? 'background:#ff5c93;' : '');
-      bt.onclick = () => { OPT.clearedStage = lv; OPT.colorLv = Math.min(4, lv); ABC_SAVE.colorLv = OPT.colorLv; saveOpt(); saveGame(); applyColorStage(); render(); };
+      bt.onclick = () => { OPT.clearedStage = lv; OPT.colorLv = colorLvOf(lv); ABC_SAVE.colorLv = OPT.colorLv; saveOpt(); saveGame(); applyColorStage(); render(); };
       stOps.appendChild(bt);
     }
     stRow.appendChild(stOps); b.appendChild(stRow);
@@ -6636,6 +6721,9 @@ function renderLobby() {
     const n = A.lobby.length, fps = M.lobbyFps || 6;
     const idx = Math.floor(T * fps) % n;
     cover(A.lobby[idx]);
+    if ((OPT.clearedStage | 0) === 4 && (OPT.colorLv | 0) === 3 && A.lobbies && A.lobbies[4] && A.lobbies[4].length) {   /* 1-4 클리어: 3단계 + 풀컬러를 반반 블렌드 */
+      const l4 = A.lobbies[4]; ctx.save(); ctx.globalAlpha = .5; cover(l4[Math.floor(T * fps) % l4.length]); ctx.restore();
+    }
   }
   else {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffe8f5'); g.addColorStop(1, '#fff8e2');
@@ -6694,6 +6782,30 @@ function islKey(c, strong) {   // r<95 && g>195 && b<95 → 투명 / strong(obje
     }
   }
   x.putImageData(id, 0, 0); return c;
+}
+/* 시트를 칸으로 자를 때 옆 칸 캐릭터의 꼬리·날개 조각이 딸려 들어오는 문제 방지:
+   칸의 좌우(위아래) 가장자리에 닿아 있으면서 가장 큰 덩어리보다 훨씬 작은 조각은 지운다 */
+function cellClean(c) {
+  const w = c.width, h = c.height, x = c.getContext('2d', { willReadFrequently: true }), id = x.getImageData(0, 0, w, h), d = id.data;
+  const lab = new Int32Array(w * h), area = [0], edge = [0]; let n = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (lab[i] || d[i * 4 + 3] <= 12) continue;
+    n++; let a = 0, ed = 0; const st = [i]; lab[i] = n;
+    while (st.length) {
+      const k = st.pop(); a++; const px = k % w, py = (k / w) | 0;
+      if (px === 0 || px === w - 1 || py === 0 || py === h - 1) ed = 1;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = px + dx, ny = py + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const q = ny * w + nx; if (!lab[q] && d[q * 4 + 3] > 12) { lab[q] = n; st.push(q); }
+      }
+    }
+    area.push(a); edge.push(ed);
+  }
+  if (n < 2) return c;
+  let big = 0; for (let i = 1; i <= n; i++) if (area[i] > big) big = area[i];
+  let cut = 0;
+  for (let i = 0; i < w * h; i++) { const l = lab[i]; if (l && edge[l] && area[l] < big * .25) { d[i * 4 + 3] = 0; cut++; } }
+  if (cut) x.putImageData(id, 0, 0); return c;
 }
 function islTrim(c) {   // 투명 여백 제거 (발 기준 정렬을 정확히)
   const w = c.width, h = c.height, d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
@@ -8150,7 +8262,7 @@ function islAction() {
   if (s.id === 'pandaPuzzle') { pandaPuzzle(); return; }
   if (s.id === 'penguin2048') { penguin2048(); return; }
   if (s.id === 'neonMine') { neonMine(); return; }
-  if (s.id === 'forgePopup') { forgePopup(); return; }
+  if (s.id === 'forgePopup') { caveMenuPopup(); return; }
   if (s.id === 'marbleGame') { marbleGame(); return; }
   if (s.id === 'atelier') { atelierPopup(); return; }
   if (s.id === 'cafe') { cafePopup(); return; }
@@ -9392,6 +9504,7 @@ UPG.forEach(u => { if (Object.getOwnPropertyDescriptor(u, 'name')) return; Objec
 const SUB_IDS = ['pencil', 'spray', 'cotton'], SUB_CAP = 3;   // 직접 공격·제어형 보조무기는 최대 3종류
 const UP_TXT = {   // id: { ko:[이름, 설명, (레벨업 설명)], jp:[…], en:[…] }
   beginnerLuck: { ko: ['🍀 초심자의 행운', '[Lv.5 이하 1회 한정] 슬롯을 돌려 무작위 스킬 1종이 즉시 +2레벨 상승해요!'], jp: ['🍀 初心者のラッキー', '[Lv.5以下1回限定] スロットを回してランダムなスキル1つが即+2レベル！'], en: ["🍀 Beginner's Luck", '[Lv.5 or below, once] Spin the slot: a random skill instantly gains +2 levels!'] },
+  crossUpgrade: { ko: ['🌟 특수업그레이드!', '[Lv.10+ 희귀 5%] 상대 총기(산탄↔라이플)의 기본 강화 1개를 선택해 이번 판 내 무기와 함께 강화해요!'], jp: ['🌟 特殊アップグレード！', '[Lv.10+ 5%] 相手銃器（散弾↔ライフル）の基本強化1つを選んで今回の戦闘中ずっと強化！'], en: ['🌟 Special Upgrade!', '[Lv.10+ 5%] Pick 1 base upgrade from the other gun (Shotgun↔Rifle) and upgrade it all stage!'] },
   preReload: { ko: ['🔁 기초 재장전 훈련','재장전 속도 +20% · [Lv.5 전직 전 1회 한정]'], jp: ['🔁 基礎リロード訓練','リロード速度+20%・[Lv.5転職前に1回限定]'], en: ['🔁 Basic Reload Training','Reload speed +20% · [once, before the Lv.5 job change]'] },
   preFire: { ko: ['⚡ 기초 연사 & 탄속 훈련','연사 +15% · 탄속 +20% · 데미지 +10% · [전직 전 1회]'], jp: ['⚡ 基礎連射＆弾速訓練','連射+15%・弾速+20%・攻撃+10%・[転職前1回]'], en: ['⚡ Basic Rapid-Fire Training','Fire rate +15% · bullet speed +20% · dmg +10% · [once]'] },
   expUp: { ko: ['🌟 반짝별 주머니','경험치 별 획득량 +5%/Lv (최대 Lv.5)'], jp: ['🌟 きらきら星のポーチ','経験値の星の獲得量+5%/Lv（最大Lv.5）'], en: ['🌟 Twinkle Star Pouch','Star EXP gain +5%/Lv (max Lv.5)'] },
@@ -9451,6 +9564,7 @@ Object.assign(UP_TXT, {   /* 🖌️ 대왕 붓 */
 for (const lg of ['ko', 'jp', 'en']) for (const [id, t] of Object.entries(UP_TXT)) I18N[lg].upg[id] = t[lg];
 const UP_DETAIL = {
   beginnerLuck: () => `[Lv.5 이하 1회 한정] 슬롯을 돌려 무작위 스킬 1종이 즉시 +2레벨 상승해요!`,
+  crossUpgrade: () => `[Lv.10+ 희귀 5%] 상대 총기(산탄↔라이플)의 기본 강화 4종 중 1개를 골라 Lv.1 획득 & 이번 판 내내 추가 레벨업 가능!`,
   preBrushDmg: () => `[전직 전 한정] 붓 공격력 +15% (전직 후에도 영구 계승!)`,
   preBrushSpd: () => `[전직 전 한정] 붓 공격 속도 +15% (전직 후에도 영구 계승!)`,
   jobTwin:    () => `[주무기 전직] 아크릴 쌍검붓! 양옆에 떠 있는 왼붓·오른붓이 번갈아 공중을 가르며 찌르는 근접 콤보형 · 가까울수록 강타`,
@@ -9472,7 +9586,7 @@ const UP_DETAIL = {
   arB:        l => `[B] ⭐ 별빛 유도 붓살: 각기 다른 적을 휘어지며 추적 · 선회력 +${40 * l}% → +${40 * (l + 1)}% · 최대 1.4초 추적 후 착지 · 황금 별가루 궤적 · 보조: 채색 +${8*l}%→+${8*(l+1)}% · 화살 속도 +${10*l}%→+${10*(l+1)}%`,
   arC:        l => `[C] 💎 수정 관통 붓창: 비행 속도 증가 · 일직선상 ${l + 2}마리 관통 (관통할 때마다 다음 적 피해 85%) · 보조: 화살 속도 +${12*l}%→+${12*(l+1)}% · 치명타 확률 +${4*l}%p→+${4*(l+1)}%p`,
   arD:        l => `[D] ⚡ 섬광 직선 화살: 포물선 없는 초고속 직선 · 탄속 +${45 * l}%→+${45 * (l + 1)}% · 사거리 +${25 * l}%→+${25 * (l + 1)}% · 채색 위력 +${25 * l}%→+${25 * (l + 1)}% · 보조: 연사 +${10*l}%→+${10*(l+1)}%`,
-  spray:      l => `전방 광각 부채꼴 안개 분사! 가까울수록 최대 145% 강타(끝 55%) · 사거리 ${105 + 18 * l}→${105 + 18 * (l + 1)}px, 지속 ${(0.9 + 0.1 * l).toFixed(1)}→${(0.9 + 0.1 * (l + 1)).toFixed(1)}초, 위력 +${25 * l}%→+${25 * (l + 1)}%`,
+  spray:      l => `강력 광각 안개 분사(근접 180% 강타) + 적 탄환 녹이기 + 잔류 무지개 구름! 맞은 적 2.5초간 받는 피해 +${20 + 5 * (l + 1)}% · 사거리 ${125 + 22 * (l + 1)}px`,
   cotton:     l => `이동 경로에 35% 둔화+채색 솜사탕 구름 생성! 반경 ${20 + 3 * l}→${20 + 3 * (l + 1)}px, 지속 ${(3 + 0.5 * l).toFixed(1)}→${(3 + 0.5 * (l + 1)).toFixed(1)}초, 채색 +${20 * l}%→+${20 * (l + 1)}%`,
   heart:      l => `최대 체력 +1칸 & 1칸 즉시 회복! 비눗방울 보호막 자동 재생 주기 ${l ? (25 - 2 * (l - 1)) + '초' : '없음'} → ${25 - 2 * l}초`,
   boots:      l => `이동 속도 +${10 * l}%→+${10 * (l + 1)}%, 이동 중 물감 팡!(치명타) 확률 +${5 * l}%→+${5 * (l + 1)}%`,
@@ -9519,6 +9633,7 @@ UPG.push(...[
   { id: 'expUp', max: 5, emoji: '🌟' }, { id: 'earlyMag', max: 1, emoji: '🌠' }, { id: 'flashlight', max: 4, emoji: '🔦' }, { id: 'palette', max: 4, emoji: '🎨' }, { id: 'macaron', max: 4, emoji: '🧁' }, { id: 'cape', max: 4, emoji: '💫' },
   { id: 'preReload', max: 1, emoji: '🔁', pre: true }, { id: 'preFire', max: 1, emoji: '⚡', pre: true },
   { id: 'beginnerLuck', max: 1, emoji: '🍀' },
+  { id: 'crossUpgrade', max: 1, emoji: '🌟' },
   { id: 'jobShotgun', max: 1, emoji: '🫧', jobPick: true }, { id: 'jobRifle', max: 1, emoji: '🎯', jobPick: true },
   { id: 'sgKnock', max: 4, emoji: '💨', job: 'shotgun' }, { id: 'sgCount', max: 4, emoji: '🔫', job: 'shotgun' }, { id: 'sgReload', max: 4, emoji: '🔁', job: 'shotgun' }, { id: 'sgRange', max: 4, emoji: '📏', job: 'shotgun' },
   { id: 'sgA', max: 3, emoji: '🔵', job: 'shotgun' }, { id: 'sgB', max: 3, emoji: '🏀', job: 'shotgun' }, { id: 'sgC', max: 3, emoji: '🔥', job: 'shotgun' }, { id: 'sgD', max: 3, emoji: '🫧', job: 'shotgun' },
@@ -9545,11 +9660,13 @@ function cardPool() {   // 색연필 드릴 잠금 · 보조무기 Lv.2부터 �
     if (isBrushRun() ? GUN_ONLY.has(u.id) || /^(sg|rf)/.test(u.id) && u.job : u.br) return false;   // 무기별 카드 풀 분리
     /* [수정] 보조무기(spray/cotton/pencil)는 Lv.2 첫 레벨업부터 등장 (Lv.5 전직 대기 제한 해제) */
     if (u.id === 'beginnerLuck') return S.lvl <= 5 && !S.job && !(S.up.beginnerLuck | 0);   /* 🍀 단 1회 한정 */
+    if (u.id === 'crossUpgrade') return S.lvl >= 10 && (S.job === 'shotgun' || S.job === 'rifle') && !S.crossSkill && !(S.up.crossUpgrade | 0);
     if (u.pre && S.job) return false;   // 기초 재장전/연사 훈련은 전직 전 1회 한정
     if (u.id === 'earlyMag' && S.lvl >= 13) return false;   // 견습 모자는 Lv.13 미만에서만
     const isPart = /^(sg|rf|tw|ar)[ABCD]$/.test(u.id);
     const cap = (isPart && !hasEvo2) ? 2 : u.max;
-    return !u.jobPick && (S.up[u.id] | 0) < cap && (!u.job || u.job === S.job) && !(SUB_IDS.includes(u.id) && !(S.up[u.id] > 0) && own >= SUB_CAP);
+    const jobOk = !u.job || u.job === S.job || u.id === S.crossSkill;
+    return !u.jobPick && (S.up[u.id] | 0) < cap && jobOk && !(SUB_IDS.includes(u.id) && !(S.up[u.id] > 0) && own >= SUB_CAP);
   });
 }
 const JOBT = {
@@ -9623,7 +9740,7 @@ function evoCard(key) {
 /* ---------- 🍀 초심자의 행운: 코믹 슬롯 룰렛 ---------- */
 function openBeginnerLuckSlot() {
   const cands = cardPool().filter(u => !u.pre && !u.jobPick && !u.evoKey && u.id !== 'beginnerLuck' && (S.up[u.id] | 0) + 2 <= u.max);
-  if (!cands.length) { S.up.beginnerLuck = 1; if (S.pend > 0) openLevelUp(); else state = 'play'; return; }
+  if (!cands.length) { S.up.beginnerLuck = 1; if (S.pend > 0) openLevelUp(); else backToPlay(); return; }
   shuffle(cands);
   const renderSlot = (rowEl, u, isMid) => {
     const ic9 = upgIconCanvas(u), src = ic9 ? U(ic9) : (u.icon && (u.icon === 'gun' ? U(A.wpn.gun) : U(A.upg[u.icon])));
@@ -9673,7 +9790,7 @@ function openBeginnerLuckSlot() {
     btn.disabled = false; btn.style.opacity = '1'; btn.textContent = '✨ 받기 완료!'; btn.style.background = '#35c27a';
     const doneAll = () => {
       sfx('pick'); closePop(); showPlaceBanner(`🍀 ${nm} +2Lv!`);
-      if (S.pend > 0) openLevelUp(); else state = 'play';
+      if (S.pend > 0) openLevelUp(); else backToPlay();
     };
     btn.onclick = doneAll;
     win.onclick = doneAll;
@@ -9681,13 +9798,41 @@ function openBeginnerLuckSlot() {
   win.onclick = req; btn.onclick = req;
   draw(); openPop(p); tm = setTimeout(tick, 55);
 }
+function openCrossSkillPicker() {
+  const isSg = S.job === 'shotgun';
+  const ids = isSg ? ['rfRate', 'rfSpeed', 'rfTurn', 'rfRange'] : ['sgKnock', 'sgCount', 'sgReload', 'sgRange'];
+  const p = panel(isSg ? '🌟 특수업그레이드! (라이플 강화 선택)' : '🌟 특수업그레이드! (산탄 강화 선택)', true, 'bg-battle');
+  p.style.cssText += 'width:338px!important;padding:16px 12px 14px!important;';
+  const sub = el('div', '', '1개를 선택하면 Lv.1 획득 후 이번 스테이지에서 계속 강화할 수 있어요!');
+  sub.style.cssText = 'font-size:10.5px;font-weight:bold;color:#181226;margin-bottom:8px;word-break:keep-all;';
+  p.appendChild(sub);
+
+  ids.forEach(cid => {
+    const u = UPG.find(x => x.id === cid); if (!u) return;
+    const card = el('div', 'card');
+    card.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;cursor:pointer;text-align:left;';
+    const ic9 = upgIconCanvas(u), src = ic9 ? U(ic9) : '';
+    const icHtml = src ? `<img src="${src}" style="width:32px;height:32px;object-fit:contain;flex-shrink:0">` : `<span style="font-size:22px">${u.emoji || '✨'}</span>`;
+    card.innerHTML = `${icHtml}<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:bold;color:#c23b75">${u.name} <span style="color:#181226;font-size:10px">(Lv.1 ~ 4)</span></div><div style="font-size:9.5px;color:#3d2817;line-height:1.25;word-break:keep-all">${u.d(0)}</div></div>`;
+    card.onclick = () => {
+      sfx('lvl'); vib(35);
+      S.crossSkill = cid;
+      S.up[cid] = 1;
+      closePop();
+      showPlaceBanner(`🌟 ${u.name} 해금!`);
+      if (S.pend > 0) openLevelUp(); else backToPlay();
+    };
+    p.appendChild(card);
+  });
+  openPop(p);
+}
 function applyEvo(key) {   // 플레이어가 직접 선택해야 진화
   S.evo = key; S.pend--; closePop();
   S.bomb = .9; S.flash = .45; S.shake = .25; sfx('rescue');
   for (let i = 0; i < 7; i++) S.ps.push({ x: S.px, y: S.py, vx: 0, vy: 0, l: .5 + i * .08, m: .5 + i * .08, c: RAINBOW[i], s: 50 + i * 24, k: 'ring' });
   burst(S.px, S.py, 30, true);
   showPlaceBanner('✨ ' + weaponTitle());
-  if (S.pend > 0) openLevelUp(); else state = 'play';
+  if (S.pend > 0) openLevelUp(); else backToPlay();
 }
 function weaponTitle() {   // 직접 선택해 진화한 S.evo 만 합체 무기명으로 표시 (자동 합체 없음)
   const T_ = JT(); if (!S || !S.job) return isBrushRun() ? T_.brBase : T_.base;
@@ -11072,25 +11217,30 @@ function atlFire(dt, st) {
   let diff = 0; if (want != null) { diff = Math.atan2(Math.sin(want - s.aim), Math.cos(want - s.aim)); s.aim += clamp(diff, -turn * dt, turn * dt); diff = Math.atan2(Math.sin(want - s.aim), Math.cos(want - s.aim)); }
   const amax = atlAmmoMax(); if (s.ammo == null) { s.ammo = amax; s.ammoMax = amax; }
   if (amax > s.ammoMax) { s.ammo += amax - s.ammoMax; } s.ammoMax = amax; s.ammo = Math.min(s.ammo, amax);
-  const rfRelBonus = a.rf ? (1 + .12 * (U.rfRate | 0) + .10 * (U.rfTurn | 0) + .15 * (U.rfB | 0)) : 1;
-  const relSpd = (1 + .05 * a.spring + .12 * atlP('fire') + .04 * (U.infFire | 0) + .1 * s.up.reloadaim + .35 * (U.sgReload | 0)) * rfRelBonus * (s.musicT > 0 ? 1.25 + .1 * U.music : 1) * (a.rf && E('A', 'B') ? 2 : 1) * (1 + .2 * (U.preReload | 0)) * (1 + .1 * (U.permReload | 0)) * (a.sg ? (1 + .08 * (U.sgCount | 0) + .10 * (U.sgC | 0)) : 1);
-  if (s.reload > 0) { s.reload -= dt * relSpd; if (s.reload <= 0) { s.reload = 0; s.ammo = amax; sfx('pick'); } }
-  s.fireT -= dt;
-  const bspd = 200 * (TUNE.buSpdMul || 1) * (1 + .2 * (U.preFire | 0)) * (a.sg ? 1.5 * (1 + .12 * sgR + .08 * (U.sgC | 0)) : a.rf ? 2.0 * (1 + .22 * (U.rfSpeed | 0)) * (1 + .08 * (U.rfRate | 0) + .12 * (U.rfA | 0) + .10 * (U.rfC | 0)) : 1);
+  const rfRelBonus = (1 + .12 * (U.rfRate | 0) + .10 * (U.rfTurn | 0) + .15 * (U.rfB | 0));
+  const relSpd = (1 + .05 * a.spring + .12 * atlP('fire') + .04 * (U.infFire | 0) + .1 * s.up.reloadaim + .35 * (U.sgReload | 0)) * rfRelBonus * (s.musicT > 0 ? 1.25 + .1 * U.music : 1) * (a.rf && E('A', 'B') ? 2 : 1) * (1 + .2 * (U.preReload | 0)) * (1 + .1 * (U.permReload | 0)) * (1 + .08 * (U.sgCount | 0) + .10 * (U.sgC | 0));
   const stationary = !s.moving && Math.hypot(s.pvx, s.pvy) < 12;
+  const sprayFire = a.rf && stationary && (U.rfD | 0) > 0;
+  if (s.reload > 0) {
+    if (s.tacRel && (s.target || sprayFire) && s.ammo > 0) { s.reload = 0; s.tacRel = false; }   /* 전술 재장전 중 적 접근 시 남은 탄환 즉시 사격! */
+    else { s.reload -= dt * relSpd; if (s.reload <= 0) { s.reload = 0; s.tacRel = false; s.ammo = amax; sfx('pick'); } }
+  } else if (!s.target && !sprayFire && s.ammo < amax && !(s.sgQ && s.sgQ.length)) {
+    s.reloadMax = tv('reloadSec'); s.reload = s.reloadMax; s.tacRel = true;   /* 사거리 내 적이 없으면 최대 탄환 준비를 위해 자동 재장전 */
+  }
+  s.fireT -= dt;
+  const bspd = 200 * (TUNE.buSpdMul || 1) * (1 + .2 * (U.preFire | 0)) * (a.sg ? 1.5 * (1 + .12 * sgR + .08 * (U.sgC | 0)) * (1 + .08 * (U.rfRate | 0)) : a.rf ? 2.0 * (1 + .22 * (U.rfSpeed | 0)) * (1 + .08 * (U.rfRate | 0) + .12 * (U.rfA | 0) + .10 * (U.rfC | 0)) : 1);
   const volley = (tg) => {
     const base0 = tg ? Math.atan2(tg.y - s.py, tg.x - s.px) : s.aim;
     const A_ = a.sg ? U.sgA | 0 : 0, B_ = a.sg ? U.sgB | 0 : 0, D_ = a.sg ? U.sgD | 0 : 0, pA = a.rf ? U.rfA | 0 : 0, pC = a.rf ? U.rfC | 0 : 0, pD = a.rf ? U.rfD | 0 : 0;
-    const n = a.sg ? 3 + 2 * (U.sgCount | 0) : st.shots;
-    // 산탄: 3→5→7→9발로 늘어나도 부채꼴이 너무 벌어지지 않게(최대 약 30도) 압축
-    const baseSpread = a.sg ? Math.min(0.54, 0.18 + 0.045 * n) / (1 + 0.12 * sgR) : 0;
-    const sp = a.sg ? (n > 1 ? baseSpread / (n - 1) : 0) : a.rf ? 0 : .17;
-    const life = a.sg ? .363 * (1 + .35 * sgR) * sgBMul : a.rf ? .90 * (1 + .15 * rfR) * (1 + .06 * (U.rfSpeed | 0)) : 1.1;
-    let dm = st.dmg * (a.sg ? 1.15 : a.rf ? 1.1 * (1 + .08 * (U.rfSpeed | 0)) : 1); dm *= 1 + .45 * A_;
+    const n = a.sg ? 3 + 2 * (U.sgCount | 0) : (st.shots + 2 * (U.sgCount | 0));   /* 교차 스킬: 라이플도 sgCount 선택 시 다발 발사 적용 */
+    const baseSpread = (a.sg || (U.sgCount | 0) > 0) ? Math.min(0.54, 0.18 + 0.045 * n) / (1 + 0.12 * sgR) : 0;
+    const sp = n > 1 ? (baseSpread ? baseSpread / (n - 1) : .14) : 0;
+    const life = (a.sg ? .363 * (1 + .35 * sgR) * sgBMul : a.rf ? .90 * (1 + .15 * rfR) * (1 + .06 * (U.rfSpeed | 0)) : 1.1) * (a.sg ? (1 + .06 * (U.rfSpeed | 0)) : (1 + .35 * sgR));
+    let dm = st.dmg * (a.sg ? 1.15 * (1 + .08 * (U.rfSpeed | 0)) : a.rf ? 1.1 * (1 + .08 * (U.rfSpeed | 0)) : 1); dm *= 1 + .45 * A_;
     const gold = pD > 0 && stationary; if (gold) dm *= [1.4, 1.75, 2.1][pD - 1];
-    const isFirstCrit = a.rf && (U.rfTurn | 0) > 0 && s.firstShot;
+    const isFirstCrit = (U.rfTurn | 0) > 0 && s.firstShot;
     if (isFirstCrit) s.firstShot = false;
-    const rbwSeq = (a.rf && ev.length >= 3 && E('B', 'D')) ? (s.rbwIdx = ((s.rbwIdx || 0) + 1) % 7) : -1; // 고정포대(BD) 포함 3합체 이상: 발사마다 빨→주→노→초→파→남→보 순환
+    const rbwSeq = (a.rf && ev.length >= 3 && E('B', 'D')) ? (s.rbwIdx = ((s.rbwIdx || 0) + 1) % 7) : -1;
     const evf = ev ? { rbw: a.rf && E('A', 'B'), rbwSeq, prism: a.rf && E('A', 'C'), rail: a.rf && E('A', 'D') && stationary, split: a.rf && E('B', 'C'), stack: a.rf && E('C', 'D'),
       shock: false, kn2: false, multi: false, acc: a.sg && E('B', 'C'), trapAll: a.sg && E('B', 'D'), baby: a.sg && E('B', 'D'), pop15: a.sg && E('C', 'D'), chain: a.sg && ev.includes('B') && ev.includes('C') && ev.includes('D') } : null;
     if (evf && evf.rail) dm *= 2.5;
@@ -11099,11 +11249,11 @@ function atlFire(dt, st) {
       const an = base0 + (k - (n - 1) / 2) * sp + (a.rf ? rfSpread : rnd(-.02, .02));
       s.bu.push({ x: s.px + Math.cos(an) * 12, y: s.py + Math.sin(an) * 12, vx: Math.cos(an) * bspd, vy: Math.sin(an) * bspd, l: life, dmg: dm, img: rint(0, Math.max(0, (A.bubble.length || 8) - 1)),
         sz: (1 + .12 * a.xl) * (1 + .3 * A_), hr: 5 * (1 + .3 * A_), bub: false, pl: pA ? pA + 1 : 1, bn: a.sg ? B_ : pC, rf: !!a.rf, sg: !!a.sg,
-        kn: (a.sg ? 1.15 * (1 + .45 * (U.sgKnock | 0)) : 1) * (evf && evf.kn2 ? 2 : 1), knWave: a.sg ? (U.sgKnock | 0) : 0,
-        stn: (TUNE.stunDur ?? .22) + (a.sg ? .05 + .06 * (U.sgKnock | 0) : 0), cage: (evf && evf.trapAll) ? Math.max(D_, 1) : D_, gold, big: A_ > 0, evf, rail: !!(evf && evf.rail),
+        kn: (a.sg ? 1.15 : 1) * (1 + .45 * (U.sgKnock | 0)) * (evf && evf.kn2 ? 2 : 1), knWave: U.sgKnock | 0,
+        stn: (TUNE.stunDur ?? .22) + ((U.sgKnock | 0) > 0 ? .05 + .06 * (U.sgKnock | 0) : 0), cage: (evf && evf.trapAll) ? Math.max(D_, 1) : D_, gold, big: A_ > 0, evf, rail: !!(evf && evf.rail),
         forceCrit: isFirstCrit, rfSpdLv: U.rfSpeed | 0, rfRngLv: rfR, ox: s.px, oy: s.py });
     }
-    if (a.sg && A_ > 0 && E('A', 'C')) {   // 🚂 AC: 점사 1발마다 유탄도 함께 투척 (직전과 다른 적 우선)
+    if (a.sg && A_ > 0 && E('A', 'C')) {
       const gt = nearestEx(300 * rngMul, s.lastGrTg) || s.target; if (gt) { s.lastGrTg = gt; lobSg(gt, A_); }
     }
   };
@@ -11112,14 +11262,13 @@ function atlFire(dt, st) {
     for (const q of s.sgQ) { q.t -= dt; if (q.t <= 0) { q.done = true; if (s.target) { const tg2 = nearestEx(300 * rngMul, s.lastTg) || s.target; s.lastTg = tg2; volley(tg2); s.muzzle = .08; sfx('shoot'); } } }
     s.sgQ = s.sgQ.filter(q => !q.done);
   }
-  const sprayFire = a.rf && stationary && (U.rfD | 0) > 0;
   if ((s.target || sprayFire) && s.fireT <= 0 && !(s.reload > 0) && s.ammo > 0 && (sprayFire || Math.abs(diff) < .14)) {
     const evBD = a.rf && stationary && E('B', 'D');
     s.fireT = st.fi / (a.rf && E('A', 'B') ? 1.4 : 1) / (evBD ? 1.5 : 1) / (a.rf && stationary && (U.rfD | 0) > 0 ? 1 + .15 * (U.rfD | 0) : 1); s.muzzle = .08; sfx('shoot'); if (!(evBD && Math.random() < .5)) s.ammo--;
     s.lastTg = s.target; volley();
     if (a.sg && E('A', 'C')) { const fx_ = s.px + Math.cos(s.aim) * 34, fy_ = s.py + Math.sin(s.aim) * 34; s.ps.push({ x: fx_, y: fy_, vx: 0, vy: 0, l: .35, m: .35, c: '#ffd0ea', s: 40, k: 'ring' }, { x: fx_, y: fy_, vx: 0, vy: 0, l: .5, m: .5, c: '#c8e7ff', s: 62, k: 'ring' }); }
     const nb = a.sg ? (U.sgC | 0) : 0; for (let i = 1; i <= nb; i++) s.sgQ.push({ t: .09 * i }); s.fireT += nb * .09;
-    if (s.ammo <= 0) { s.reloadMax = tv('reloadSec'); s.reload = s.reloadMax; }
+    if (s.ammo <= 0) { s.reloadMax = tv('reloadSec'); s.reload = s.reloadMax; s.tacRel = false; }
   }
 }
 function nearestEx(maxd, ex) {   // ex 를 제외한 가장 가까운 적 (분산 조준)
@@ -11313,7 +11462,7 @@ function atlTick(dt, st) {
   for (const p of s.pu) {
     p.l -= dt; p.tick -= dt;
     if (p.slow) for (const e of s.en) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) < p.r + e.r) { e.slowT = Math.max(e.slowT || 0, .5); e.slowMul = .5; }
-    if (p.tick <= 0) { p.tick = .35; for (const e of s.en) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) < p.r + e.r) paintE(e, .5 * st.dmg * (1 + .1 * p.L)); }
+    if (p.tick <= 0) { p.tick = .35; for (const e of s.en) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) < p.r + e.r) paintE(e, .5 * st.dmg * (1 + .1 * p.L) * (p.dm || 1)); }
   }
   s.pu = s.pu.filter(p => p.l > 0);
   if (a.boot && s.moving) { s.pawT -= dt; if (s.pawT <= 0) { s.pawT = .3; s.paw.push({ x: s.px, y: s.py + 14, l: 2.4, m: 2.4, a: s.mvAng, tick: 0, L: a.boot, h: rint(0, 360), flip: s.paw.length & 1 }); } }
@@ -11750,6 +11899,27 @@ const FORGE_TREES = [
 ];
 let FORGE_IDX = 0, FORGE_LIT = [false, false, false], FORGE_PICK = 'a';
 
+/* 💎 보석 동굴 제단: 재련소 / 네온 보석 채굴 선택 메뉴 */
+function caveMenuPopup() {
+  const p = panel('💎 보석 동굴', true, 'bg-crystal');
+  p.style.width = '330px';
+  const tip = el('div', '', '무엇을 할까요? 보석을 채굴하거나 신비한 마법을 연성할 수 있어요!');
+  tip.style.cssText = 'margin:2px 4px 10px;text-align:center;font-weight:800;font-size:13px;line-height:1.45;color:#fff3bf;text-shadow:1px 1px 0 #181226;';
+  p.appendChild(tip);
+  const card = (ic, name, desc, c1, c2, fn) => {
+    const b = el('div', '', `<div style="font-size:34px;line-height:1;flex:0 0 auto;filter:drop-shadow(2px 2px 0 #181226)">${ic}</div><div style="flex:1;min-width:0;text-align:left"><div style="font-size:16px;font-weight:900;color:#181226">${name}</div><div style="margin-top:3px;font-size:11.5px;font-weight:700;line-height:1.4;color:#3a2f55">${desc}</div></div>`);
+    b.style.cssText = `display:flex;align-items:center;gap:12px;margin:0 4px 11px;padding:13px 14px;border-radius:16px;border:3px solid #181226;background:linear-gradient(135deg,${c1},${c2});box-shadow:4px 4px 0 #181226;cursor:pointer;transition:transform .12s ease;touch-action:manipulation;`;
+    b.onpointerdown = () => { b.style.transform = 'translate(2px,2px) scale(.98)'; };
+    b.onpointerup = b.onpointerleave = () => { b.style.transform = ''; };
+    b.onclick = () => { sfx('click'); fn(); };
+    return b;
+  };
+  p.appendChild(card('🔮', '보석 연성 재련소', '파랑·남색·보라 물감병을 주입해 12종의 특수 마법을 연성·해금해요', '#e9d5ff', '#c4b5fd', () => { closePop(); forgePopup(); }));
+  p.appendChild(card('⛏️', '네온 보석 채굴 (미니게임)', '네온 곡괭이로 보석 광석을 캐서 7색 물감 가루와 마법가루를 획득해요!', '#fff3bf', '#ffd6a5', () => { closePop(); neonMine(); }));
+  p.appendChild(closeBtn());
+  openPop(p);
+}
+
 function forgePopup(initMsg) {
   const s = islSave();
   if (!ABC_SAVE.forgeUnlocked || typeof ABC_SAVE.forgeUnlocked !== 'object') ABC_SAVE.forgeUnlocked = {};
@@ -12171,7 +12341,7 @@ function forgePopup(initMsg) {
 
   syncForge(false);
   if (initMsg) showMsg(initMsg);
-  p.appendChild(closeBtn(() => { fgAlive = false; FORGE_LIT = [false, false, false]; closePop(); }));
+  p.appendChild(closeBtn(() => { fgAlive = false; FORGE_LIT = [false, false, false]; caveMenuPopup(); }));
   openPop(p);
   prevNow = performance.now();
   requestAnimationFrame(fgLoop);
@@ -12387,7 +12557,6 @@ function syncDynPx() {
   cv.width = Math.round(W * want);
   cv.height = Math.round(H * want);
 }
-const PROBE = { sim: 0, draw: 0, fps: 60, el: null };
 function frame(now) {
   requestAnimationFrame(frame);
   const rawMs = now - last; PERF.upd(rawMs);
@@ -12400,7 +12569,6 @@ function frame(now) {
     if (state === 'lobby' || state === 'island') tickBottomDock();
   } catch (e) { }
   try {
-    const t0 = performance.now();
     if (state === 'island') islandUpdate(rawDt);
     if (state === 'play' && S) {
       if (!isFinite(S.px) || !isFinite(S.py)) { S.px = 0; S.py = 0; S.pvx = 0; S.pvy = 0; }
@@ -12408,24 +12576,8 @@ function frame(now) {
       const sdt = (rawDt * spd) / steps;
       for (let i = 0; i < steps; i++) if (state === 'play') sim(sdt);
     }
-    const t1 = performance.now();
     bgmUpdate();
     render();
-    const t2 = performance.now();
-    PROBE.sim += ((t1 - t0) - PROBE.sim) * 0.1;
-    PROBE.draw += ((t2 - t1) - PROBE.draw) * 0.1;
-    PROBE.fps += ((1000 / Math.max(1, rawMs)) - PROBE.fps) * 0.1;
-    if (!PROBE.el && ui) {
-      PROBE.el = el('div', '');
-      PROBE.el.style.cssText = 'position:absolute;left:6px;top:36px;padding:2px 6px;border-radius:6px;background:rgba(15,10,28,.78);color:#8ce99a;font:bold 9.5px monospace;z-index:200;pointer-events:none;white-space:nowrap;';
-      ui.appendChild(PROBE.el);
-    }
-    if (PROBE.el && Math.floor(now / 200) !== PROBE._t) {
-      PROBE._t = Math.floor(now / 200);
-      const cnt = S ? `M:${S.en.length} B:${S.bu.length} P:${S.ps.length}` : '';
-      PROBE.el.style.color = PROBE.fps < 40 ? '#ff6b6b' : PROBE.fps < 54 ? '#ffe066' : '#8ce99a';
-      PROBE.el.textContent = `${Math.round(PROBE.fps)}FPS | Sim:${PROBE.sim.toFixed(1)}ms Draw:${PROBE.draw.toFixed(1)}ms ${cnt}`;
-    }
   } catch (err) { console.error('[ABC frame error]', err); }
 }
 (async function boot() {
