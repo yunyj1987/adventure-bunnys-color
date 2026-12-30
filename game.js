@@ -1,7 +1,7 @@
 /* Adventure Bunny's Color (ABC) — 모바일 세로 2D 탑다운 뱀서라이크 */
 (() => {
 'use strict';
-
+ 
 const uiLocationPlaque = new Image();
 uiLocationPlaque.src = 'img/pixel/for_UI/ui_location_plaque.png';
 uiLocationPlaque.onload = () => {
